@@ -1,0 +1,141 @@
+<!-- Message Scroller - Jumping to messages: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-commands">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Commands</h3>
+      <p>Drive the transcript from outside.</p>
+      <div class="dropdown-menu card-action">
+        <button type="button" id="conversation-commands-menu-trigger" aria-label="Jump to a message" aria-haspopup="menu" aria-expanded="false" aria-controls="conversation-commands-menu" class="btn" data-variant="secondary">Jump to...</button>
+        <div data-popover aria-hidden="true" data-align="end" class="w-64">
+          <div role="menu" id="conversation-commands-menu" aria-labelledby="conversation-commands-menu-trigger">
+            <div data-group-label>Conversations</div>
+            <button type="button" role="menuitem" data-jump="0"><span class="truncate">We're seeing activation dip after workspace creation. Can you help me find the likely step?</span></button>
+            <button type="button" role="menuitem" data-jump="2"><span class="truncate">What should I compare before we change the onboarding flow?</span></button>
+            <button type="button" role="menuitem" data-jump="4"><span class="truncate">Can you turn that into an experiment?</span></button>
+            <button type="button" role="menuitem" data-jump="6"><span class="truncate">What's the risk if we delay the invite prompt?</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Commands conversation">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <article class="message" data-message="0" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>We're seeing activation dip after workspace creation. Can you help me find the likely step?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>The sharpest drop is between creating the workspace and inviting the first teammate.</p>
+                  <p>Workspace creation is still healthy, but the invite step is where users pause. That suggests the product is asking for collaboration before the user has enough confidence in the workspace.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="2" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>What should I compare before we change the onboarding flow?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Compare three cohorts:</p>
+                  <p class="whitespace-pre-line">1. Users who choose a template before inviting teammates.
+                  2. Users who start from a blank workspace.
+                  3. Users who skip invites and return within 24 hours.</p>
+                  <p>If template users invite faster, the fix is probably better first-run guidance rather than a louder invite prompt.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="4" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Can you turn that into an experiment?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Yes. Create a variant that shows a short checklist after workspace creation:</p>
+                  <p class="whitespace-pre-line">- Pick a template.
+                  - Add one project detail.
+                  - Invite a teammate when the workspace has context.</p>
+                  <p>Measure first invite completion, 24-hour return rate, and whether teams create a second project.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="6" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>What's the risk if we delay the invite prompt?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>The main risk is reducing team creation for accounts that already know who they want to invite.</p>
+                  <p>To protect that path, keep the invite action visible in the header and only change the primary empty-state guidance. That gives confident teams a direct route without forcing uncertain users through the invite step too early.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Use the controls to jump to any message in the conversation.</p>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-commands');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  function jump(item) {
+    const offset = parseFloat(getComputedStyle(viewport).scrollPaddingBlockStart) || 0;
+    const top = item.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - offset;
+    log.style.minHeight = Math.max(0, top + viewport.clientHeight) + 'px';
+    viewport.scrollTop = top;
+    updateLatest();
+  }
+  requestAnimationFrame(() => { end(); });
+  card.addEventListener('click', event => {
+    const item = event.target.closest('[data-jump]');
+    if (!item) return;
+    jump(log.querySelector('[data-message="' + item.dataset.jump + '"]'));
+  });
+}
+</script>

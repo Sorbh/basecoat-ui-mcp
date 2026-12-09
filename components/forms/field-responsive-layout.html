@@ -1,0 +1,36 @@
+<!-- Field - Responsive layout: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<form>
+  <fieldset class="fieldset">
+    <legend>Profile</legend>
+    <p>Fill in your profile information.</p>
+    <div class="field-separator">
+      <hr role="separator" />
+    </div>
+    <div role="group" aria-label="Profile fields">
+      <div role="group" class="field" data-orientation="responsive">
+        <section>
+          <label for="responsive-name">Name</label>
+          <p id="responsive-name-description">Provide your full name for identification</p>
+        </section>
+        <input id="responsive-name" placeholder="Evil Rabbit" aria-describedby="responsive-name-description" required />
+      </div>
+      <div class="field-separator">
+        <hr role="separator" />
+      </div>
+      <div role="group" class="field" data-orientation="responsive">
+        <section>
+          <label for="responsive-message">Message</label>
+          <p id="responsive-message-description">You can write your message here. Keep it short, preferably under 100 characters.</p>
+        </section>
+        <textarea id="responsive-message" placeholder="Hello, world!" rows="4" aria-describedby="responsive-message-description" required class="min-h-[100px] resize-none sm:min-w-[300px]"></textarea>
+      </div>
+      <div class="field-separator">
+        <hr role="separator" />
+      </div>
+      <div role="group" class="field" data-orientation="responsive">
+        <button type="submit" class="btn">Submit</button>
+        <button type="button" class="btn" data-variant="outline">Cancel</button>
+      </div>
+    </div>
+  </fieldset>
+</form>

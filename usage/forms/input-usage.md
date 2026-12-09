@@ -1,131 +1,97 @@
-# Input Component Usage
+<!-- Source: https://basecoatui.com/components/input.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The input component styles native `<input>` elements. Add `class="input"` to a standalone input, or place the input inside a `<div role="group" class="field">`, which styles common text-like inputs, labels, and helper text automatically. Behavior and states come from native HTML attributes (`disabled`, `required`, `readonly`, `aria-invalid`).
+# Input
 
-## Class and Attribute Reference
-
-| Markup | Description |
-| --- | --- |
-| `<input class="input">` | Standalone styled input. |
-| `<div role="group" class="field">` | Field wrapper for one label + control + helper text. Inputs, labels and `<p>` inside it are styled without extra classes. |
-| `<fieldset class="fieldset">` | Group of related fields with a `<legend>` and optional description `<p>`. |
-| `data-invalid` (on `.field`) | Invalid field styling (label and helper text). |
-| `aria-invalid="true"` (on the input) | Invalid control styling. Always set it on the control itself. |
-| `data-orientation="horizontal\|responsive"` (on `.field`) | Lay the label and control side by side. |
-| `<label class="label">` | Standalone styled label when not inside a `.field`. |
-
-## Basic Usage
-
-### Simple Input
 ```html
-<input class="input" type="text" placeholder="Enter text" />
+<input class="input" type="email" placeholder="Email" />
 ```
 
-### Input with Label
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Input component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/input.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your input HTML**
+
+   Add `class="input"` to supported `<input>` elements. Inputs inside a `class="field"` container also receive the same styling automatically for common text-like input types.
+
+   Use native HTML attributes for behavior: `disabled` for disabled inputs, `required` for required fields, and `aria-invalid="true"` for invalid state styling.
+
+```html
+<input class="input" type="email" placeholder="Email" />
+```
+
+## Examples
+
+### Basic
+
+```html
+<input class="input" type="email" placeholder="Email" />
+```
+
+### Field
+
+Use `field` with a label and description to create an accessible field.
+
 ```html
 <div role="group" class="field">
-  <label for="email">Email</label>
-  <input id="email" type="email" placeholder="m@example.com" />
+  <label for="input-field">Email</label>
+  <input id="input-field" type="email" placeholder="m@example.com" />
+  <p>Enter your email address.</p>
 </div>
 ```
 
-### Input with Helper Text
+### Field group
+
 ```html
-<div role="group" class="field">
-  <label for="username">Username</label>
-  <input id="username" type="text" placeholder="Enter username" aria-describedby="username-description" />
-  <p id="username-description">Public display name</p>
+<div class="grid gap-4">
+  <div role="group" class="field">
+    <label for="input-first-name">First name</label>
+    <input id="input-first-name" type="text" placeholder="Jane" />
+  </div>
+  <div role="group" class="field">
+    <label for="input-last-name">Last name</label>
+    <input id="input-last-name" type="text" placeholder="Doe" />
+  </div>
 </div>
 ```
 
-### Description Before the Input
-```html
-<div role="group" class="field">
-  <label for="password">Password</label>
-  <p id="password-description">Must be at least 8 characters long.</p>
-  <input id="password" type="password" placeholder="••••••••" aria-describedby="password-description" />
-</div>
-```
+### Disabled
 
-### Standalone Label and Input (without .field)
-```html
-<div class="grid gap-3">
-  <label class="label" for="email-standalone">Email</label>
-  <input class="input" id="email-standalone" type="email" placeholder="name@example.com" />
-</div>
-```
-
-## Input Types
-
-### Text Input
-```html
-<input class="input" type="text" placeholder="Enter text" />
-```
-
-### Email Input
-```html
-<input class="input" type="email" placeholder="Enter email" />
-```
-
-### Password Input
-```html
-<input class="input" type="password" placeholder="Enter password" />
-```
-
-### Number Input
-```html
-<input class="input" type="number" placeholder="Enter number" min="0" max="100" />
-```
-
-### URL Input
-```html
-<input class="input" type="url" placeholder="https://example.com" />
-```
-
-### Search Input
-```html
-<input class="input" type="search" placeholder="Search..." />
-```
-
-### File Input
-```html
-<input class="input" type="file" />
-```
-
-## Input States
-
-### Default State
-```html
-<input class="input" type="text" placeholder="Default state" />
-```
-
-### Invalid State
-```html
-<input class="input" type="email" placeholder="Email" aria-invalid="true" />
-```
-
-### Disabled State
 ```html
 <input class="input" type="email" placeholder="Email" disabled />
 ```
 
-### Required Input
+### Invalid
+
 ```html
-<div role="group" class="field">
-  <label for="input-required">Username <span class="text-destructive">*</span></label>
-  <input id="input-required" type="text" placeholder="hunvreus" required />
-</div>
+<input class="input" type="email" placeholder="Email" aria-invalid="true" />
 ```
 
-### Readonly Input
+### File
+
 ```html
-<input class="input" type="text" readonly value="Readonly value" />
+<input aria-label="Upload file" class="input" type="file" />
 ```
 
-## Form Integration
+### Inline
 
-### Inline Input with Button
 ```html
 <div class="flex items-center gap-2">
   <input class="input" type="search" placeholder="Search..." />
@@ -133,45 +99,61 @@ The input component styles native `<input>` elements. Add `class="input"` to a s
 </div>
 ```
 
-### Input Joined with a Button (Button Group)
+### Grid
+
 ```html
-<div role="group" aria-label="Search" class="button-group">
-  <input class="input" type="search" placeholder="Search..." />
-  <button type="submit" class="btn" data-variant="outline" data-size="icon" aria-label="Search">
-    <svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-  </button>
+<div class="grid gap-4 md:grid-cols-2">
+  <input class="input" type="text" placeholder="First name" />
+  <input class="input" type="text" placeholder="Last name" />
+  <input class="input md:col-span-2" type="email" placeholder="Email" />
 </div>
 ```
 
-For icons, text, or buttons inside the input itself, use the Input Group component (`<div class="input-group">`).
+### Required
 
-### Multiple Inputs in a Form
 ```html
-<form>
-  <fieldset class="fieldset">
-    <legend>Contact details</legend>
-    <div role="group" aria-label="Contact fields">
-      <div class="grid grid-cols-2 gap-4">
-        <div role="group" class="field">
-          <label for="first-name">First name</label>
-          <input id="first-name" type="text" placeholder="Jane" required />
-        </div>
-        <div role="group" class="field">
-          <label for="last-name">Last name</label>
-          <input id="last-name" type="text" placeholder="Doe" required />
-        </div>
-      </div>
-      <div role="group" class="field">
-        <label for="contact-email">Email</label>
-        <input id="contact-email" type="email" placeholder="m@example.com" required />
-      </div>
-    </div>
-  </fieldset>
-  <button type="submit" class="btn mt-6">Submit</button>
-</form>
+<div role="group" class="field">
+  <label for="input-required">Username <span class="text-destructive">*</span></label>
+  <input id="input-required" type="text" placeholder="hunvreus" required />
+</div>
 ```
 
-### Simple Stacked Form
+### Badge
+
+```html
+<div role="group" class="field">
+  <label for="input-badge" class="flex w-full items-center gap-2">
+    Email
+    <span class="badge ms-auto" data-variant="secondary">Recommended</span>
+  </label>
+  <input id="input-badge" type="email" placeholder="m@example.com" />
+</div>
+```
+
+### Input group
+
+Use the [Input Group](https://basecoatui.com/components/input-group) patterns to add icons, text, or buttons inside an input.
+
+```html
+<div class="input-group">
+  <input type="search" placeholder="Search..." />
+  <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
+</div>
+```
+
+### Button group
+
+Use [Button Group](https://basecoatui.com/components/button-group/) when an input should be grouped with adjacent buttons.
+
+```html
+<div role="group" aria-label="Search" class="button-group">
+  <input class="input" type="search" placeholder="Search..." />
+  <button type="submit" class="btn" data-variant="outline" data-size="icon" aria-label="Search"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button>
+</div>
+```
+
+### Form
+
 ```html
 <form class="space-y-6">
   <div role="group" class="field">
@@ -187,104 +169,14 @@ For icons, text, or buttons inside the input itself, use the Input Group compone
 </form>
 ```
 
-## Validation
+### RTL
 
-### Invalid Field with Error Message
-Add `data-invalid` to `.field`, `aria-invalid="true"` to the control, and link the error with `aria-describedby` and `role="alert"`.
+Inputs support right-to-left layouts through native browser direction handling. Add `dir="rtl"` to the input, field, or an ancestor.
+
 ```html
-<div role="group" class="field" data-invalid>
-  <label for="invalid-email">Email</label>
-  <input id="invalid-email" type="email" value="wrong-email" aria-invalid="true" aria-describedby="invalid-email-error" />
-  <p id="invalid-email-error" role="alert">Enter a valid email address.</p>
+<div role="group" class="field" dir="rtl">
+  <label for="input-rtl-api-key">مفتاح API</label>
+  <input id="input-rtl-api-key" type="password" placeholder="sk-..." />
+  <p>مفتاح API الخاص بك مشفر ومخزن بأمان.</p>
 </div>
 ```
-
-## Accessibility Guidelines
-
-### Label Association
-```html
-<!-- Explicit labeling inside a field (preferred) -->
-<div role="group" class="field">
-  <label for="email-field">Email Address</label>
-  <input id="email-field" type="email" />
-</div>
-
-<!-- Input without a visible label -->
-<input class="input" type="search" placeholder="Search..." aria-label="Search" />
-```
-
-### ARIA Attributes
-```html
-<!-- Input with description -->
-<div role="group" class="field">
-  <label for="pwd">Password</label>
-  <input id="pwd" type="password" aria-describedby="pwd-help" />
-  <p id="pwd-help">Password must be at least 8 characters long</p>
-</div>
-
-<!-- Required field -->
-<div role="group" class="field">
-  <label for="handle">Username <span class="text-destructive" aria-hidden="true">*</span></label>
-  <input id="handle" type="text" required />
-</div>
-```
-
-## Best Practices
-
-### Input Design
-- Use appropriate input types for better mobile experience
-- Provide clear placeholders that don't replace labels
-- Keep labels concise but descriptive
-- Use helper text for additional context
-
-### Validation
-- Validate on blur, not on every keystroke
-- Provide clear, specific error messages
-- Put `aria-invalid="true"` on the control, not only `data-invalid` on the wrapper
-- Show validation messages close to the input
-
-### Form UX
-- Group related inputs with `fieldset.fieldset`
-- Use `.field-separator` (`<div class="field-separator"><hr role="separator" /></div>`) to divide sections
-- Provide clear visual hierarchy
-- Consider progressive disclosure for complex forms
-
-## JavaScript Integration
-
-Inputs are CSS-only; no Basecoat script is required.
-
-### Basic Event Handling
-```javascript
-const input = document.querySelector('#email');
-
-input.addEventListener('focus', function() {
-  // Handle focus
-});
-
-input.addEventListener('blur', function() {
-  // Handle blur, validation
-});
-
-input.addEventListener('input', function() {
-  // Handle input changes
-});
-```
-
-### Validation Example
-```javascript
-function validateEmail(input) {
-  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
-  const field = input.closest('.field');
-
-  if (isValid) {
-    input.removeAttribute('aria-invalid');
-    field?.removeAttribute('data-invalid');
-  } else {
-    input.setAttribute('aria-invalid', 'true');
-    field?.setAttribute('data-invalid', '');
-  }
-}
-```
-
-## Migrating from 0.x
-The `.form` wrapper class was removed in 1.0. Wrap each label + control in `<div role="group" class="field">` (or add `input` / `label` classes to each element). The optional `basecoat-css/compat` stylesheet only restores legacy aliases for older markup during migration.

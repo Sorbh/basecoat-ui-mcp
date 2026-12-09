@@ -1,0 +1,29 @@
+<!-- Sheet - RTL: A modal panel for viewing or editing information alongside the current page. -->
+<button type="button" onclick="document.getElementById('sheet-rtl-profile').showModal()" class="btn" data-variant="outline">فتح</button>
+<dialog id="sheet-rtl-profile" class="sheet" data-side="left" dir="rtl" lang="ar" aria-labelledby="sheet-rtl-profile-title" aria-describedby="sheet-rtl-profile-description">
+  <div>
+    <header>
+      <h2 id="sheet-rtl-profile-title">تعديل الملف الشخصي</h2>
+      <p id="sheet-rtl-profile-description">قم بإجراء تغييرات على ملفك الشخصي هنا. انقر حفظ عند الانتهاء.</p>
+    </header>
+    <section class="px-4">
+      <form id="sheet-rtl-profile-form" method="dialog" class="grid gap-6">
+        <div class="grid gap-3">
+          <label class="label" for="sheet-rtl-profile-name">الاسم</label>
+          <input class="input" type="text" value="Pedro Duarte" id="sheet-rtl-profile-name" />
+        </div>
+        <div class="grid gap-3">
+          <label class="label" for="sheet-rtl-profile-username">اسم المستخدم</label>
+          <input class="input" type="text" value="peduarte" id="sheet-rtl-profile-username" />
+        </div>
+      </form>
+    </section>
+    <footer>
+      <button type="submit" form="sheet-rtl-profile-form" class="btn">حفظ التغييرات</button>
+      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">إغلاق</button>
+    </footer>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="إغلاق" onclick="this.closest('dialog').close()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+  </div>
+</dialog>

@@ -1,0 +1,118 @@
+<!-- Questionnaire - Resume: Guide someone through a short form, one question at a time. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<form class="questionnaire" id="questionnaire-resume">
+  <output aria-label="Question progress"></output>
+  <fieldset name="step-change">
+    <legend>What kind of migration is this?</legend>
+    <p>This answer was saved during the previous session.</p>
+    <label>
+      <input class="input" type="radio" name="change" value="incremental" checked required />
+      <span>Incremental migration</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="change" value="cutover" />
+      <span>Single cutover</span>
+    </label>
+  </fieldset>
+  <fieldset name="step-verification" data-required aria-describedby="resume-answer-error">
+    <legend>How should the migration be verified?</legend>
+    <p>These checks were selected during the previous session.</p>
+    <label>
+      <input class="input" type="checkbox" name="verification" value="tests" checked />
+      <span>Run migration tests</span>
+    </label>
+    <label>
+      <input class="input" type="checkbox" name="verification" value="typecheck" checked />
+      <span>Run the typecheck</span>
+    </label>
+    <label>
+      <input class="input" type="checkbox" name="verification" value="manual" />
+      <span>Perform a manual smoke test</span>
+    </label>
+    <p id="resume-answer-error" role="alert" class="empty:hidden"></p>
+  </fieldset>
+  <fieldset name="step-notes" data-optional>
+    <legend>Anything else the agent should remember?</legend>
+    <p>This note was saved with the draft.</p>
+    <input class="input mt-2" name="notes-text" aria-label="Saved migration note" placeholder="Saved migration note" value="Keep the existing public API stable." />
+  </fieldset>
+  <footer>
+    <button type="reset" class="btn" data-variant="outline">Reset changes</button>
+    <button type="button" class="btn" data-variant="outline" data-previous>Previous</button>
+    <button type="button" class="btn ms-auto" data-next>Next</button>
+    <button type="submit" class="btn ms-auto">Update draft</button>
+  </footer>
+</form>
+<script>
+{
+  const form = document.getElementById('questionnaire-resume');
+  function groupAnswered(step, report) {
+    if (!step.hasAttribute('data-required')) return true;
+    const inputs = Array.from(step.querySelectorAll('input'));
+    if (inputs.some(input => input.matches('[type=radio], [type=checkbox]') ? input.checked : input.value.trim())) return true;
+    if (report) {
+      inputs[0].focus();
+      step.querySelector('[role=alert]').textContent = 'Choose an answer before continuing.';
+    }
+    return false;
+  }
+  form.addEventListener('input', event => {
+    const step = event.target.closest('fieldset[data-required]');
+    if (step && groupAnswered(step, false)) step.querySelector('[role=alert]').textContent = '';
+  });
+  const steps = () => Array.from(form.querySelectorAll('fieldset:not(:disabled)'));
+  const previous = form.querySelector('[data-previous]');
+  const next = form.querySelector('[data-next]');
+  const submit = form.querySelector('[type="submit"]');
+  let current;
+  // Reveal the relevant step before reporting its native validation errors.
+  form.noValidate = true;
+  function valid(step, report = false) {
+    if (!groupAnswered(step, report)) return false;
+    const invalid = step.querySelector(':invalid');
+    if (invalid && report) invalid.reportValidity();
+    return !invalid;
+  }
+  function show(step, focus = true) {
+    current = step;
+    const items = steps();
+    const index = items.indexOf(step);
+    for (const item of form.querySelectorAll('fieldset')) item.hidden = item !== step;
+    previous.hidden = index === 0;
+    next.hidden = index === items.length - 1;
+    submit.hidden = !next.hidden;
+    form.querySelector('[aria-label="Question progress"]').value = (index + 1) + " / " + items.length;
+    if (focus) step.querySelector('input, textarea, select')?.focus({ preventScroll: true });
+  }
+  previous.onclick = () => show(steps()[steps().indexOf(current) - 1]);
+  next.onclick = () => {
+    if (valid(current, true)) show(steps()[steps().indexOf(current) + 1]);
+  };
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing && !next.hidden) {
+      event.preventDefault();
+      next.click();
+    }
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const step of steps()) {
+      if (!valid(step)) { show(step); valid(step, true); return; }
+    }
+    const answers = new FormData(form);
+    document.getElementById('toaster').toast({
+      category: null,
+      title: 'Draft updated',
+      description: 'Migration: ' + answers.get('change') + ' · ' +
+        'Verification: ' + (answers.getAll('verification').join(', ') || 'None') + ' · ' +
+        'Notes: ' + (answers.get('notes-text') || 'None'),
+    });
+  });
+  form.addEventListener('reset', () => {
+    show(form.elements['step-verification']);
+    document.getElementById('toaster').toast({ category: null, title: 'Saved answers restored' });
+  });
+  show(form.elements['step-verification'], false);
+}
+</script>

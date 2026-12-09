@@ -1,0 +1,38 @@
+<!-- Combobox - Groups: Autocomplete input and searchable listbox supporting single and multiple selection. -->
+<div id="timezone-combobox" class="combobox">
+  <input type="text" role="combobox" placeholder="Select a timezone" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="timezone-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="timezone-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="timezone-combobox-listbox" class="scrollbar scrollbar-thin" aria-orientation="vertical" data-empty="No timezones found.">
+      <div role="group" aria-labelledby="timezone-americas">
+        <div data-group-label aria-hidden="true" id="timezone-americas">Americas</div>
+        <div role="option" data-value="(GMT-5) New York">(GMT-5) New York</div>
+        <div role="option" data-value="(GMT-8) Los Angeles">(GMT-8) Los Angeles</div>
+        <div role="option" data-value="(GMT-6) Chicago">(GMT-6) Chicago</div>
+        <div role="option" data-value="(GMT-5) Toronto">(GMT-5) Toronto</div>
+        <div role="option" data-value="(GMT-8) Vancouver">(GMT-8) Vancouver</div>
+        <div role="option" data-value="(GMT-3) São Paulo">(GMT-3) São Paulo</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="timezone-europe">
+        <div data-group-label aria-hidden="true" id="timezone-europe">Europe</div>
+        <div role="option" data-value="(GMT+0) London">(GMT+0) London</div>
+        <div role="option" data-value="(GMT+1) Paris">(GMT+1) Paris</div>
+        <div role="option" data-value="(GMT+1) Berlin">(GMT+1) Berlin</div>
+        <div role="option" data-value="(GMT+1) Rome">(GMT+1) Rome</div>
+        <div role="option" data-value="(GMT+1) Madrid">(GMT+1) Madrid</div>
+        <div role="option" data-value="(GMT+1) Amsterdam">(GMT+1) Amsterdam</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="timezone-asia-pacific">
+        <div data-group-label aria-hidden="true" id="timezone-asia-pacific">Asia/Pacific</div>
+        <div role="option" data-value="(GMT+9) Tokyo">(GMT+9) Tokyo</div>
+        <div role="option" data-value="(GMT+8) Shanghai">(GMT+8) Shanghai</div>
+        <div role="option" data-value="(GMT+8) Singapore">(GMT+8) Singapore</div>
+        <div role="option" data-value="(GMT+4) Dubai">(GMT+4) Dubai</div>
+        <div role="option" data-value="(GMT+11) Sydney">(GMT+11) Sydney</div>
+        <div role="option" data-value="(GMT+9) Seoul">(GMT+9) Seoul</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>

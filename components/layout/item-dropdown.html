@@ -1,0 +1,52 @@
+<!-- Item - Dropdown: Flexible list row for displaying media, titles, descriptions, and trailing actions. -->
+<div class="flex min-h-64 w-full items-center justify-center">
+  <div id="item-dropdown" class="dropdown-menu">
+    <button type="button" id="item-dropdown-trigger" aria-haspopup="menu" aria-controls="item-dropdown-menu" aria-expanded="false" class="btn w-fit" data-variant="outline">
+      Select
+      <svg class="lucide lucide-chevron-down" data-icon="inline-end" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="item-dropdown-popover" data-popover data-align="end" aria-hidden="true" class="w-48">
+      <div role="menu" id="item-dropdown-menu" aria-labelledby="item-dropdown-trigger">
+        <button type="button" role="menuitem">
+          <span class="item border-0 p-0 shadow-none" data-size="xs">
+            <span>
+              <span class="avatar" data-size="sm">
+                <img class="grayscale" src="https://github.com/shadcn.png" alt="@shadcn" />
+              </span>
+            </span>
+            <span class="flex flex-col text-start">
+              <span class="font-medium">shadcn</span>
+              <span class="text-muted-foreground">shadcn<span>@</span>vercel.com</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" role="menuitem">
+          <span class="item border-0 p-0 shadow-none" data-size="xs">
+            <span>
+              <span class="avatar" data-size="sm">
+                <img class="grayscale" src="https://github.com/maxleiter.png" alt="@maxleiter" />
+              </span>
+            </span>
+            <span class="flex flex-col text-start">
+              <span class="font-medium">maxleiter</span>
+              <span class="text-muted-foreground">maxleiter<span>@</span>vercel.com</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" role="menuitem">
+          <span class="item border-0 p-0 shadow-none" data-size="xs">
+            <span>
+              <span class="avatar" data-size="sm">
+                <img class="grayscale" src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
+              </span>
+            </span>
+            <span class="flex flex-col text-start">
+              <span class="font-medium">evilrabbit</span>
+              <span class="text-muted-foreground">evilrabbit<span>@</span>vercel.com</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

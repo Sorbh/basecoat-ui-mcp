@@ -1,341 +1,254 @@
-# Dialog Component Usage
+<!-- Source: https://basecoatui.com/components/dialog.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The dialog component creates a window overlaid on the primary window or another dialog, rendering content underneath as "inert". It uses the native HTML `<dialog>` element and `showModal()`, which provides native modality, focus handling, and Escape-to-close without component JavaScript.
+# Dialog
 
-For confirmations that require an explicit choice (no close button, no backdrop dismiss), use the **alert-dialog** component (`class="alert-dialog"`).
-
-## Key Characteristics
-- Modal overlay that blocks interaction with the background
-- Uses native `<dialog>` element for better accessibility
-- Native keyboard and focus management (Escape closes, focus is trapped)
-- Can contain forms, content, and interactive elements
-- No Basecoat JavaScript required
-
-## HTML Structure
-
-### Basic Dialog Structure
 ```html
-<dialog id="dialog-id" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description" onclick="if (event.target === this) this.close()">
-  <div>
-    <header>
-      <h2 id="dialog-title">Dialog Title</h2>
-      <p id="dialog-description">Dialog description</p>
-    </header>
-    <section>
-      <!-- Dialog content -->
-    </section>
-    <footer>
-      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-      <button type="button" class="btn">Confirm</button>
-    </footer>
-    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
-  </div>
-</dialog>
-```
-
-## Component Elements
-
-| Element | Required | Description |
-| --- | --- | --- |
-| `<button onclick="dialog.showModal()">` | Optional | Trigger. Uses the native `HTMLDialogElement.showModal()` method. |
-| `<dialog class="dialog" id="...">` | Yes | Native modal dialog. Add `aria-labelledby` / `aria-describedby` when title and description exist. `onclick="if (event.target === this) this.close()"` enables backdrop-click close. |
-| `<div>` | Yes | Content surface (direct child of `<dialog>`). Add width utilities such as `sm:max-w-sm` for custom sizes. |
-| `<header>` | Optional | Holds the `<h2>` title and `<p>` description. |
-| `<section>` | Optional | Body/content area. Add overflow utilities to make it scroll. |
-| `<footer>` | Optional | Action area. Stacks on small screens, aligns to the end on larger screens. |
-| `<button aria-label="Close dialog">` | Optional | Close button, placed as the last child of the inner `<div>`; positioned in the corner automatically. You can also wrap a button in `<form method="dialog">`. |
-
-## Implementation Examples
-
-### Basic Modal Dialog
-```html
-<!-- Trigger Button -->
-<button type="button" onclick="document.getElementById('example-dialog').showModal()" class="btn" data-variant="outline">
-  Open Dialog
-</button>
-
-<!-- Dialog -->
-<dialog id="example-dialog" class="dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description" onclick="if (event.target === this) this.close()">
+<button type="button" onclick="document.getElementById('demo-dialog-edit-profile').showModal()" class="btn" data-variant="outline">Open Dialog</button>
+<dialog id="demo-dialog-edit-profile" class="dialog" aria-labelledby="demo-dialog-edit-profile-title" aria-describedby="demo-dialog-edit-profile-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
   <div class="sm:max-w-sm">
     <header>
-      <h2 id="example-dialog-title">Edit Profile</h2>
-      <p id="example-dialog-description">Update your profile information</p>
+      <h2 id="demo-dialog-edit-profile-title">Edit profile</h2>
+      <p id="demo-dialog-edit-profile-description">Make changes to your profile here. Click save when you're done.</p>
     </header>
     <section>
       <form class="grid gap-4">
-        <div role="group" class="field">
-          <label for="example-dialog-name">Name</label>
-          <input type="text" id="example-dialog-name" placeholder="Enter name" autofocus />
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-name">Name</label>
+          <input class="input" type="text" value="Pedro Duarte" id="demo-dialog-edit-profile-name" autofocus />
         </div>
-        <div role="group" class="field">
-          <label for="example-dialog-email">Email</label>
-          <input type="email" id="example-dialog-email" placeholder="Enter email" />
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-username">Username</label>
+          <input class="input" type="text" value="@peduarte" id="demo-dialog-edit-profile-username" />
         </div>
       </form>
     </section>
     <footer>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-      <button type="button" class="btn" onclick="this.closest('dialog').close()">Save Changes</button>
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">Save changes</button>
     </footer>
     <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </dialog>
 ```
 
-### Confirmation (use Alert Dialog)
-```html
-<button type="button" onclick="document.getElementById('delete-dialog').showModal()" class="btn" data-variant="destructive">
-  Delete Item
-</button>
+## Usage
 
-<dialog id="delete-dialog" class="alert-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
-  <div>
-    <header>
-      <h2 id="delete-dialog-title">Confirm Deletion</h2>
-      <p id="delete-dialog-description">Are you sure you want to delete this item? This action cannot be undone.</p>
-    </header>
-    <footer>
-      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-      <button type="button" class="btn" data-variant="destructive" onclick="confirmDelete()">Delete</button>
-    </footer>
-  </div>
-</dialog>
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
 ```
-See `alert-dialog` usage for full details.
 
-### Simple Content Dialog
+   For individual imports, include the base CSS, the components you use, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/scrollbar.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/input.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/dialog.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your dialog HTML**
+
+   Basecoat uses the native `<dialog>` element and `showModal()`. This differs from shadcn/ui's portalled Base UI implementation, but preserves native modality, focus handling, and inert page content without component JavaScript.
+
 ```html
-<dialog id="info-dialog" class="dialog" aria-labelledby="info-dialog-title" onclick="if (event.target === this) this.close()">
-  <div>
+<button type="button" onclick="document.getElementById('demo-dialog-edit-profile').showModal()" class="btn" data-variant="outline">Open Dialog</button>
+<dialog id="demo-dialog-edit-profile" class="dialog" aria-labelledby="demo-dialog-edit-profile-title" aria-describedby="demo-dialog-edit-profile-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div class="sm:max-w-sm">
     <header>
-      <h2 id="info-dialog-title">About This Feature</h2>
+      <h2 id="demo-dialog-edit-profile-title">Edit profile</h2>
+      <p id="demo-dialog-edit-profile-description">Make changes to your profile here. Click save when you're done.</p>
     </header>
     <section>
-      <p>This feature allows you to manage your account settings and preferences.</p>
-      <ul class="list-disc list-inside mt-4">
-        <li>Update personal information</li>
-        <li>Change privacy settings</li>
-        <li>Manage notifications</li>
-      </ul>
+      <form class="grid gap-4">
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-name">Name</label>
+          <input class="input" type="text" value="Pedro Duarte" id="demo-dialog-edit-profile-name" autofocus />
+        </div>
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-username">Username</label>
+          <input class="input" type="text" value="@peduarte" id="demo-dialog-edit-profile-username" />
+        </div>
+      </form>
     </section>
     <footer>
-      <button type="button" class="btn" onclick="this.closest('dialog').close()">Got it</button>
+      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">Save changes</button>
     </footer>
     <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </dialog>
 ```
 
-### Form Dialog with Validation
+### HTML structure
+
+<dl>
+  <dt><code>&lt;button type="button" onclick="dialog.showModal()"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+  <dd>Trigger button. Basecoat intentionally uses the native <code>HTMLDialogElement.showModal()</code> method.</dd>
+  <dt><code>&lt;dialog class="dialog" id="&#123; DIALOG_ID &#125;"&gt;</code></dt>
+  <dd>
+    Native modal dialog. Add <code>aria-labelledby="&#123; TITLE_ID &#125;"</code> and <code>aria-describedby="&#123; DESCRIPTION_ID &#125;"</code> when title and description are present. Add width utilities to the inner <code>&lt;div&gt;</code> when a dialog needs a custom size. The example uses pointer handlers to close on a backdrop click while keeping clicks inside the dialog open.
+    <dl>
+      <dt><code>&lt;div&gt;</code></dt>
+      <dd>
+        Dialog content surface.
+        <dl>
+          <dt><code>&lt;header&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>
+            Dialog header.
+            <dl>
+              <dt><code>&lt;h2 id="&#123; TITLE_ID &#125;"&gt;</code></dt>
+              <dd>Dialog title. Reference it from <code>aria-labelledby</code>.</dd>
+              <dt><code>&lt;p id="&#123; DESCRIPTION_ID &#125;"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Dialog description. Reference it from <code>aria-describedby</code>.</dd>
+            </dl>
+          </dd>
+          <dt><code>&lt;section&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>Dialog body/content area. Add overflow utilities when the body should scroll.</dd>
+          <dt><code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>Action area. It stacks actions on small screens and aligns them to the end on larger screens.</dd>
+          <dt><code>&lt;button type="button" onclick="this.closest('dialog').close()"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+          <dd>Close button. You can also wrap a button in <code>&lt;form method="dialog"&gt;</code>.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Custom close button
+
 ```html
-<dialog id="signup-dialog" class="dialog" aria-labelledby="signup-title" onclick="if (event.target === this) this.close()">
+<button type="button" onclick="document.getElementById('dialog-custom-close').showModal()" class="btn" data-variant="outline">Share</button>
+<dialog id="dialog-custom-close" class="dialog" aria-labelledby="dialog-custom-close-title" aria-describedby="dialog-custom-close-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
   <div class="sm:max-w-md">
     <header>
-      <h2 id="signup-title">Create Account</h2>
+      <h2 id="dialog-custom-close-title">Share link</h2>
+      <p id="dialog-custom-close-description">Anyone who has this link will be able to view this.</p>
     </header>
-    <section>
-      <form id="signup-form" class="grid gap-4">
-        <div role="group" class="field">
-          <label for="username">Username</label>
-          <input type="text" id="username" required />
-        </div>
-        <div role="group" class="field">
-          <label for="signup-email">Email</label>
-          <input type="email" id="signup-email" required />
-        </div>
-        <div role="group" class="field">
-          <label for="signup-password">Password</label>
-          <input type="password" id="signup-password" required />
-        </div>
-      </form>
+    <section class="flex items-center gap-2">
+      <div class="grid flex-1 gap-2">
+        <label class="label sr-only" for="dialog-custom-close-link">Link</label>
+        <input class="input" id="dialog-custom-close-link" value="https://basecoatui.com/installation/" readonly />
+      </div>
+    </section>
+    <footer class="sm:justify-start">
+      <button class="btn" onclick="this.closest('dialog').close()">Close</button>
+    </footer>
+  </div>
+</dialog>
+```
+
+### No close button
+
+```html
+<button type="button" onclick="document.getElementById('dialog-no-close').showModal()" class="btn" data-variant="outline">No Close Button</button>
+<dialog id="dialog-no-close" class="dialog" aria-labelledby="dialog-no-close-title" aria-describedby="dialog-no-close-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div>
+    <header>
+      <h2 id="dialog-no-close-title">No Close Button</h2>
+      <p id="dialog-no-close-description">This dialog doesn't have a close button in the top-right corner.</p>
+    </header>
+  </div>
+</dialog>
+```
+
+### Sticky footer
+
+```html
+<button type="button" onclick="document.getElementById('dialog-sticky-footer').showModal()" class="btn" data-variant="outline">Sticky Footer</button>
+<dialog id="dialog-sticky-footer" class="dialog" aria-labelledby="dialog-sticky-footer-title" aria-describedby="dialog-sticky-footer-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div>
+    <header>
+      <h2 id="dialog-sticky-footer-title">Sticky Footer</h2>
+      <p id="dialog-sticky-footer-description">This dialog has a sticky footer that stays visible while the content scrolls.</p>
+    </header>
+    <section class="-mx-4 max-h-[50vh] overflow-y-auto px-4 scrollbar">
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="mb-4 leading-normal">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="mb-4 leading-normal">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="mb-4 leading-normal">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p class="mb-4 leading-normal">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="mb-4 leading-normal">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     </section>
     <footer>
-      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-      <button type="submit" form="signup-form" class="btn">Create Account</button>
+      <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Close</button>
     </footer>
     <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </dialog>
 ```
 
-### Scrollable Content / Sticky Footer
+### Scrollable content
+
 ```html
-<dialog id="terms-dialog" class="dialog" aria-labelledby="terms-dialog-title" onclick="if (event.target === this) this.close()">
+<button type="button" onclick="document.getElementById('dialog-scrollable').showModal()" class="btn" data-variant="outline">Scrollable Content</button>
+<dialog id="dialog-scrollable" class="dialog" aria-labelledby="dialog-scrollable-title" aria-describedby="dialog-scrollable-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
   <div>
     <header>
-      <h2 id="terms-dialog-title">Terms of Service</h2>
+      <h2 id="dialog-scrollable-title">Scrollable Content</h2>
+      <p id="dialog-scrollable-description">This is a dialog with scrollable content.</p>
     </header>
     <section class="-mx-4 max-h-[50vh] overflow-y-auto px-4 scrollbar">
-      <p class="mb-4 leading-normal">Long content...</p>
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="mb-4 leading-normal">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="mb-4 leading-normal">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p class="mb-4 leading-normal">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="mb-4 leading-normal">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="mb-4 leading-normal">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p class="mb-4 leading-normal">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p class="mb-4 leading-normal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="mb-4 leading-normal">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     </section>
-    <footer>
-      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Close</button>
-    </footer>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </dialog>
 ```
 
-## JavaScript Control
+### RTL
 
-### Opening Dialogs
-```javascript
-// Basic method
-document.getElementById('dialog-id').showModal();
+Dialog positioning and close button placement use logical properties. Set `dir="rtl"` on the dialog or a parent element.
 
-// With function
-function openDialog(dialogId) {
-  document.getElementById(dialogId).showModal();
-}
-
-// With event handling
-document.querySelector('.open-dialog-btn').addEventListener('click', function() {
-  document.getElementById('my-dialog').showModal();
-});
-```
-
-### Closing Dialogs
-```javascript
-// Basic method
-document.getElementById('dialog-id').close();
-
-// Close with return value
-document.getElementById('dialog-id').close('cancelled');
-
-// Close from within dialog
-function closeDialog(el) {
-  el.closest('dialog').close();
-}
-```
-
-### Dialog Event Handling
-These are native `<dialog>` events (Basecoat adds no custom dialog events).
-```javascript
-const dialog = document.getElementById('my-dialog');
-
-// Listen for dialog close
-dialog.addEventListener('close', function() {
-  console.log('Dialog closed with return value:', dialog.returnValue);
-});
-
-// Close on backdrop click (same as the inline onclick attribute)
-dialog.addEventListener('click', function(e) {
-  if (e.target === dialog) {
-    dialog.close();
-  }
-});
-
-// Prevent Escape from closing
-dialog.addEventListener('cancel', function(e) {
-  e.preventDefault();
-});
-```
-
-### Form Handling in Dialogs
-```javascript
-function handleFormSubmit(form) {
-  const formData = new FormData(form);
-  console.log('Form data:', Object.fromEntries(formData));
-
-  // Close dialog after successful submission
-  form.closest('dialog').close('submitted');
-}
-
-document.getElementById('signup-form').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  if (this.checkValidity()) {
-    handleFormSubmit(this);
-  }
-});
-```
-
-## Accessibility Guidelines
-
-### ARIA Attributes
-`showModal()` already exposes the dialog as modal, so `aria-modal` is not needed.
 ```html
-<dialog class="dialog"
-        id="accessible-dialog"
-        aria-labelledby="accessible-dialog-title"
-        aria-describedby="accessible-dialog-description">
-  <div>
-    <header>
-      <h2 id="accessible-dialog-title">Accessible Dialog</h2>
-      <p id="accessible-dialog-description">This dialog follows accessibility best practices</p>
-    </header>
-    <!-- content -->
-  </div>
-</dialog>
+<div dir="rtl">
+  <button type="button" onclick="document.getElementById('dialog-rtl').showModal()" class="btn" data-variant="outline">فتح الحوار</button>
+  <dialog id="dialog-rtl" class="dialog" aria-labelledby="dialog-rtl-title" aria-describedby="dialog-rtl-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+    <div class="sm:max-w-sm">
+      <header>
+        <h2 id="dialog-rtl-title">تعديل الملف الشخصي</h2>
+        <p id="dialog-rtl-description">قم بإجراء تغييرات على ملفك الشخصي هنا. انقر فوق حفظ عند الانتهاء.</p>
+      </header>
+      <section>
+        <form class="grid gap-4">
+          <div class="grid gap-3">
+            <label class="label" for="dialog-rtl-name">الاسم</label>
+            <input class="input" id="dialog-rtl-name" name="name" value="Pedro Duarte" />
+          </div>
+          <div class="grid gap-3">
+            <label class="label" for="dialog-rtl-username">اسم المستخدم</label>
+            <input class="input" id="dialog-rtl-username" name="username" value="@peduarte" />
+          </div>
+        </form>
+      </section>
+      <footer>
+        <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">إلغاء</button>
+        <button class="btn" onclick="this.closest('dialog').close()">حفظ التغييرات</button>
+      </footer>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    </div>
+  </dialog>
+</div>
 ```
-
-### Focus Management
-`showModal()` moves focus into the dialog and traps it. Use the `autofocus` attribute to choose the initially focused control:
-```html
-<input type="text" id="example-dialog-name" autofocus />
-```
-Focus returns to the previously focused element when the dialog closes.
-
-### Keyboard Navigation
-- **Escape**: Closes the dialog (fires the native `cancel` event)
-- **Tab / Shift+Tab**: Cycles focus within the dialog
-
-## Best Practices
-
-### User Experience
-- Provide a close button or a Cancel action
-- Use clear, descriptive titles and descriptions
-- Keep dialog content focused and concise
-- Provide clear action buttons with appropriate labels
-
-### Accessibility
-- Reference the title and description with `aria-labelledby` / `aria-describedby`
-- Give icon-only close buttons an `aria-label`
-- Ensure adequate color contrast for all text
-
-### Performance
-- Load dialog content lazily when possible
-- Avoid nesting dialogs unless absolutely necessary
-
-### Content Guidelines
-- Use sentence case for titles and buttons
-- Keep button labels action-oriented and specific
-- Group related form fields logically
-
-## Dialog Variations
-
-### No Close Button
-```html
-<dialog class="dialog" id="notice-dialog" aria-labelledby="notice-dialog-title" onclick="if (event.target === this) this.close()">
-  <div>
-    <header>
-      <h2 id="notice-dialog-title">Confirm Action</h2>
-      <p>Are you sure you want to proceed with this action?</p>
-    </header>
-    <footer>
-      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close('no')">No</button>
-      <button type="button" class="btn" onclick="this.closest('dialog').close('yes')">Yes</button>
-    </footer>
-  </div>
-</dialog>
-```
-
-### Loading Dialog
-```html
-<dialog class="dialog" id="loading-dialog" aria-label="Processing">
-  <div>
-    <section class="flex flex-col items-center gap-4 py-8">
-      <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
-      <p>Processing your request...</p>
-    </section>
-  </div>
-</dialog>
-```
-
-## Migrating from 0.x
-- The inner `<article>` wrapper is now a plain `<div>`.
-- Button classes changed: `btn-outline` becomes `class="btn" data-variant="outline"`, `btn-destructive` becomes `class="btn" data-variant="destructive"`, `btn-icon` becomes `class="btn" data-size="icon"` (the close button uses `data-variant="ghost" data-size="icon-sm"`).
-- The close button is no longer positioned with `absolute top-4 right-4`; place it last inside the inner `<div>`.
-- The `.form` wrapper is gone: wrap each control in `<div role="group" class="field">`.
-- Confirmation dialogs should use `class="alert-dialog"`.
-- To keep old button classes working during migration, load `@import "basecoat-css/compat";` after Basecoat.

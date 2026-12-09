@@ -1,0 +1,116 @@
+<!-- Questionnaire - Controlled navigation: Guide someone through a short form, one question at a time. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<form class="questionnaire" id="questionnaire-controlled">
+  <div class="flex justify-end text-sm text-muted-foreground"><output>Current checkpoint: Change scope</output></div>
+  <output aria-label="Question progress"></output>
+  <fieldset name="step-scope">
+    <legend>What may the agent change?</legend>
+    <p>The host stores the active checkpoint while Questionnaire navigates.</p>
+    <label>
+      <input class="input" type="radio" name="scope" value="component" required />
+      <span>Only the target component</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="scope" value="tests" />
+      <span>Component and related tests</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="scope" value="feature" />
+      <span>The complete feature area</span>
+    </label>
+  </fieldset>
+  <fieldset name="step-checks">
+    <legend>Which verification level should it use?</legend>
+    <label>
+      <input class="input" type="radio" name="checks" value="targeted" required />
+      <span>Targeted tests</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="checks" value="package" />
+      <span>Package tests and typecheck</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="checks" value="full" />
+      <span>Full workspace verification</span>
+    </label>
+  </fieldset>
+  <fieldset name="step-output">
+    <legend>What should the agent return when finished?</legend>
+    <label>
+      <input class="input" type="radio" name="output" value="summary" required />
+      <span>Concise summary</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="output" value="diff" />
+      <span>Summary with changed files</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="output" value="handoff" />
+      <span>Detailed implementation handoff</span>
+    </label>
+  </fieldset>
+  <footer>
+    <button type="button" class="btn" data-variant="outline" data-previous>Previous</button>
+    <button type="button" class="btn ms-auto" data-next>Next</button>
+    <button type="submit" class="btn ms-auto">Save workflow</button>
+  </footer>
+</form>
+<script>
+{
+  const form = document.getElementById('questionnaire-controlled');
+  const steps = () => Array.from(form.querySelectorAll('fieldset:not(:disabled)'));
+  const previous = form.querySelector('[data-previous]');
+  const next = form.querySelector('[data-next]');
+  const submit = form.querySelector('[type="submit"]');
+  let current;
+  // Reveal the relevant step before reporting its native validation errors.
+  form.noValidate = true;
+  function valid(step, report = false) {
+    const invalid = step.querySelector(':invalid');
+    if (invalid && report) invalid.reportValidity();
+    return !invalid;
+  }
+  function show(step, focus = true) {
+    current = step;
+    const items = steps();
+    const index = items.indexOf(step);
+    for (const item of form.querySelectorAll('fieldset')) item.hidden = item !== step;
+    previous.hidden = index === 0;
+    next.hidden = index === items.length - 1;
+    submit.hidden = !next.hidden;
+    form.querySelector('[aria-label="Question progress"]').value = (index + 1) + " / " + items.length;
+    onStep(step, index, items.length);
+    if (focus) step.querySelector('input, textarea, select')?.focus({ preventScroll: true });
+  }
+  previous.onclick = () => show(steps()[steps().indexOf(current) - 1]);
+  next.onclick = () => {
+    if (valid(current, true)) show(steps()[steps().indexOf(current) + 1]);
+  };
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing && !next.hidden) {
+      event.preventDefault();
+      next.click();
+    }
+  });
+  const labels = ['Change scope', 'Verification', 'Final output'];
+  function onStep(step, index, count) {
+    form.querySelector('div > output').value = 'Current checkpoint: ' + labels[index];
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const step of steps()) {
+      if (!valid(step)) { show(step); valid(step, true); return; }
+    }
+    const answers = new FormData(form);
+    document.getElementById('toaster').toast({
+      category: null,
+      title: 'Agent workflow configured',
+      description: 'Scope: ' + answers.get('scope') + ' · ' +
+        'Verification: ' + answers.get('checks') + ' · ' +
+        'Output: ' + answers.get('output'),
+    });
+  });
+  show(steps()[0], false);
+}
+</script>

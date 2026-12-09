@@ -1,0 +1,58 @@
+<!-- Chart - Line chart - step: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-step" aria-label="Support queue step chart" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-step", {
+    "type": "line",
+    "labelKey": "day",
+    "data": [
+      {
+        "day": "Mon",
+        "queued": 12
+      },
+      {
+        "day": "Tue",
+        "queued": 18
+      },
+      {
+        "day": "Wed",
+        "queued": 9
+      },
+      {
+        "day": "Thu",
+        "queued": 24
+      },
+      {
+        "day": "Fri",
+        "queued": 16
+      },
+      {
+        "day": "Sat",
+        "queued": 14
+      }
+    ],
+    "series": {
+      "queued": {
+        "label": "Queued",
+        "color": "var(--chart-1)",
+        "dataset": {
+          "borderWidth": 1.5,
+          "stepped": true,
+          "pointRadius": 0,
+          "pointHoverRadius": 4
+        }
+      }
+    },
+    "options": {
+      "scales": {
+        "y": {
+          "beginAtZero": true
+        },
+        "x": {
+          "grid": {
+            "display": false
+          }
+        }
+      }
+    }
+  });
+</script>

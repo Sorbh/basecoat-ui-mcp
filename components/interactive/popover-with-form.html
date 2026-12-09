@@ -1,0 +1,28 @@
+<!-- Popover - With form: Displays floating rich content anchored to a trigger button. -->
+<div id="popover-form" class="popover">
+  <button id="popover-form-trigger" type="button" aria-expanded="false" aria-controls="popover-form-popover" class="btn" data-variant="outline">Open popover</button>
+  <div id="popover-form-popover" data-popover aria-hidden="true" inert data-align="center" class="w-72">
+    <header>
+      <h4>Dimensions</h4>
+      <p>Set the dimensions for the layer.</p>
+    </header>
+    <form class="grid gap-2" onsubmit="event.preventDefault()">
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="popover-form-width">Width</label>
+        <input type="text" id="popover-form-width" value="100%" class="input col-span-2 h-8" autofocus />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="popover-form-max-width">Max. width</label>
+        <input type="text" id="popover-form-max-width" value="300px" class="input col-span-2 h-8" />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="popover-form-height">Height</label>
+        <input type="text" id="popover-form-height" value="25px" class="input col-span-2 h-8" />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="popover-form-max-height">Max. height</label>
+        <input type="text" id="popover-form-max-height" value="none" class="input col-span-2 h-8" />
+      </div>
+    </form>
+  </div>
+</div>

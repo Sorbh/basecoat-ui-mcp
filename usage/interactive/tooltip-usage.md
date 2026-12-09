@@ -1,69 +1,97 @@
-# Tooltip Component Usage
+<!-- Source: https://basecoatui.com/components/tooltip.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-Tooltips show a short text hint on hover and keyboard focus. Basecoat tooltips are **CSS-only and text-only**: add a `data-tooltip` attribute to any element. No JavaScript is required. For rich content (headings, forms, buttons) use a [Popover](popover-usage.md).
-
-## HTML Structure
-Attributes on the trigger element:
-- `data-tooltip="..."` - Tooltip text (required)
-- `data-side="top|bottom|left|right|inline-start|inline-end"` - Position (optional, defaults to `top`)
-- `data-align="start|center|end"` - Alignment (optional, defaults to `center`)
-
-## Basic Implementation
+# Tooltip
 
 ```html
-<button class="btn" data-variant="outline" data-tooltip="Add to library">Hover</button>
+<button type="button" class="btn" data-variant="outline" data-tooltip="Save a copy">Add to library</button>
 ```
 
-## Sides and Alignment
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/tooltip.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your tooltip HTML**
+
+   For a short, redundant visual hint, add `data-tooltip` to the trigger element. Use `data-side` and `data-align` to change the position:
+
+   - `data-tooltip`: Tooltip text.
+   - `data-side` `Optional`: `top`, `bottom`, `left`, `right`, `inline-start`, or `inline-end`. Defaults to `top`.
+   - `data-align` `Optional`: `start`, `center`, or `end`. Defaults to `center`.
+
+   Attribute-based hints are CSS-only and text-only. Give icon-only controls an accessible name and keep essential instructions available independently of the hint. This intentionally differs from shadcn/ui's composed tooltip content, which can render arbitrary markup and uses a portal.
 
 ```html
-<button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="top">Top</button>
-<button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="bottom">Bottom</button>
-<button class="btn" data-variant="outline" data-tooltip="Right side tooltip" data-side="right">Right</button>
-<button class="btn" data-variant="outline" data-tooltip="Bottom aligned tooltip" data-side="bottom" data-align="start">Bottom + Start</button>
-<button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="inline-end">Inline End</button>
+<button class="btn" data-variant="outline" data-tooltip="Tooltip text" data-side="bottom" data-align="center">Bottom</button>
 ```
 
-`inline-start` / `inline-end` follow the document direction and flip under `dir="rtl"`.
+## Examples
 
-## Icon Button
-Icon-only buttons should also carry an `aria-label`.
+### Default
+
+```html
+<button class="btn" data-variant="outline" data-tooltip="Default tooltip">Default</button>
+```
+
+### Long text
+
+Tooltips stay on one line and truncate with an ellipsis when the text exceeds the maximum width. This intentionally differs from shadcn/ui's multiline tooltip content.
+
+```html
+<button class="btn" data-variant="outline" data-tooltip="A tooltip with enough text to exceed the default maximum width and demonstrate truncation">Hover</button>
+```
+
+### Sides
+
+```html
+<div class="flex flex-wrap gap-2">
+  <button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="inline-start">Inline Start</button>
+  <button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="top">Top</button>
+  <button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="bottom">Bottom</button>
+  <button class="btn" data-variant="outline" data-tooltip="Tooltip" data-side="inline-end">Inline End</button>
+</div>
+```
+
+### Icon button
 
 ```html
 <button class="btn" data-variant="ghost" data-size="icon" data-tooltip="Additional information" aria-label="Info"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></button>
 ```
 
-## Disabled Button
-Disabled buttons do not receive hover events, so put the tooltip on a wrapper.
+### Disabled button
 
 ```html
-<span class="inline-block" data-tooltip="This feature is currently unavailable">
-  <button class="btn" data-variant="outline" disabled>Disabled</button>
-</span>
+<span class="inline-block" data-tooltip="This feature is currently unavailable"> <button class="btn" data-variant="outline" disabled>Disabled</button></span>
 ```
 
-## Link
+### Link
 
 ```html
 <a href="#" class="text-primary text-sm underline-offset-4 hover:underline" data-tooltip="Click to read the documentation">Learn more</a>
 ```
 
-## CSS Requirements
-Included in every Basecoat bundle (`basecoat.cdn.min.css` or a style pack). With granular imports:
+### RTL
 
-```css
-@import "tailwindcss";
-@import "basecoat-css/base.css";
-@import "basecoat-css/components/tooltip.css";
-@import "basecoat-css/styles/vega.css";
+```html
+<div dir="rtl" class="flex gap-2">
+  <button class="btn" data-variant="outline" data-tooltip="تلميح" data-side="inline-start">Inline Start</button>
+  <button class="btn" data-variant="outline" data-tooltip="تلميح" data-side="inline-end">Inline End</button>
+</div>
 ```
-
-## Migrating from 0.3.x
-- The `data-tooltip` / `data-side` / `data-align` attributes are unchanged.
-- Update the trigger classes: `btn-outline` becomes `class="btn" data-variant="outline"`, `btn-icon-ghost` becomes `class="btn" data-variant="ghost" data-size="icon"`.
-
-## Accessibility Notes
-- Tooltip text is a visual hint; keep essential information in the visible label or `aria-label`
-- Tooltips appear on keyboard focus as well as hover, so use them on focusable elements
-- Keep text short; tooltips cannot contain markup

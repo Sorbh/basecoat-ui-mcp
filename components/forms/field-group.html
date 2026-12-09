@@ -1,0 +1,30 @@
+<!-- Field - Field group: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<div role="group" aria-label="Notification preferences" class="fieldset">
+  <fieldset class="fieldset">
+    <legend data-variant="label">Responses</legend>
+    <p>Get notified when ChatGPT responds to requests that take time, like research or image generation.</p>
+    <div role="group" aria-label="Response notifications">
+      <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+        <input id="push-responses" type="checkbox" checked disabled />
+        <label for="push-responses" class="font-normal">Push notifications</label>
+      </div>
+    </div>
+  </fieldset>
+  <div class="field-separator">
+    <hr role="separator" />
+  </div>
+  <fieldset class="fieldset">
+    <legend data-variant="label">Tasks</legend>
+    <p>Get notified when tasks you've created have updates. <a href="#">Manage tasks</a></p>
+    <div role="group" aria-label="Task notifications">
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="push-tasks" type="checkbox" />
+        <label for="push-tasks" class="font-normal">Push notifications</label>
+      </div>
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="email-tasks" type="checkbox" />
+        <label for="email-tasks" class="font-normal">Email notifications</label>
+      </div>
+    </div>
+  </fieldset>
+</div>

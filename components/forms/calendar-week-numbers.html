@@ -1,0 +1,19 @@
+<!-- Calendar - Week numbers: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="card w-fit max-w-full p-0">
+  <div class="calendar" id="weeks-calendar">
+    <input hidden />
+  </div>
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('weeks-calendar');
+basecoat.calendar(root, {
+  weekNumbers: true, defaultDate: new Date(year, 0, 12),
+  getWeek(date) {
+    // The grid starts on Sunday. Flatpickr supplies the Saturday ending each row.
+    const first = new Date(Date.UTC(date.getFullYear(), 0, 1));
+    const days = (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - first) / 86400000;
+    return String(1 + Math.floor((days + first.getUTCDay()) / 7)).padStart(2, '0');
+  }
+});
+</script>

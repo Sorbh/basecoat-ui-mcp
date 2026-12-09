@@ -1,0 +1,359 @@
+<!-- Source: https://basecoatui.com/components/combobox.md (Basecoat 1.4.5, MIT License) -->
+
+# Combobox
+
+```html
+<div id="framework-combobox" class="combobox">
+  <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="framework-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="framework-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="framework-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="Next.js">Next.js</div>
+      <div role="option" data-value="SvelteKit">SvelteKit</div>
+      <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+      <div role="option" data-value="Remix">Remix</div>
+      <div role="option" data-value="Astro">Astro</div>
+    </div>
+  </div>
+  <input type="hidden" name="framework" value="" />
+</div>
+```
+
+## Usage
+
+Click the input, type, or press an arrow key to open suggestions. Tabbing into the input leaves the list closed. Moving focus outside the combobox dismisses it.
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Combobox component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/scrollbar.css";
+@import "basecoat-css/components/popover.css";
+@import "basecoat-css/components/combobox.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Include JavaScript**
+
+   Copy or serve the full Basecoat JavaScript bundle.
+
+```html
+<script src="/assets/js/all.min.js" defer></script>
+```
+
+   Or copy or serve the Basecoat runtime and Combobox script.
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/combobox.min.js" defer></script>
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  3. **Add your combobox HTML**
+
+   Combobox is input-first. The visible input filters the list; the hidden input stores the submitted value.
+
+```html
+<div id="framework-combobox" class="combobox w-[240px]">
+  <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="framework-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="framework-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="framework-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="Next.js">Next.js</div>
+      <div role="option" data-value="SvelteKit">SvelteKit</div>
+      <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+      <div role="option" data-value="Remix">Remix</div>
+      <div role="option" data-value="Astro">Astro</div>
+    </div>
+  </div>
+  <input type="hidden" name="framework" value="" />
+</div>
+```
+
+Pressing Escape in the input closes an open suggestions popup without dismissing an enclosing dialog. Once the popup is closed, press Escape again to dismiss the dialog.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="combobox"&gt;</code></dt>
+  <dd>
+    Root element. Add <code>data-auto-highlight="true"</code> to make the first visible option active when the list opens or filters. Add <code>data-close-on-select="true"</code> to close after choosing in multiple mode. Add <code>data-format="object"</code> to serialize selected values as objects. Add <code>data-filter="manual"</code> when your app owns filtering.
+    <dl>
+      <dt><code>&lt;input type="text" role="combobox"&gt;</code></dt>
+      <dd>The editable control. It can be a direct child, inside <code>.input-group</code>, or inside <code>data-popover</code> for popup mode.</dd>
+      <dt><code>&lt;button aria-haspopup="listbox"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>Opens the list from an input group or popup trigger. In popup mode, include a child with <code>data-value</code> and optional <code>data-placeholder</code> to display the selected value.</dd>
+      <dt><code>&lt;button data-clear&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>Clears the current selection. Put the clear icon inside the button.</dd>
+      <dt><code>&lt;svg class="combobox-trigger-icon"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>Decorative trailing icon for input-style comboboxes. Replace the SVG to customize the icon.</dd>
+      <dt><code>&lt;div data-popover&gt;</code></dt>
+      <dd>The suggestions popup. Use <code>data-side</code> and <code>data-align</code> like Popover.</dd>
+      <dt><code>&lt;div role="listbox"&gt;</code></dt>
+      <dd>The suggestions list. Add <code>aria-multiselectable="true"</code> in multiple mode. The component uses that attribute to render selected chips around the input.</dd>
+      <dt><code>&lt;div role="option" data-value="..."&gt;</code></dt>
+      <dd>Selectable option. Options can contain custom HTML; use <code>data-label</code> when the input should display different text than the rendered content. Optional <code>data-filter</code> overrides matching text, <code>data-keywords</code> adds search terms, and <code>data-force</code> keeps an option visible regardless of the query.</dd>
+      <dt><code>&lt;input type="hidden"&gt;</code></dt>
+      <dd>Submitted value. Single mode stores a string; multiple mode stores a JSON array. With <code>data-format="object"</code>, selected values are stored as objects.</dd>
+    </dl>
+  </dd>
+</dl>
+
+### JavaScript API
+
+| API | Type | Description |
+| --- | --- | --- |
+| `change` | Event | Dispatched on selection changes with `event.detail.value` and `event.detail.selected`. |
+| `combobox.value` | Property | Gets or sets the current value (string in single mode, array in multiple mode). |
+| `combobox.selected` | Property | Read-only current selection (`{ value, label }`, `null` when empty, or an array of objects in multiple mode). |
+| `combobox.setValue(value)` | Method | Sets the selected value from a plain value or `{ value, label }` object. |
+| `combobox.clear()` | Method | Clears the selected value. |
+| `combobox.refresh()` | Method | Rescans options after children change inside the existing `role="listbox"` element. |
+| `combobox.close()` | Method | Closes the suggestions list. |
+| `combobox.select(value)` | Method | Selects an option by value. `selectByValue(value)` is an alias. |
+| `combobox.deselect(value)` | Method | Removes a selected value in multiple mode. |
+| `combobox.toggle(value)` | Method | Toggles a value in multiple mode. |
+| `combobox.selectAll()` | Method | Selects all available options in multiple mode. |
+| `combobox.selectNone()` | Method | Clears the selection in multiple mode. |
+
+After the owning form resets, Basecoat restores the initial selection and submitted value on the next task, without emitting a change event. If you call `form.reset()` and immediately need the restored `FormData`, read it in a `setTimeout` callback.
+
+## Examples
+
+### Multiple
+
+```html
+<div id="frameworks-combobox" class="combobox w-full" data-auto-highlight="true">
+  <input type="text" role="combobox" aria-label="Frameworks" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="frameworks-combobox-listbox" />
+  <div id="frameworks-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="frameworks-combobox-listbox" aria-orientation="vertical" aria-multiselectable="true" data-empty="No items found.">
+      <div role="option" data-value="Next.js">Next.js</div>
+      <div role="option" data-value="SvelteKit">SvelteKit</div>
+      <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+      <div role="option" data-value="Remix">Remix</div>
+      <div role="option" data-value="Astro">Astro</div>
+    </div>
+  </div>
+  <input type="hidden" name="frameworks" value='["Next.js"]' />
+</div>
+```
+
+### Clear button
+
+```html
+<div id="clear-combobox" class="combobox">
+  <div class="input-group">
+    <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="clear-combobox-listbox" />
+    <span role="group" data-align="inline-end">
+      <button type="button" data-clear aria-label="Clear selection"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Open suggestions" aria-haspopup="listbox" aria-expanded="false" aria-controls="clear-combobox-listbox"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    </span>
+  </div>
+  <div id="clear-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="clear-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="Next.js">Next.js</div>
+      <div role="option" data-value="SvelteKit">SvelteKit</div>
+      <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+      <div role="option" data-value="Remix">Remix</div>
+      <div role="option" data-value="Astro">Astro</div>
+    </div>
+  </div>
+  <input type="hidden" name="framework-clear" value="Next.js" />
+</div>
+```
+
+### Groups
+
+```html
+<div id="timezone-combobox" class="combobox">
+  <input type="text" role="combobox" placeholder="Select a timezone" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="timezone-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="timezone-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="timezone-combobox-listbox" class="scrollbar scrollbar-thin" aria-orientation="vertical" data-empty="No timezones found.">
+      <div role="group" aria-labelledby="timezone-americas">
+        <div data-group-label aria-hidden="true" id="timezone-americas">Americas</div>
+        <div role="option" data-value="(GMT-5) New York">(GMT-5) New York</div>
+        <div role="option" data-value="(GMT-8) Los Angeles">(GMT-8) Los Angeles</div>
+        <div role="option" data-value="(GMT-6) Chicago">(GMT-6) Chicago</div>
+        <div role="option" data-value="(GMT-5) Toronto">(GMT-5) Toronto</div>
+        <div role="option" data-value="(GMT-8) Vancouver">(GMT-8) Vancouver</div>
+        <div role="option" data-value="(GMT-3) São Paulo">(GMT-3) São Paulo</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="timezone-europe">
+        <div data-group-label aria-hidden="true" id="timezone-europe">Europe</div>
+        <div role="option" data-value="(GMT+0) London">(GMT+0) London</div>
+        <div role="option" data-value="(GMT+1) Paris">(GMT+1) Paris</div>
+        <div role="option" data-value="(GMT+1) Berlin">(GMT+1) Berlin</div>
+        <div role="option" data-value="(GMT+1) Rome">(GMT+1) Rome</div>
+        <div role="option" data-value="(GMT+1) Madrid">(GMT+1) Madrid</div>
+        <div role="option" data-value="(GMT+1) Amsterdam">(GMT+1) Amsterdam</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="timezone-asia-pacific">
+        <div data-group-label aria-hidden="true" id="timezone-asia-pacific">Asia/Pacific</div>
+        <div role="option" data-value="(GMT+9) Tokyo">(GMT+9) Tokyo</div>
+        <div role="option" data-value="(GMT+8) Shanghai">(GMT+8) Shanghai</div>
+        <div role="option" data-value="(GMT+8) Singapore">(GMT+8) Singapore</div>
+        <div role="option" data-value="(GMT+4) Dubai">(GMT+4) Dubai</div>
+        <div role="option" data-value="(GMT+11) Sydney">(GMT+11) Sydney</div>
+        <div role="option" data-value="(GMT+9) Seoul">(GMT+9) Seoul</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### Custom items
+
+```html
+<div id="country-combobox" class="combobox">
+  <input type="text" role="combobox" placeholder="Search countries" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="country-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="country-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="country-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="argentina" data-label="Argentina" data-filter="Argentina South America"><span class="flex flex-col"><span>Argentina</span><span class="text-muted-foreground text-xs">South America</span></span></div>
+      <div role="option" data-value="australia" data-label="Australia" data-filter="Australia Oceania"><span class="flex flex-col"><span>Australia</span><span class="text-muted-foreground text-xs">Oceania</span></span></div>
+      <div role="option" data-value="japan" data-label="Japan" data-filter="Japan Asia"><span class="flex flex-col"><span>Japan</span><span class="text-muted-foreground text-xs">Asia</span></span></div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### Invalid
+
+```html
+<div role="group" class="field" data-invalid="true">
+  <label for="invalid-combobox-input">Framework</label>
+  <div id="invalid-combobox" class="combobox">
+    <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="invalid-combobox-listbox" id="invalid-combobox-input" aria-invalid="true" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+    <div id="invalid-combobox-popover" data-popover aria-hidden="true">
+      <div role="listbox" id="invalid-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+        <div role="option" data-value="Next.js">Next.js</div>
+        <div role="option" data-value="SvelteKit">SvelteKit</div>
+        <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+        <div role="option" data-value="Remix">Remix</div>
+        <div role="option" data-value="Astro">Astro</div>
+      </div>
+    </div>
+    <input type="hidden" value="" />
+  </div>
+  <p role="alert">Select a framework to continue.</p>
+</div>
+```
+
+### Disabled
+
+```html
+<div id="disabled-combobox" class="combobox">
+  <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="disabled-combobox-listbox" disabled /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="disabled-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="disabled-combobox-listbox" aria-orientation="vertical">
+      <div role="option" data-value="Next.js">Next.js</div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### Auto highlight
+
+Auto highlight makes the first visible option active when the list opens or filters, so pressing Enter can select it without arrowing first.
+
+```html
+<div id="auto-highlight-combobox" class="combobox" data-auto-highlight="true">
+  <input type="text" role="combobox" placeholder="Select a framework" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="auto-highlight-combobox-listbox" /><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6" /></svg>
+  <div id="auto-highlight-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="auto-highlight-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="Next.js">Next.js</div>
+      <div role="option" data-value="SvelteKit">SvelteKit</div>
+      <div role="option" data-value="Nuxt.js">Nuxt.js</div>
+      <div role="option" data-value="Remix">Remix</div>
+      <div role="option" data-value="Astro">Astro</div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### Popup
+
+```html
+<div id="popup-combobox" class="combobox">
+  <button type="button" class="btn w-64 justify-between font-normal" data-variant="outline" aria-haspopup="listbox" aria-expanded="false" aria-controls="popup-combobox-listbox">
+    <span data-value data-placeholder="Select country">Select country</span>
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="popup-combobox-popover" data-popover aria-hidden="true">
+    <div class="input-group">
+      <input type="text" role="combobox" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="popup-combobox-listbox" />
+    </div>
+    <div role="listbox" id="popup-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="argentina" data-label="Argentina">Argentina</div>
+      <div role="option" data-value="australia" data-label="Australia">Australia</div>
+      <div role="option" data-value="brazil" data-label="Brazil">Brazil</div>
+      <div role="option" data-value="canada" data-label="Canada">Canada</div>
+      <div role="option" data-value="japan" data-label="Japan">Japan</div>
+      <div role="option" data-value="united-states" data-label="United States">United States</div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### Input group
+
+```html
+<div id="input-group-combobox" class="combobox w-60">
+  <div class="input-group">
+    <span data-align="inline-start"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+    <input type="text" role="combobox" placeholder="Select a timezone" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="input-group-combobox-listbox" />
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-align="inline-end" aria-label="Open suggestions" aria-haspopup="listbox" aria-expanded="false" aria-controls="input-group-combobox-listbox"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+  </div>
+  <div id="input-group-combobox-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="input-group-combobox-listbox" aria-orientation="vertical" data-empty="No timezones found.">
+      <div role="group" aria-labelledby="input-group-americas">
+        <div data-group-label aria-hidden="true" id="input-group-americas">Americas</div>
+        <div role="option" data-value="(GMT-5) New York">(GMT-5) New York</div>
+        <div role="option" data-value="(GMT-8) Los Angeles">(GMT-8) Los Angeles</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="input-group-europe">
+        <div data-group-label aria-hidden="true" id="input-group-europe">Europe</div>
+        <div role="option" data-value="(GMT+0) London">(GMT+0) London</div>
+        <div role="option" data-value="(GMT+1) Paris">(GMT+1) Paris</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>
+```
+
+### RTL
+
+```html
+<div dir="rtl" class="field w-full max-w-xs">
+  <label for="rtl-combobox-input">الفئات</label>
+  <div id="rtl-combobox" class="combobox w-full" data-auto-highlight="true">
+    <input id="rtl-combobox-input" type="text" role="combobox" placeholder="أضف فئات" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="rtl-combobox-listbox" />
+    <div id="rtl-combobox-popover" data-popover aria-hidden="true">
+      <div role="listbox" id="rtl-combobox-listbox" aria-orientation="vertical" aria-multiselectable="true" data-empty="لم يتم العثور على فئات.">
+        <div role="option" data-value="technology" data-label="التكنولوجيا">التكنولوجيا</div>
+        <div role="option" data-value="design" data-label="التصميم">التصميم</div>
+        <div role="option" data-value="business" data-label="الأعمال">الأعمال</div>
+        <div role="option" data-value="marketing" data-label="التسويق">التسويق</div>
+      </div>
+    </div>
+    <input type="hidden" value='["technology"]' />
+  </div>
+</div>
+```

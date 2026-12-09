@@ -1,0 +1,58 @@
+<!-- Chart - Line chart - linear: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-line" aria-label="Revenue line chart" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-line", {
+    "type": "line",
+    "labelKey": "month",
+    "data": [
+      {
+        "month": "Jan",
+        "revenue": 42
+      },
+      {
+        "month": "Feb",
+        "revenue": 68
+      },
+      {
+        "month": "Mar",
+        "revenue": 61
+      },
+      {
+        "month": "Apr",
+        "revenue": 90
+      },
+      {
+        "month": "May",
+        "revenue": 112
+      },
+      {
+        "month": "Jun",
+        "revenue": 128
+      }
+    ],
+    "series": {
+      "revenue": {
+        "label": "Revenue",
+        "color": "var(--chart-1)",
+        "dataset": {
+          "borderWidth": 1.5,
+          "tension": 0,
+          "pointRadius": 0,
+          "pointHoverRadius": 4
+        }
+      }
+    },
+    "options": {
+      "scales": {
+        "y": {
+          "beginAtZero": true
+        },
+        "x": {
+          "grid": {
+            "display": false
+          }
+        }
+      }
+    }
+  });
+</script>

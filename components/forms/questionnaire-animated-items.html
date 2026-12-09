@@ -1,0 +1,116 @@
+<!-- Questionnaire - Animated items: Guide someone through a short form, one question at a time. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<form class="questionnaire" id="questionnaire-animated">
+  <output aria-label="Question progress"></output>
+  <fieldset name="step-task">
+    <legend>What should the agent do?</legend>
+    <p>Choose the task for this run.</p>
+    <label>
+      <input class="input" type="radio" name="task" value="implement" required />
+      <span>Implement the requested change</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="task" value="debug" />
+      <span>Debug the current behavior</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="task" value="review" />
+      <span>Review the implementation</span>
+    </label>
+  </fieldset>
+  <fieldset name="step-review">
+    <legend>How should the work be reviewed?</legend>
+    <p>Select the verification depth.</p>
+    <label>
+      <input class="input" type="radio" name="review" value="targeted" required />
+      <span>Targeted checks</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="review" value="complete" />
+      <span>Complete test suite</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="review" value="manual" />
+      <span>Tests and manual QA</span>
+    </label>
+  </fieldset>
+  <fieldset name="step-delivery">
+    <legend>How should the result be delivered?</legend>
+    <p>Choose the final handoff format.</p>
+    <label>
+      <input class="input" type="radio" name="delivery" value="summary" required />
+      <span>Concise summary</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="delivery" value="diff" />
+      <span>Summary and changed files</span>
+    </label>
+    <label>
+      <input class="input" type="radio" name="delivery" value="handoff" />
+      <span>Detailed review handoff</span>
+    </label>
+  </fieldset>
+  <footer>
+    <button type="button" class="btn" data-variant="outline" data-previous>Previous</button>
+    <button type="button" class="btn ms-auto" data-next>Next</button>
+    <button type="submit" class="btn ms-auto">Save workflow</button>
+  </footer>
+</form>
+<script>
+{
+  const form = document.getElementById('questionnaire-animated');
+  const steps = () => Array.from(form.querySelectorAll('fieldset:not(:disabled)'));
+  const previous = form.querySelector('[data-previous]');
+  const next = form.querySelector('[data-next]');
+  const submit = form.querySelector('[type="submit"]');
+  let current;
+  // Reveal the relevant step before reporting its native validation errors.
+  form.noValidate = true;
+  function valid(step, report = false) {
+    const invalid = step.querySelector(':invalid');
+    if (invalid && report) invalid.reportValidity();
+    return !invalid;
+  }
+  function show(step, focus = true) {
+    current = step;
+    const items = steps();
+    const index = items.indexOf(step);
+    for (const item of form.querySelectorAll('fieldset')) item.hidden = item !== step;
+    previous.hidden = index === 0;
+    next.hidden = index === items.length - 1;
+    submit.hidden = !next.hidden;
+    form.querySelector('[aria-label="Question progress"]').value = (index + 1) + " / " + items.length;
+    onStep(step, index, items.length);
+    if (focus) step.querySelector('input, textarea, select')?.focus({ preventScroll: true });
+  }
+  previous.onclick = () => show(steps()[steps().indexOf(current) - 1]);
+  next.onclick = () => {
+    if (valid(current, true)) show(steps()[steps().indexOf(current) + 1]);
+  };
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing && !next.hidden) {
+      event.preventDefault();
+      next.click();
+    }
+  });
+  function onStep(step, index, count) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) step.animate([{ opacity: 0 }, { opacity: 1 }], 180);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const step of steps()) {
+      if (!valid(step)) { show(step); valid(step, true); return; }
+    }
+    const answers = new FormData(form);
+    document.getElementById('toaster').toast({
+      category: null,
+      title: 'Agent workflow saved',
+      description: 'Task: ' + answers.get('task') + ' · ' +
+        'Review: ' + answers.get('review') + ' · ' +
+        'Delivery: ' + answers.get('delivery'),
+    });
+  });
+  show(steps()[0], false);
+}
+</script>

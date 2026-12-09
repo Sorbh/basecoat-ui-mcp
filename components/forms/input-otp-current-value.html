@@ -1,0 +1,17 @@
+<!-- Input OTP - Current value: A single native input presented as a group of one-time-code slots. -->
+<div class="grid justify-items-center gap-2">
+  <div class="input-otp" id="otp-current">
+    <input class="input" type="text" name="code" aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="6" value="" dir="ltr" oninput="document.getElementById('otp-value').textContent = this.value ? 'You entered: ' + this.value : 'Enter your one-time password.'" />
+    <div aria-hidden="true">
+      <div>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <output id="otp-value" class="text-center text-sm">Enter your one-time password.</output>
+</div>

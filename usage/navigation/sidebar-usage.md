@@ -1,33 +1,58 @@
-# Sidebar Component Usage
+<!-- Source: https://basecoatui.com/components/sidebar.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The sidebar component is an `<aside>` placed next to your page content. Basecoat handles the fixed positioning, the mobile overlay, active states, nested lists and the styling of `details` submenus. Your app still owns the navigation data and the current route.
+# Sidebar
 
-## JavaScript Requirements
+## Usage
 
-### Required Scripts
-```html
-<!-- Include Basecoat CSS and JavaScript -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/sidebar.min.js" defer></script>
+Sidebar uses a native `<aside>` next to your page content. Basecoat owns the fixed positioning, overlay behavior, active states, nested lists, and `details` submenu styling. Your app still owns the navigation data and current route.
 
-<!-- Or load every component script at once -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
 ```
 
-## HTML Structure
+   Or import only the base CSS, Sidebar component CSS, and one style pack.
 
-### Basic Sidebar Structure
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/scrollbar.css";
+@import "basecoat-css/components/sidebar.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Include JavaScript**
+
+   Copy or serve the full Basecoat JavaScript bundle.
+
+```html
+<script src="/assets/js/all.min.js" defer></script>
+```
+
+   Or copy or serve the Basecoat runtime and Sidebar script.
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/sidebar.min.js" defer></script>
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  3. **Add your sidebar HTML**
+
 ```html
 <aside id="sidebar" class="sidebar" data-side="left">
   <nav aria-label="Sidebar navigation">
-    <section class="scrollbar-sm">
+    <section class="scrollbar scrollbar-thin">
       <div role="group" aria-labelledby="group-label-content-1">
         <h3 id="group-label-content-1">Getting started</h3>
         <ul>
           <li>
-            <a href="#" aria-current="page">
+            <a href="#">
               <svg class="lucide lucide-square-terminal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 2-2-2-2" /><path d="M11 13h4" /><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></svg>
               <span>Playground</span>
             </a>
@@ -40,13 +65,14 @@ The sidebar component is an `<aside>` placed next to your page content. Basecoat
           </li>
           <li>
             <details id="submenu-content-1-3">
-              <summary aria-controls="submenu-content-1-3-content">
+              <summary aria-controls="submenu-content-1-3-content"><svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>
                 <span>Settings</span>
               </summary>
               <ul id="submenu-content-1-3-content">
                 <li><a href="#"><span>General</span></a></li>
                 <li><a href="#"><span>Team</span></a></li>
                 <li><a href="#"><span>Billing</span></a></li>
+                <li><a href="#"><span>Limits</span></a></li>
               </ul>
             </details>
           </li>
@@ -56,105 +82,62 @@ The sidebar component is an `<aside>` placed next to your page content. Basecoat
   </nav>
 </aside>
 <main>
-  <button type="button" class="btn" data-variant="ghost" data-size="icon" aria-label="Toggle sidebar" onclick="document.getElementById('sidebar')?.toggle()">
-    <svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /></svg>
-  </button>
+  <button type="button" aria-controls="sidebar" aria-expanded="true" onclick="document.getElementById('sidebar')?.toggle()">Toggle sidebar</button>
   <h1>Content</h1>
 </main>
 ```
 
-## Component Elements
+> **Differences with shadcn/ui**
+> Basecoat intentionally supports the stable HTML sidebar surface: fixed left/right sidebars, mobile overlay behavior, grouped navigation, active states, and native `details` submenus. It does not expose shadcn/ui's React provider, rail, inset/floating variants, icon-only collapse mode, dedicated menu-action, menu-badge, or menu-skeleton APIs. Because Sidebar stays a single `<aside>` rather than a mobile `<dialog>`, opening it on mobile keeps keyboard Tab navigation inside the sidebar without marking sibling page elements `inert` (so dialogs, live regions, and toasts outside the sidebar remain interactive). Use [Sheet](https://basecoatui.com/components/sheet) if you need native modal `<dialog>` screen-reader isolation on mobile.
 
-| Element | Required | Description |
-| --- | --- | --- |
-| `<aside class="sidebar" id="...">` | Yes | Sidebar root. Supports `data-side="left\|right"`, `data-initial-open="false"`, `data-initial-mobile-open="true"` and `data-breakpoint`. JavaScript manages `aria-hidden`, `inert` and `data-sidebar-initialized`. |
-| `<nav aria-label="...">` | Yes | Navigation landmark inside the sidebar. |
-| `<header>` | Optional | Branding, workspace switcher or persistent actions (inside `nav`). |
-| `<section class="scrollbar-sm">` | Yes | Scrollable content region between the header and footer. |
-| `<div role="group" aria-labelledby="...">` | Optional | Named navigation group with a heading (`<h3>`) as label. |
-| `<ul>` + `<li>` | Yes | Menu and menu items. Nested lists get their own spacing and border. |
-| `<a>` / `<button>` | Yes | Menu item control. Supports `data-variant="default\|outline"`, `data-size="default\|sm\|lg"`, `data-active="true"`, `disabled` (buttons) and `aria-disabled="true"`. Prefer `aria-current="page"` on the current link. |
-| `<details>` / `<summary>` | Optional | Collapsible submenu. Put the nested `<ul>` right after `<summary>`; `summary` takes the same active, variant and size attributes. |
-| `<hr role="separator">` | Optional | Separator between groups. |
-| `<footer>` | Optional | Account controls or status (inside `nav`). |
-| `<main>` | Yes | Page content. Must be the sibling immediately after the sidebar to receive the desktop margin. |
+### HTML structure
 
-### Root Options
-| Attribute | Description |
-| --- | --- |
-| `data-side="left"` / `"right"` | Physical viewport side (not flipped in RTL). |
-| `data-initial-open="false"` | Start closed on desktop. |
-| `data-initial-mobile-open="true"` | Start open on mobile. |
-| `data-breakpoint="..."` | Width at which the sidebar switches between mobile and desktop behavior. |
+Basecoat maps shadcn/ui's sidebar composition to regular navigation HTML: an `<aside>` root, one `<nav>`, optional header/footer regions, grouped lists, item controls, and native `<details>` for nested menus.
 
-## Implementation Examples
+<dl>
+  <dt><code>&lt;aside class="sidebar"&gt;</code></dt>
+  <dd>
+    Sidebar root. Supports <code>id</code>, <code>data-side="left|right"</code>, <code>data-initial-open="false"</code>, <code>data-initial-mobile-open="true"</code>, and <code>data-breakpoint</code>. JavaScript manages <code>aria-hidden</code>, <code>inert</code>, and the internal <code>data-sidebar-initialized</code> flag.
+    <dl>
+      <dt><code>&lt;nav aria-label="..."&gt;</code></dt>
+      <dd>
+        Navigation landmark inside the sidebar.
+        <dl>
+          <dt><code>&lt;header&gt;</code></dt>
+          <dd>Optional header for branding, workspace controls, user controls, or persistent actions.</dd>
+          <dt><code>&lt;section&gt;</code></dt>
+          <dd>
+            Scrollable content region between the optional header and footer.
+            <dl>
+              <dt><code>&lt;div role="group" aria-labelledby="..."&gt;</code></dt>
+              <dd>Named navigation group. Use a heading element as the group label.</dd>
+              <dt><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></dt>
+              <dd>
+                Menu and menu item structure. Top-level lists and nested submenu lists receive different spacing and borders.
+                <dl>
+                  <dt><code>&lt;a&gt;</code> / <code>&lt;button&gt;</code></dt>
+                  <dd>Menu item control. Use links for navigation and buttons for actions. Supports <code>data-variant="default|outline"</code>, <code>data-size="default|sm|lg"</code>, <code>data-active="true"</code>, <code>disabled</code> on buttons, and <code>aria-disabled="true"</code> on custom-disabled controls. For links, prefer <code>&lt;a aria-current="page"&gt;</code> for the current page. Add <code>data-keep-mobile-sidebar-open</code> on a clicked link, button, or ancestor when that control should not close the mobile sidebar.</dd>
+                  <dt><code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code></dt>
+                  <dd>Native disclosure for collapsible submenus. Put the nested <code>&lt;ul&gt;</code> directly after <code>&lt;summary&gt;</code>. The <code>&lt;summary&gt;</code> supports the same active, variant, and size attributes as menu item controls. Add <code>id</code> and <code>aria-controls</code> when the relationship is not obvious from nearby markup.</dd>
+                  <dt><code>&lt;hr role="separator"&gt;</code></dt>
+                  <dd>Optional separator between groups or menu sections.</dd>
+                </dl>
+              </dd>
+            </dl>
+          </dd>
+          <dt><code>&lt;footer&gt;</code></dt>
+          <dd>Optional footer for account controls, status, or persistent actions.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+  <dt><code>&lt;main&gt;</code></dt>
+  <dd>Sibling content wrapper. The desktop margin applies to the sibling immediately after the sidebar.</dd>
+</dl>
 
-### Header, Footer and Separator
-```html
-<aside id="sidebar" class="sidebar" data-side="left">
-  <nav aria-label="App navigation">
-    <header>
-      <a href="/" class="font-semibold">Acme Inc</a>
-    </header>
-    <section class="scrollbar-sm">
-      <div role="group" aria-labelledby="group-main">
-        <h3 id="group-main">Main</h3>
-        <ul>
-          <li><a href="/dashboard" aria-current="page"><span>Dashboard</span></a></li>
-          <li><a href="/projects"><span>Projects</span></a></li>
-        </ul>
-      </div>
-      <hr role="separator">
-      <div role="group" aria-labelledby="group-admin">
-        <h3 id="group-admin">Admin</h3>
-        <ul>
-          <li><a href="/users"><span>Users</span></a></li>
-          <li><button type="button" disabled><span>Audit log</span></button></li>
-        </ul>
-      </div>
-    </section>
-    <footer>
-      <a href="/account" data-variant="outline" data-size="lg"><span>John Doe</span></a>
-    </footer>
-  </nav>
-</aside>
-<main>
-  <!-- Page content -->
-</main>
-```
+Set `--sidebar-width` and `--sidebar-mobile-width` on `:root` or the sidebar root to override the default `16rem` desktop width and `18rem` mobile width.
 
-### Right Sidebar Closed by Default
-```html
-<aside id="details-sidebar" class="sidebar" data-side="right" data-initial-open="false">
-  <nav aria-label="Details">
-    <section class="scrollbar-sm">
-      <ul>
-        <li><a href="#overview" data-active="true"><span>Overview</span></a></li>
-        <li><a href="#activity"><span>Activity</span></a></li>
-      </ul>
-    </section>
-  </nav>
-</aside>
-```
-
-### Keep the Mobile Sidebar Open
-By default clicking an item closes the sidebar on mobile. Add `data-keep-mobile-sidebar-open` to the control (or an ancestor) to keep it open.
-```html
-<li><button type="button" data-keep-mobile-sidebar-open onclick="toggleFilters()"><span>Filters</span></button></li>
-```
-
-### Custom Width
-```css
-:root {
-  --sidebar-width: 18rem;        /* default 16rem */
-  --sidebar-mobile-width: 20rem; /* default 18rem */
-}
-```
-
-### RTL
-Set `dir="rtl"` on the sidebar or a parent element. `data-side` stays physical: `left` and `right` refer to viewport sides.
-
-## JavaScript API
+### JavaScript API
 
 | API | Type | Description |
 | --- | --- | --- |
@@ -162,42 +145,23 @@ Set `dir="rtl"` on the sidebar or a parent element. `data-side` stays physical: 
 | `sidebar.close()` | Method | Closes the sidebar. |
 | `sidebar.toggle()` | Method | Toggles the sidebar. |
 
-`sidebar` is the `<aside class="sidebar">` element.
+## Examples
 
-```javascript
-const sidebar = document.getElementById('sidebar');
+### Link with a trailing badge
 
-sidebar.toggle();
-sidebar.open();
-sidebar.close();
+A sidebar link truncates its final direct-child `<span>` by default. When a badge follows the label inside the link, put `truncate` on the label so long text stays on one line with an ellipsis. The `badge` class already prevents the badge from shrinking. If you wrap the badge in another element, put `shrink-0` on that wrapper.
+
+```html
+<li>
+  <a href="/roles">
+    <span class="truncate">Roles and permissions</span>
+    <span class="badge ms-auto" data-variant="outline">Pro</span>
+  </a>
+</li>
 ```
 
-### Updating the Active Item
-```javascript
-function setActive(href) {
-  document.querySelectorAll('#sidebar a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
-  document.querySelector(`#sidebar a[href="${href}"]`)?.setAttribute('aria-current', 'page');
-}
-```
+In shadcn/ui, a `SidebarMenuItem` can also contain a separate badge alongside its menu button. See the [upstream sidebar badge example](https://ui.shadcn.com/docs/components/base/sidebar#sidebarmenubadge).
 
-## Limitations
-Basecoat supports the stable HTML sidebar: fixed left/right sidebars, the mobile overlay, grouped navigation, active states and native `details` submenus. It does not include shadcn/ui's rail, inset/floating variants, icon-only collapse mode, menu actions, menu badges or menu skeletons.
+### RTL
 
-## Accessibility Guidelines
-- Give the `<nav>` a descriptive `aria-label`
-- Label each group with a heading referenced by `aria-labelledby`
-- Mark the current page with `aria-current="page"`
-- Give icon-only toggle buttons an `aria-label`
-- Use links for navigation and buttons for actions
-
-## Best Practices
-- Keep group labels short and items to a scannable number
-- Use `details` submenus for one extra level only
-- Put the toggle button in a persistent header inside `<main>`
-- Render `aria-current` on the server based on the current route
-
-## Migrating from 0.x
-- The `basecoat:sidebar` document event was removed. Replace `document.dispatchEvent(new CustomEvent('basecoat:sidebar', ...))` with `document.getElementById('sidebar').toggle()`, `.open()` or `.close()`.
-- The scroll region uses `scrollbar-sm` (0.x used `scrollbar-thin`).
-- Include `sidebar.min.js` (or `all.min.js`) from the 1.0.2 CDN path `dist/js/`.
-- To keep old class names working temporarily, load `@import "basecoat-css/compat";` after Basecoat.
+Set `dir="rtl"` on the sidebar or a parent element. Logical spacing, nested borders, and item content follow document direction. `data-side` is physical: `left` and `right` refer to viewport sides.

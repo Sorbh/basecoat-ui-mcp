@@ -3,7 +3,7 @@
 
 ## 🎨 CSS Framework Hierarchy & Rules
 
-This style guide establishes the CSS framework hierarchy and usage rules for the Digital Photo Frame application. It targets **Basecoat CSS 1.0.2**.
+This style guide establishes the CSS framework hierarchy and usage rules for the Digital Photo Frame application. It targets **Basecoat CSS 1.4.5**.
 
 ### **Priority Order (Most to Least Preferred)**
 
@@ -11,7 +11,7 @@ This style guide establishes the CSS framework hierarchy and usage rules for the
 2. **🥈 Tailwind CSS** - Only when absolutely necessary for layout/utilities
 3. **🥉 Custom CSS** - Minimize usage, only for unique requirements
 
-### **The 1.0 API in One Paragraph**
+### **The 1.x API in One Paragraph**
 
 Every component has a single **root class** (`btn`, `badge`, `alert`, `card`, `avatar`, `field`, ...). Variants and sizes are **data attributes** on that root: `data-variant="secondary|outline|ghost|link|destructive"` and `data-size="xs|sm|lg|icon|icon-xs|icon-sm|icon-lg"`. Structure comes from semantic HTML (`<header>`, `<section>`, `<footer>`, ARIA roles). Interactive components expose methods on their root element (e.g. `toaster.toast()`, `sidebar.toggle()`) instead of global document events.
 
@@ -23,19 +23,35 @@ Every component has a single **root class** (`btn`, `badge`, `alert`, `card`, `a
 
 ### 🔗 CDN Setup
 ```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+<!-- Tailwind Play CDN for utilities (prototypes only): load AFTER Basecoat and map the theme tokens -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<style type="text/tailwindcss">@custom-variant dark (&:is(html.dark *));</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
+<style type="text/tailwindcss">
+  @custom-variant dark (&:is(html.dark *));
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+  }
+  @layer base { *, ::before, ::after { border-color: var(--border); } }
+</style>
 ```
 
-- `basecoat.cdn.min.css` is the default bundle (the **Vega** style pack).
-- `all.min.js` initializes every interactive component except Chart. To ship less JS, load the runtime once and then only the components you use:
+- `basecoat.cdn.min.css` is the default bundle (the **Vega** style pack). It only contains the utilities Basecoat itself uses, which is why the Tailwind block above maps tokens like `--primary` to `bg-primary`.
+- `all.min.js` initializes every interactive component except Chart (needs Chart.js + `chart.min.js`) and Calendar/Date Picker (need Flatpickr + `date-picker.min.js`).
+- Optional: `typeset.cdn.min.css` adds prose styles for rendered Markdown inside `class="typeset"`. To ship less JS, load the runtime once and then only the components you use:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/dropdown-menu.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/select.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/dropdown-menu.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/select.min.js" defer></script>
 ```
 
 With npm + a Tailwind build:
@@ -51,11 +67,11 @@ import "basecoat-css/all";     /* or "basecoat-css/basecoat" + individual compon
 
 ### 🖌️ Style Packs
 
-Basecoat 1.0 ships eight visual styles (the shadcn/ui style families): **vega** (default), **nova**, **maia**, **lyra**, **mira**, **luma**, **sera**, **rhea**. Markup is identical across all of them; only the look changes.
+Basecoat 1.x ships eight visual styles (the shadcn/ui style families): **vega** (default), **nova**, **maia**, **lyra**, **mira**, **luma**, **sera**, **rhea**. Markup is identical across all of them; only the look changes.
 
 ```html
 <!-- Pick exactly ONE stylesheet -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat-maia.cdn.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat-maia.cdn.min.css">
 ```
 
 ```css
@@ -197,8 +213,8 @@ Basecoat 1.0 ships eight visual styles (the shadcn/ui style families): **vega** 
 </div>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/select.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/select.min.js" defer></script>
 ```
 
 Listen for `change` on the `.select` root (`event.detail.value`). Call `select.refresh()` after replacing options.
@@ -273,7 +289,7 @@ Listen for `change` on the `.select` root (`event.detail.value`). Call `select.r
 </div>
 
 <!-- Required JavaScript: keeps the filled track in sync (included in all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/range.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/range.min.js" defer></script>
 ```
 
 ### 🎯 Feedback Components
@@ -476,7 +492,7 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 <!-- ✅ Sidebar navigation structure -->
 <aside id="sidebar" class="sidebar" data-side="left">
   <nav aria-label="Sidebar navigation">
-    <section class="scrollbar-sm">
+    <section class="scrollbar scrollbar-thin">
       <div role="group" aria-labelledby="sidebar-nav-label">
         <h3 id="sidebar-nav-label">Navigation</h3>
         <ul>
@@ -509,7 +525,7 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 - `data-side="left|right"` for positioning; `data-initial-open`, `data-initial-mobile-open`, `data-breakpoint` for initial state
 - Element methods: `sidebar.open()`, `sidebar.close()`, `sidebar.toggle()` (no document event)
 - Item states via `aria-current="page"` or `data-active="true"`; native `<details>` for submenus
-- Scrollable content area with the `.scrollbar-sm` class
+- Scrollable content area with the `.scrollbar .scrollbar-thin` classes
 - The script manages `aria-hidden` and `inert`; `main` must be the sibling right after the sidebar
 
 #### **Tabs**
@@ -533,8 +549,8 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 </div>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/tabs.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/tabs.min.js" defer></script>
 ```
 
 **Key Features:**
@@ -563,8 +579,8 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 </div>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/combobox.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/combobox.min.js" defer></script>
 ```
 
 - Multiple selection: add `aria-multiselectable="true"` to the listbox (the hidden input then holds a JSON array).
@@ -657,8 +673,8 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 </div>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/dropdown-menu.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/dropdown-menu.min.js" defer></script>
 ```
 
 - The script toggles `aria-checked` on checkbox/radio items automatically.
@@ -678,8 +694,8 @@ There is no dedicated spinner class. Use an animated Lucide icon:
 </div>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/popover.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/popover.min.js" defer></script>
 ```
 
 #### **Tooltip**
@@ -718,8 +734,8 @@ showToast('error', 'Error!', 'Something went wrong. Please try again.');
 </script>
 
 <!-- Required JavaScript (or all.min.js) -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/toast.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/basecoat.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/toast.min.js" defer></script>
 ```
 
 - `toaster.toast(config)` returns the new `.toast` element; `toaster.closeAll()` closes all; `toast.close()` closes one.
@@ -973,7 +989,7 @@ document.body.addEventListener('htmx:historyRestore', () => {
    }
    ```
 
-Scrollbars: prefer Basecoat's `.scrollbar` / `.scrollbar-sm` classes over custom scrollbar CSS.
+Scrollbars: prefer Basecoat's `.scrollbar` / `.scrollbar.scrollbar-thin` classes over custom scrollbar CSS.
 
 ### ❌ **Avoid Custom CSS For**
 
@@ -1089,7 +1105,7 @@ Before writing custom styles, check if these Basecoat components exist:
 - [ ] `card` for content containers
 - [ ] `item` for list rows with media, content and actions
 - [ ] `table` (+ `table-container`) for data display
-- [ ] `scrollbar` / `scrollbar-sm` for scroll areas
+- [ ] `scrollbar` / `scrollbar scrollbar-thin` for scroll areas
 
 **📊 Data Display Components:**
 - [ ] `avatar` / `avatar-group`
@@ -1110,15 +1126,38 @@ Before writing custom styles, check if these Basecoat components exist:
   <!-- 1. Theme flash-prevention script (inline, first) -->
   <script>/* see Theme Switcher */</script>
 
-  <!-- 2. Tailwind CSS (browser build) -->
+  <!-- 2. ONE Basecoat stylesheet (default or a style pack) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+
+  <!-- 3. Basecoat JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+
+  <!-- 4. Tailwind CSS (browser build), AFTER Basecoat, with the token mapping from "CDN Setup" above -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@custom-variant dark (&:is(html.dark *));</style>
-
-  <!-- 3. ONE Basecoat stylesheet (default or a style pack) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-
-  <!-- 4. Basecoat JavaScript -->
-  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:is(html.dark *));
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+    }
+    @layer base { *, ::before, ::after { border-color: var(--border); } }
+  </style>
 
   <!-- 5. Custom CSS (minimal, after Basecoat) -->
   <style>
@@ -1129,12 +1168,30 @@ Before writing custom styles, check if these Basecoat components exist:
 
 ---
 
+## ⬆️ Upgrading from 1.0.x to 1.4.x
+
+Most 1.0 markup keeps working. Fix these when you upgrade:
+
+- **Scrollbar**: `scrollbar-sm` was removed in 1.2. Use `class="scrollbar scrollbar-thin"`.
+- **Toast**: `title`, `description`, `action.label` and `cancel.label` are escaped as text since 1.1. Pass `html: true` to `toaster.toast()` if you send HTML.
+- **Tooltip**: `data-tooltip` is a visual hint only. Icon-only controls need their own `aria-label`.
+- **Navigation Menu**: each dropdown's `<div data-popover>` must sit inside the same `<li>` as its trigger (1.4.3).
+- **Field choice cards**: use a `<label>` with a direct `.field` child; a label wrapping only a checkbox, radio or switch no longer gets card styling (1.4.3).
+- **Sheet / Drawer**: templates emit a `<div>` surface inside the `<dialog>`; `<article>` still works.
+- **Input Group**: use `data-size="icon-xs"` for compact icon-only buttons.
+- **Sidebar**: on mobile it does not mark sibling content `inert`. Use Sheet when you need modal screen-reader isolation.
+- **Tailwind build**: compiling Basecoat's source CSS needs Tailwind CSS 4.3+.
+
+New components since 1.0: Aspect Ratio, Attachment, Bubble, Calendar, Carousel, Code Block, Collapsible, Context Menu, Data Table, Date Picker, Direction, Hover Card, Input OTP, Marker, Menubar, Message, Message Scroller, Navigation Menu, Questionnaire, Resizable, Separator, Sheet, Toggle, Toggle Group, Trace and Typeset, plus the Scroll Fade, Shimmer and Transition Details utilities. Ask the MCP for any of them with `get_usage`.
+
+---
+
 ## 🧳 Migrating from 0.3.x
 
 Basecoat 1.0 replaced variant classes with data attributes, removed the `.form` wrapper and the global document events, and rewrote Combobox. Migrate in this order:
 
 ### **1. Update the CDN links**
-Replace `basecoat-css@0.3.x` with `basecoat-css@1.0.2` in every `<link>` and `<script>` URL. Pick one stylesheet (default or a style pack).
+Replace `basecoat-css@0.3.x` with `basecoat-css@1.4.5` in every `<link>` and `<script>` URL. Pick one stylesheet (default or a style pack).
 
 ### **2. Optional: load the compatibility layer while you migrate**
 The compat stylesheet restores pre-1.0 aliases such as `btn-outline`, `btn-sm-ghost`, `btn-icon-outline`, `badge-secondary`, `alert-destructive`, `card-title`. Load it **after** Basecoat. It targets the default (Vega) style and is not a style pack; remove it once markup is migrated.
@@ -1146,13 +1203,13 @@ The compat stylesheet restores pre-1.0 aliases such as `btn-outline`, `btn-sm-gh
 ```
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat-compat.cdn.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat-compat.cdn.min.css">
 ```
 
 ### **3. Rewrite class variants as data attributes**
 
-| 0.3.x | 1.0.2 |
+| 0.3.x | 1.x |
 | --- | --- |
 | `btn-secondary`, `btn-outline`, `btn-ghost`, `btn-link`, `btn-destructive` | `btn` + `data-variant="secondary\|outline\|ghost\|link\|destructive"` |
 | `btn-sm`, `btn-lg`, `btn-xs` | `btn` + `data-size="sm\|lg\|xs"` |
@@ -1162,14 +1219,14 @@ The compat stylesheet restores pre-1.0 aliases such as `btn-outline`, `btn-sm-gh
 | `alert-destructive` | `alert` + `data-variant="destructive"` |
 | `card-sm` | `card` + `data-size="sm"` |
 | `avatar-sm`, `avatar-lg` | `avatar` + `data-size="sm\|lg"` |
-| `scrollbar-thin` | `scrollbar-sm` |
+| `scrollbar-thin` | `scrollbar scrollbar-thin` (1.0–1.1 used `scrollbar-sm`) |
 | `<form class="form">` | `<form>` with `<div role="group" class="field">` per control |
 | `<div class="select">` + search `<header>` (combobox) | `<div class="combobox">` with `<input role="combobox">` |
 | `data-multiple` on combobox | `aria-multiselectable="true"` on the listbox |
 
 ### **4. Replace document events with element methods**
 
-| 0.3.x | 1.0.2 |
+| 0.3.x | 1.x |
 | --- | --- |
 | `document.dispatchEvent(new CustomEvent('basecoat:toast', { detail: { config } }))` | `document.getElementById('toaster').toast(config)` |
 | `document.dispatchEvent(new CustomEvent('basecoat:sidebar', { detail: { id, action } }))` | `document.getElementById(id).toggle()` / `.open()` / `.close()` |

@@ -1,0 +1,15 @@
+<!-- Context Menu - Icons: Opens a menu at the pointer or beside a keyboard-focused target. -->
+<div class="context-menu w-full max-w-xs">
+  <div id="context-icons-target" tabindex="0" aria-controls="context-icons-panel" class="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm">Right click here</div>
+  <div id="context-icons-panel" role="menu" aria-labelledby="context-icons-target" popover="manual" hidden>
+    <div role="group">
+      <div role="menuitem"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg><span>Copy</span></div>
+      <div role="menuitem"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="m8.12 8.12 12.76 12.76M14.8 14.8 20.88 8.72M8.12 15.88 12 12" /></svg><span>Cut</span></div>
+      <div role="menuitem"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="4" width="12" height="18" rx="2" /><path d="M10 4V2h6v2M4 8v12" /></svg><span>Paste</span></div>
+    </div>
+    <hr role="separator" />
+    <div role="group">
+      <div role="menuitem" data-variant="destructive"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6" /></svg><span>Delete</span></div>
+    </div>
+  </div>
+</div>

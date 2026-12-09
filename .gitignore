@@ -58,3 +58,6 @@ pids
 # OS
 .DS_Store
 Thumbs.db
+# Sync staging folder (left behind only if the sync crashes)
+.sync-*/
+.sync.lock

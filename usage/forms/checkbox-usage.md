@@ -1,0 +1,225 @@
+<!-- Source: https://basecoatui.com/components/checkbox.md (Basecoat 1.4.5, MIT License) -->
+
+# Checkbox
+
+```html
+<div role="group" class="fieldset">
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox" name="terms-checkbox" class="input" />
+    <label for="terms-checkbox">Accept terms and conditions</label>
+  </div>
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox-2" name="terms-checkbox-2" class="input" checked />
+    <section>
+      <label for="terms-checkbox-2">Accept terms and conditions</label>
+      <p>By clicking this checkbox, you agree to the terms.</p>
+    </section>
+  </div>
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+    <input type="checkbox" id="toggle-checkbox" name="toggle-checkbox" class="input" disabled />
+    <label for="toggle-checkbox">Enable notifications</label>
+  </div>
+  <label>
+    <span class="field" data-orientation="horizontal">
+      <input aria-labelledby="toggle-checkbox-2-label" aria-describedby="toggle-checkbox-2-description" type="checkbox" id="toggle-checkbox-2" name="toggle-checkbox-2" class="input" />
+      <span>
+        <strong id="toggle-checkbox-2-label">Enable notifications</strong>
+        <span id="toggle-checkbox-2-description">You can enable or disable notifications at any time.</span>
+      </span>
+    </span>
+  </label>
+</div>
+```
+
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/field.css";
+@import "basecoat-css/components/checkbox.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your checkbox HTML**
+
+   Add `class="input"` to checkbox inputs. Pair it with [Field](https://basecoatui.com/components/field) and a native `<label>` for layout and labeling.
+
+```html
+<input type="checkbox" class="input" />
+```
+
+## Examples
+
+### Basic
+
+Pair the checkbox with `field` and a native `<label>` for proper layout and labeling.
+
+```html
+<div role="group" class="fieldset">
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox-basic" name="terms-checkbox-basic" class="input" />
+    <label for="terms-checkbox-basic">Accept terms and conditions</label>
+  </div>
+</div>
+```
+
+### Description
+
+Use a `section` and paragraph for helper text.
+
+```html
+<div role="group" class="fieldset">
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox-desc" name="terms-checkbox-desc" class="input" checked aria-describedby="terms-checkbox-desc-description" />
+    <section>
+      <label for="terms-checkbox-desc">Accept terms and conditions</label>
+      <p id="terms-checkbox-desc-description">By clicking this checkbox, you agree to the terms and conditions.</p>
+    </section>
+  </div>
+</div>
+```
+
+### Disabled
+
+Use the `disabled` attribute to prevent interaction and add `data-disabled="true"` to the `.field` component for disabled styles.
+
+```html
+<div role="group" class="fieldset">
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+    <input type="checkbox" id="toggle-checkbox-disabled" name="toggle-checkbox-disabled" class="input" disabled />
+    <label for="toggle-checkbox-disabled">Enable notifications</label>
+  </div>
+</div>
+```
+
+### Invalid
+
+Set `aria-invalid="true"` on the checkbox and `data-invalid` on the field wrapper to show invalid styles.
+
+```html
+<div role="group" class="fieldset">
+  <div role="group" class="field" data-orientation="horizontal" data-invalid>
+    <input type="checkbox" id="terms-checkbox-invalid" name="terms-checkbox-invalid" class="input" aria-invalid="true" />
+    <label for="terms-checkbox-invalid">Accept terms and conditions</label>
+  </div>
+</div>
+```
+
+### Group
+
+Use multiple fields to create a checkbox list.
+
+```html
+<fieldset class="fieldset">
+  <legend data-variant="label">Show these items on the desktop:</legend>
+  <p>Select the items you want to show on the desktop.</p>
+  <div role="group" aria-label="Desktop items">
+    <div role="group" class="field" data-orientation="horizontal">
+      <input class="input" type="checkbox" id="finder-pref-9k2-hard-disks-ljj-checkbox" name="finder-pref-9k2-hard-disks-ljj-checkbox" checked />
+      <label for="finder-pref-9k2-hard-disks-ljj-checkbox" class="font-normal">Hard disks</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input class="input" type="checkbox" id="finder-pref-9k2-external-disks-1yg-checkbox" name="finder-pref-9k2-external-disks-1yg-checkbox" checked />
+      <label for="finder-pref-9k2-external-disks-1yg-checkbox" class="font-normal">External disks</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input class="input" type="checkbox" id="finder-pref-9k2-cds-dvds-fzt-checkbox" name="finder-pref-9k2-cds-dvds-fzt-checkbox" />
+      <label for="finder-pref-9k2-cds-dvds-fzt-checkbox" class="font-normal">CDs, DVDs, and iPods</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input class="input" type="checkbox" id="finder-pref-9k2-connected-servers-6l2-checkbox" name="finder-pref-9k2-connected-servers-6l2-checkbox" />
+      <label for="finder-pref-9k2-connected-servers-6l2-checkbox" class="font-normal">Connected servers</label>
+    </div>
+  </div>
+</fieldset>
+```
+
+### Table
+
+```html
+<div class="table-container">
+  <table class="table" data-checkbox-table>
+    <thead>
+      <tr>
+        <th class="w-8"><input type="checkbox" id="select-all-checkbox" name="select-all-checkbox" class="input" aria-label="Select all" /></th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-state="selected">
+        <td><input type="checkbox" id="row-1-checkbox" name="row-1-checkbox" class="input" aria-label="Select Sarah Chen" checked /></td>
+        <td class="font-medium">Sarah Chen</td>
+        <td>sarah.chen@example.com</td>
+        <td>Admin</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="row-2-checkbox" name="row-2-checkbox" class="input" aria-label="Select Marcus Rodriguez" /></td>
+        <td class="font-medium">Marcus Rodriguez</td>
+        <td>marcus.rodriguez@example.com</td>
+        <td>User</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="row-3-checkbox" name="row-3-checkbox" class="input" aria-label="Select Priya Patel" /></td>
+        <td class="font-medium">Priya Patel</td>
+        <td>priya.patel@example.com</td>
+        <td>User</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" id="row-4-checkbox" name="row-4-checkbox" class="input" aria-label="Select David Kim" /></td>
+        <td class="font-medium">David Kim</td>
+        <td>david.kim@example.com</td>
+        <td>Editor</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+### RTL
+
+Add `dir="rtl"` to the field group or an ancestor.
+
+```html
+<div role="group" class="fieldset" dir="rtl">
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox-rtl" name="terms-checkbox" class="input" />
+    <label for="terms-checkbox-rtl">قبول الشروط والأحكام</label>
+  </div>
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="terms-checkbox-2-rtl" name="terms-checkbox-2" class="input" checked aria-describedby="terms-checkbox-2-rtl-description" />
+    <section>
+      <label for="terms-checkbox-2-rtl">قبول الشروط والأحكام</label>
+      <p id="terms-checkbox-2-rtl-description">بالنقر على هذا المربع، فإنك توافق على الشروط.</p>
+    </section>
+  </div>
+  <div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+    <input type="checkbox" id="toggle-checkbox-rtl" name="toggle-checkbox" class="input" disabled />
+    <label for="toggle-checkbox-rtl">تفعيل الإشعارات</label>
+  </div>
+  <label>
+    <span class="field" data-orientation="horizontal">
+      <input aria-labelledby="toggle-checkbox-2-rtl-label" aria-describedby="toggle-checkbox-2-rtl-description" type="checkbox" id="toggle-checkbox-2-rtl" name="toggle-checkbox-2" class="input" />
+      <span>
+        <strong id="toggle-checkbox-2-rtl-label">تفعيل الإشعارات</strong>
+        <span id="toggle-checkbox-2-rtl-description">يمكنك تفعيل أو إلغاء تفعيل الإشعارات في أي وقت.</span>
+      </span>
+    </span>
+  </label>
+</div>
+```

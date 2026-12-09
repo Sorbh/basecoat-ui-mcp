@@ -1,0 +1,29 @@
+<!-- Collapsible - Settings panel: A disclosure that expands to reveal additional content. -->
+<div class="card w-full" data-size="sm">
+  <header>
+    <h2>Radius</h2>
+    <p>Set the corner radius of the element.</p>
+  </header>
+  <section>
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-2">
+      <div class="col-start-1 row-start-1 grid grid-cols-2 gap-2">
+        <label class="sr-only" for="radius-x">Radius X</label>
+        <input class="input" id="radius-x" type="number" min="0" value="0" />
+        <label class="sr-only" for="radius-y">Radius Y</label>
+        <input class="input" id="radius-y" type="number" min="0" value="0" />
+      </div>
+      <details class="group col-span-2 col-start-1 row-start-1 grid grid-cols-subgrid pointer-events-none [&::details-content]:col-span-2 [&::details-content]:grid [&::details-content]:grid-cols-subgrid">
+        <summary class="btn col-start-2 row-start-1 pointer-events-auto" data-variant="outline" data-size="icon" aria-label="Toggle additional radius settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-open:hidden" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" /></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden group-open:block" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3" /></svg>
+        </summary>
+        <div class="col-start-1 mt-2 grid grid-cols-2 gap-2 pointer-events-auto">
+          <label class="sr-only" for="radius-start">Start corner radius</label>
+          <input class="input" id="radius-start" type="number" min="0" value="0" />
+          <label class="sr-only" for="radius-end">End corner radius</label>
+          <input class="input" id="radius-end" type="number" min="0" value="0" />
+        </div>
+      </details>
+    </div>
+  </section>
+</div>

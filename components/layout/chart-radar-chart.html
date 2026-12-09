@@ -1,0 +1,81 @@
+<!-- Chart - Radar chart: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-radar" aria-label="Channel performance radar chart" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-radar", {
+    "type": "radar",
+    "labelKey": "channel",
+    "legend": true,
+    "data": [
+      {
+        "channel": "Acquisition",
+        "current": 82,
+        "previous": 64
+      },
+      {
+        "channel": "Activation",
+        "current": 72,
+        "previous": 70
+      },
+      {
+        "channel": "Retention",
+        "current": 66,
+        "previous": 58
+      },
+      {
+        "channel": "Revenue",
+        "current": 88,
+        "previous": 75
+      },
+      {
+        "channel": "Referral",
+        "current": 61,
+        "previous": 52
+      }
+    ],
+    "series": {
+      "current": {
+        "label": "Current",
+        "color": "var(--chart-1)",
+        "surface": {
+          "from": 0.22
+        },
+        "dataset": {
+          "borderWidth": 1.5,
+          "pointRadius": 0,
+          "pointHoverRadius": 4
+        }
+      },
+      "previous": {
+        "label": "Previous",
+        "color": "var(--chart-2)",
+        "surface": {
+          "from": 0.18
+        },
+        "dataset": {
+          "borderWidth": 1.5,
+          "pointRadius": 0,
+          "pointHoverRadius": 4
+        }
+      }
+    },
+    "options": {
+      "scales": {
+        "r": {
+          "beginAtZero": true,
+          "grid": {
+            "color": "color-mix(in oklab, var(--border) 60%, transparent)"
+          },
+          "angleLines": {
+            "color": "color-mix(in oklab, var(--border) 60%, transparent)"
+          },
+          "pointLabels": {
+            "color": "var(--muted-foreground)"
+          },
+          "ticks": {
+            "display": false
+          }
+        }
+      }
+    }
+  });
+</script>

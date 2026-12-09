@@ -1,0 +1,60 @@
+<!-- Attachment: Display files, image previews, upload states, and file actions. -->
+<div class="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
+  <ul class="attachment-group" tabindex="0" role="list" aria-label="Attached images">
+    <li class="attachment" data-orientation="vertical">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&amp;auto=format&amp;fit=crop&amp;q=80" alt="Workspace" loading="lazy" />
+      </figure>
+      <section>
+        <p dir="auto">workspace.png</p>
+        <p>PNG · 820 KB</p>
+      </section>
+    </li>
+    <li class="attachment" data-orientation="vertical">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&amp;auto=format&amp;fit=crop&amp;q=80" alt="Desk" loading="lazy" />
+      </figure>
+      <section>
+        <p dir="auto">desk-reference.jpg</p>
+        <p>JPG · 1.1 MB</p>
+      </section>
+    </li>
+    <li class="attachment" data-orientation="vertical">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&amp;auto=format&amp;fit=crop&amp;q=80" alt="Office" loading="lazy" />
+      </figure>
+      <section>
+        <p dir="auto">office-reference.jpg</p>
+        <p>JPG · 940 KB</p>
+      </section>
+    </li>
+  </ul>
+  <div class="attachment w-full" data-state="uploading">
+    <figure aria-hidden="true">
+      <svg aria-hidden="true" class="animate-spin motion-reduce:animate-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    </figure>
+    <section>
+      <p dir="auto">sales-dashboard.pdf</p>
+      <p>Uploading · 64%</p>
+    </section>
+    <div>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Cancel sales-dashboard.pdf upload" onclick="const attachment = this.closest('.attachment'); const parent = attachment.parentElement; if (!parent.hasAttribute('tabindex')) parent.tabIndex = -1; parent.focus({ preventScroll: true }); attachment.remove()">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="attachment w-full">
+    <figure aria-hidden="true">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" /></svg>
+    </figure>
+    <section>
+      <p dir="auto">message-renderer.tsx</p>
+      <p>TypeScript · 12 KB</p>
+    </section>
+    <div>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Remove message-renderer.tsx" onclick="const attachment = this.closest('.attachment'); const parent = attachment.parentElement; if (!parent.hasAttribute('tabindex')) parent.tabIndex = -1; parent.focus({ preventScroll: true }); attachment.remove()">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</div>

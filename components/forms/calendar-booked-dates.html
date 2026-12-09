@@ -1,0 +1,13 @@
+<!-- Calendar - Booked dates: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="card w-fit max-w-full p-0">
+  <div class="calendar" id="booked-calendar">
+    <input hidden />
+  </div>
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('booked-calendar');
+basecoat.calendar(root, {
+  defaultDate: new Date(year, 0, 6), disable: [{ from: new Date(year, 0, 12), to: new Date(year, 0, 26) }]
+});
+</script>

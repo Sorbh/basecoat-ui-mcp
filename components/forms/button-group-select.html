@@ -1,0 +1,30 @@
+<!-- Button Group - Select: Groups related buttons, inputs, or menus with shared borders and spacing. -->
+<div class="flex items-stretch gap-2">
+  <div role="group" aria-label="Currency amount" class="button-group">
+    <div id="select-797405" class="select">
+      <button type="button" id="select-797405-trigger" aria-label="Currency" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-797405-listbox">
+        <span>$</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="select-797405-popover" data-popover aria-hidden="true">
+        <div role="listbox" id="select-797405-listbox" aria-orientation="vertical" aria-labelledby="select-797405-trigger">
+          <div role="option" data-value="$" data-label="$" aria-selected="true">
+            $
+            <span class="text-muted-foreground">US Dollar</span>
+          </div>
+          <div role="option" data-value="€" data-label="€">
+            €
+            <span class="text-muted-foreground">Euro</span>
+          </div>
+          <div role="option" data-value="£" data-label="£">
+            £
+            <span class="text-muted-foreground">British Pound</span>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="select-797405-value" value="$" />
+    </div>
+    <input type="text" class="input" placeholder="10.00" />
+  </div>
+  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Submit amount"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+</div>

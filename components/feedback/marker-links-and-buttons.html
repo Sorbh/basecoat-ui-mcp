@@ -1,0 +1,12 @@
+<!-- Marker - Links and buttons: Display an inline status, note, bordered row, or labeled separator. -->
+<div class="mx-auto w-full max-w-sm flex flex-col gap-8 py-12">
+  <a class="marker" href="#links-and-buttons">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+    <span>View the pull request</span>
+  </a>
+  <button class="marker" type="button" onclick="document.getElementById('toaster').toast({ title: 'You clicked the revert button' })">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    <span>Revert this change</span>
+  </button>
+</div>
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>

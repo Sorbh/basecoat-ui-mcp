@@ -1,0 +1,13 @@
+<!-- Toast - Promise: A short notification for an action, status update, or asynchronous task. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<button
+  type="button"
+  class="btn"
+  data-variant="outline"
+  onclick="const toast = document.getElementById('toaster').toast({ category: 'loading', description: 'Creating event…' });
+    new Promise(resolve => setTimeout(() => resolve({ name: 'Event' }), 2000)).then(
+      data => toast.update({ category: 'success', description: data.name + ' created.' }),
+      () => toast.update({ category: 'error', description: 'Could not create event.' })
+    )"
+>Create Event</button>

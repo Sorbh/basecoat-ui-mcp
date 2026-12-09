@@ -1,0 +1,147 @@
+<!-- Source: https://basecoatui.com/components/switch.md (Basecoat 1.4.5, MIT License) -->
+
+# Switch
+
+```html
+<div role="group" class="field" data-orientation="horizontal">
+  <input type="checkbox" id="airplane-mode" role="switch" class="input" />
+  <label for="airplane-mode">Airplane Mode</label>
+</div>
+```
+
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/label.css";
+@import "basecoat-css/components/field.css";
+@import "basecoat-css/components/switch.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your switch HTML**
+
+   Add `class="input"` and `role="switch"` to a native checkbox. Use a native `<label>` or `aria-label` for accessible naming.
+
+```html
+<input type="checkbox" role="switch" class="input" />
+```
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;input type="checkbox" role="switch" class="input"&gt;</code></dt>
+  <dd>The switch control. Use native checkbox state: add <code>checked</code> for an initially enabled switch, <code>disabled</code> for a disabled switch, and <code>aria-invalid="true"</code> for invalid state.</dd>
+  <dt><code>data-size="sm"</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+  <dd>Renders the smaller switch size.</dd>
+</dl>
+
+## Examples
+
+### Description
+
+```html
+<div role="group" class="field" data-orientation="horizontal">
+  <section>
+    <label for="switch-focus-mode">Share across devices</label>
+    <p id="switch-focus-mode-description">Focus is shared across devices, and turns off when you leave the app.</p>
+  </section>
+  <input type="checkbox" id="switch-focus-mode" role="switch" class="input" aria-describedby="switch-focus-mode-description" />
+</div>
+```
+
+### Choice card
+
+Use a wrapping `<label>` when the whole card should toggle the switch.
+
+```html
+<div role="group" class="grid w-full gap-3" aria-label="Focus settings">
+  <label>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="switch-share-across-devices-label">Share across devices</strong>
+        <span id="switch-share-across-devices-description">Focus is shared across devices, and turns off when you leave the app.</span>
+      </span>
+      <input aria-labelledby="switch-share-across-devices-label" aria-describedby="switch-share-across-devices-description" type="checkbox" role="switch" class="input" />
+    </span>
+  </label>
+  <label>
+    <span class="field" data-orientation="horizontal">
+      <span>
+        <strong id="switch-enable-notifications-label">Enable notifications</strong>
+        <span id="switch-enable-notifications-description">Receive notifications when focus mode changes.</span>
+      </span>
+      <input aria-labelledby="switch-enable-notifications-label" aria-describedby="switch-enable-notifications-description" type="checkbox" role="switch" class="input" checked />
+    </span>
+  </label>
+</div>
+```
+
+### Disabled
+
+Add `disabled` to the switch and `data-disabled="true"` to the field wrapper when the surrounding field should use disabled styling.
+
+```html
+<div role="group" class="field" data-orientation="horizontal" data-disabled="true">
+  <input type="checkbox" id="switch-disabled-unchecked" role="switch" class="input" disabled />
+  <label for="switch-disabled-unchecked">Disabled</label>
+</div>
+```
+
+### Invalid
+
+Add `aria-invalid="true"` to the switch and `data-invalid="true"` to the field wrapper.
+
+```html
+<div role="group" class="field" data-orientation="horizontal" data-invalid="true">
+  <section>
+    <label for="switch-invalid">Accept terms and conditions.</label>
+    <p>You must accept the terms and conditions to continue.</p>
+  </section>
+  <input type="checkbox" id="switch-invalid" role="switch" class="input" aria-invalid="true" />
+</div>
+```
+
+### Size
+
+Use `data-size="sm"` to render the smaller switch size.
+
+```html
+<div role="group" class="grid w-full gap-4" aria-label="Switch sizes">
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="switch-size-sm" role="switch" class="input" data-size="sm" />
+    <label for="switch-size-sm">Small</label>
+  </div>
+  <div role="group" class="field" data-orientation="horizontal">
+    <input type="checkbox" id="switch-size-default" role="switch" class="input" />
+    <label for="switch-size-default">Default</label>
+  </div>
+</div>
+```
+
+### RTL
+
+Switch field layout uses document direction. Set `dir="rtl"` on the field or an ancestor.
+
+```html
+<div dir="rtl" role="group" class="field" data-orientation="horizontal">
+  <section>
+    <label for="switch-rtl">المشاركة عبر الأجهزة</label>
+    <p id="switch-rtl-description">يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.</p>
+  </section>
+  <input type="checkbox" id="switch-rtl" role="switch" class="input" aria-describedby="switch-rtl-description" checked />
+</div>
+```

@@ -1,0 +1,10 @@
+<!-- Toast - Types: A short notification for an action, status update, or asynchronous task. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<div class="flex flex-wrap gap-2">
+  <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: null, description: 'Event has been created.' })">Default</button>
+  <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: 'success', description: 'Event has been created.' })">Success</button>
+  <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: 'info', description: 'Arrive 10 minutes before the event.' })">Info</button>
+  <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: 'warning', description: 'The event cannot start before 8:00 AM.' })">Warning</button>
+  <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: 'error', description: 'The event could not be created.' })">Error</button>
+</div>

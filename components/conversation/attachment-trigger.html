@@ -1,0 +1,32 @@
+<!-- Attachment - Trigger: Display files, image previews, upload states, and file actions. -->
+<div class="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
+  <div class="attachment w-full">
+    <figure aria-hidden="true">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" /><path d="m9 18-1.5-1.5" /><circle cx="5" cy="14" r="3" /></svg>
+    </figure>
+    <section>
+      <p dir="auto">research-summary.pdf</p>
+      <p>Open preview dialog</p>
+    </section>
+    <button type="button" aria-label="Preview research-summary.pdf" onclick="document.getElementById('attachment-preview').showModal()"></button>
+    <div>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Copy link" onclick="navigator.clipboard.writeText(new URL('#trigger', location.href).href).then(() => this.setAttribute('aria-label', 'Link copied')).catch(() => this.setAttribute('aria-label', 'Could not copy link'))">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+      </button>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Remove research-summary.pdf" onclick="const attachment = this.closest('.attachment'); const parent = attachment.parentElement; if (!parent.hasAttribute('tabindex')) parent.tabIndex = -1; parent.focus({ preventScroll: true }); attachment.remove()">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<dialog id="attachment-preview" class="dialog" aria-labelledby="attachment-preview-title" aria-describedby="attachment-preview-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div class="sm:max-w-md">
+    <header>
+      <h2 id="attachment-preview-title">research-summary.pdf</h2>
+      <p id="attachment-preview-description">The attachment trigger fills the card and opens the dialog, while the actions stay independently clickable above it.</p>
+    </header>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()">
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+  </div>
+</dialog>

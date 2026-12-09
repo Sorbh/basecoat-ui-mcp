@@ -1,0 +1,31 @@
+<!-- Calendar - Date and time picker: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="card w-fit max-w-full" data-size="sm">
+  <div>
+    <div class="calendar p-0" id="time-calendar">
+      <input hidden />
+    </div>
+  </div>
+  <footer class="grid gap-3 border-t bg-card">
+    <div class="field">
+      <label for="calendar-start">Start Time</label>
+      <div class="input-group">
+        <input type="time" id="calendar-start" value="10:30:00" step="1" class="[&::-webkit-calendar-picker-indicator]:hidden" />
+        <span data-align="start"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="calendar-end">End Time</label>
+      <div class="input-group">
+        <input type="time" id="calendar-end" value="12:30:00" step="1" class="[&::-webkit-calendar-picker-indicator]:hidden" />
+        <span data-align="start"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+      </div>
+    </div>
+  </footer>
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('time-calendar');
+basecoat.calendar(root, {
+  defaultDate: new Date(year, new Date().getMonth(), 12)
+});
+</script>

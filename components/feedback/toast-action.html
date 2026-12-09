@@ -1,0 +1,4 @@
+<!-- Toast - Action: A short notification for an action, status update, or asynchronous task. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: null, title: 'Event created', action: { label: 'Undo', onclick: 'console.log(\'Undo event creation\')' } })">Show Action</button>

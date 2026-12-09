@@ -1,0 +1,102 @@
+<!-- Questionnaire - Dialog: Guide someone through a short form, one question at a time. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('brief-dialog').showModal()">Open clarification</button>
+<dialog class="dialog" id="brief-dialog" aria-label="Clarification">
+  <div>
+    <form class="questionnaire" id="questionnaire-dialog">
+      <output aria-label="Question progress"></output>
+      <fieldset name="step-scope">
+        <legend>Which files are in scope?</legend>
+        <p>Choose how broadly the agent can update the workspace.</p>
+        <label>
+          <input class="input" type="radio" name="scope" value="component" required />
+          <span>Component only</span>
+        </label>
+        <label>
+          <input class="input" type="radio" name="scope" value="feature" />
+          <span>Complete feature directory</span>
+        </label>
+        <label>
+          <input class="input" type="radio" name="scope" value="workspace" />
+          <span>Any related workspace file</span>
+        </label>
+      </fieldset>
+      <fieldset name="step-tests">
+        <legend>How much verification is needed?</legend>
+        <p>Choose the checks the agent should run before handoff.</p>
+        <label>
+          <input class="input" type="radio" name="tests" value="targeted" required />
+          <span>Targeted tests</span>
+        </label>
+        <label>
+          <input class="input" type="radio" name="tests" value="package" />
+          <span>Package tests</span>
+        </label>
+        <label>
+          <input class="input" type="radio" name="tests" value="full" />
+          <span>Full workspace verification</span>
+        </label>
+      </fieldset>
+      <footer>
+        <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+        <button type="button" class="btn" data-variant="outline" data-previous>Previous</button>
+        <button type="button" class="btn ms-auto" data-next>Next</button>
+        <button type="submit" class="btn ms-auto">Send answer</button>
+      </footer>
+    </form>
+  </div>
+</dialog>
+<script>
+{
+  const form = document.getElementById('questionnaire-dialog');
+  const steps = () => Array.from(form.querySelectorAll('fieldset:not(:disabled)'));
+  const previous = form.querySelector('[data-previous]');
+  const next = form.querySelector('[data-next]');
+  const submit = form.querySelector('[type="submit"]');
+  let current;
+  // Reveal the relevant step before reporting its native validation errors.
+  form.noValidate = true;
+  function valid(step, report = false) {
+    const invalid = step.querySelector(':invalid');
+    if (invalid && report) invalid.reportValidity();
+    return !invalid;
+  }
+  function show(step, focus = true) {
+    current = step;
+    const items = steps();
+    const index = items.indexOf(step);
+    for (const item of form.querySelectorAll('fieldset')) item.hidden = item !== step;
+    previous.hidden = index === 0;
+    next.hidden = index === items.length - 1;
+    submit.hidden = !next.hidden;
+    form.querySelector('[aria-label="Question progress"]').value = (index + 1) + " / " + items.length;
+    if (focus) step.querySelector('input, textarea, select')?.focus({ preventScroll: true });
+  }
+  previous.onclick = () => show(steps()[steps().indexOf(current) - 1]);
+  next.onclick = () => {
+    if (valid(current, true)) show(steps()[steps().indexOf(current) + 1]);
+  };
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.matches('input') && !event.isComposing && !next.hidden) {
+      event.preventDefault();
+      next.click();
+    }
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const step of steps()) {
+      if (!valid(step)) { show(step); valid(step, true); return; }
+    }
+    form.closest('dialog').close();
+    const answers = new FormData(form);
+    document.getElementById('toaster').toast({
+      category: null,
+      title: 'Clarification sent',
+      description: 'Scope: ' + answers.get('scope') + ' · ' +
+        'Verification: ' + answers.get('tests'),
+    });
+  });
+  show(steps()[0], false);
+}
+</script>

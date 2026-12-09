@@ -1,0 +1,21 @@
+<!-- Combobox - Popup: Autocomplete input and searchable listbox supporting single and multiple selection. -->
+<div id="popup-combobox" class="combobox">
+  <button type="button" class="btn w-64 justify-between font-normal" data-variant="outline" aria-haspopup="listbox" aria-expanded="false" aria-controls="popup-combobox-listbox">
+    <span data-value data-placeholder="Select country">Select country</span>
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="popup-combobox-popover" data-popover aria-hidden="true">
+    <div class="input-group">
+      <input type="text" role="combobox" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="popup-combobox-listbox" />
+    </div>
+    <div role="listbox" id="popup-combobox-listbox" aria-orientation="vertical" data-empty="No items found.">
+      <div role="option" data-value="argentina" data-label="Argentina">Argentina</div>
+      <div role="option" data-value="australia" data-label="Australia">Australia</div>
+      <div role="option" data-value="brazil" data-label="Brazil">Brazil</div>
+      <div role="option" data-value="canada" data-label="Canada">Canada</div>
+      <div role="option" data-value="japan" data-label="Japan">Japan</div>
+      <div role="option" data-value="united-states" data-label="United States">United States</div>
+    </div>
+  </div>
+  <input type="hidden" value="" />
+</div>

@@ -1,0 +1,24 @@
+<!-- Date Picker - Range picker: Choose a date or a range from a calendar in a popover. -->
+<div class="date-picker field" data-stay-open>
+  <label for="range-trigger">Date Picker Range</label>
+  <input type="date" name="range-start" hidden id="range-value" value="2026-01-20" />
+  <input type="date" name="range-end" hidden id="range-end" value="2026-02-09" />
+  <div class="popover">
+    <button class="btn w-full justify-start font-normal" type="button" id="range-trigger" aria-describedby="range-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="range-popup" aria-expanded="false"><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg><span id="range-selection">Pick a date</span></button>
+    <div id="range-popup" data-popover role="dialog" aria-label="Date range" data-align="center" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const year = new Date().getFullYear();
+  for (const [id, suffix] of [['range-value', '-01-20'], ['range-end', '-02-09']]) {
+    const input = document.getElementById(id);
+    input.defaultValue = year + suffix;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+</script>

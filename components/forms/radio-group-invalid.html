@@ -1,0 +1,19 @@
+<!-- Radio Group - Invalid: A set of mutually exclusive radio buttons built on native radio inputs. -->
+<fieldset class="fieldset">
+  <legend data-variant="label">Notification Preferences</legend>
+  <p>Choose how you want to receive notifications.</p>
+  <div role="radiogroup" aria-label="Notification preferences">
+    <div role="group" class="field" data-orientation="horizontal" data-invalid>
+      <input type="radio" id="invalid-email" name="notification-preference" value="email" class="input" aria-invalid="true" checked />
+      <label for="invalid-email" class="font-normal">Email only</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal" data-invalid>
+      <input type="radio" id="invalid-sms" name="notification-preference" value="sms" class="input" aria-invalid="true" />
+      <label for="invalid-sms" class="font-normal">SMS only</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal" data-invalid>
+      <input type="radio" id="invalid-both" name="notification-preference" value="both" class="input" aria-invalid="true" />
+      <label for="invalid-both" class="font-normal">Both Email & SMS</label>
+    </div>
+  </div>
+</fieldset>

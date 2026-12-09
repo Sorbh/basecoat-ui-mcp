@@ -1,0 +1,93 @@
+<!-- Message Scroller - Opening saved threads: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-opening">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Opening Position</h3>
+      <p>Choose where a saved transcript opens.</p>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Opening Position conversation" style="scroll-padding-block-start:64px">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>This is the first message the user sent in the conversation.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <p>Workspace creation rose 8%, but first invite completion only rose 2%.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>This is the last message the user sent in the conversation.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Start with the invite step. Teams are creating workspaces but waiting to add collaborators.</p>
+                  <p>Recommended follow-up:</p>
+                  <p class="whitespace-pre-line">1. Compare invite drop-off by account size.
+                  2. Check whether users who skip invites still return within 24 hours.
+                  3. Review the empty-state copy on the first project screen.
+                  4. Segment activation by template, since template users may not need invites right away.</p>
+                  <p>If that pattern holds, the next experiment should make collaboration useful earlier instead of prompting for invites harder.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+    <footer class="justify-center border-t">
+      <fieldset aria-label="Opening position" class="button-group"><label class="btn" data-variant="outline"><input type="radio" name="conversation-opening-mode" value="start" />start</label><label class="btn" data-variant="outline"><input type="radio" name="conversation-opening-mode" value="end" />end</label><label class="btn" data-variant="outline"><input type="radio" name="conversation-opening-mode" value="last-anchor" checked />last-anchor</label></fieldset>
+    </footer>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Toggle the opening position to see where the transcript starts when you open the thread</p>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-opening');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  function jump(item) {
+    const offset = parseFloat(getComputedStyle(viewport).scrollPaddingBlockStart) || 0;
+    const top = item.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - offset;
+    log.style.minHeight = Math.max(0, top + viewport.clientHeight) + 'px';
+    viewport.scrollTop = top;
+    updateLatest();
+  }
+  requestAnimationFrame(() => { jump([...log.querySelectorAll('[data-anchor]')].pop()); });
+  card.addEventListener('change', event => {
+    if (event.target.value === 'end') end();
+    else if (event.target.value === 'start') {
+      log.style.minHeight = '';
+      viewport.scrollTop = 0;
+      updateLatest();
+    } else jump([...log.querySelectorAll('[data-anchor]')].pop());
+  });
+}
+</script>

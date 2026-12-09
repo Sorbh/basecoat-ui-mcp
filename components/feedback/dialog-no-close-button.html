@@ -1,0 +1,10 @@
+<!-- Dialog - No close button: A modal window built on the native HTML dialog element. -->
+<button type="button" onclick="document.getElementById('dialog-no-close').showModal()" class="btn" data-variant="outline">No Close Button</button>
+<dialog id="dialog-no-close" class="dialog" aria-labelledby="dialog-no-close-title" aria-describedby="dialog-no-close-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div>
+    <header>
+      <h2 id="dialog-no-close-title">No Close Button</h2>
+      <p id="dialog-no-close-description">This dialog doesn't have a close button in the top-right corner.</p>
+    </header>
+  </div>
+</dialog>

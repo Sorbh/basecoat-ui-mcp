@@ -1,0 +1,11 @@
+<!-- Context Menu - Basic: Opens a menu at the pointer or beside a keyboard-focused target. -->
+<div class="context-menu w-full max-w-xs">
+  <div id="context-basic-target" tabindex="0" aria-controls="context-basic-panel" class="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm">Right click here</div>
+  <div id="context-basic-panel" role="menu" aria-labelledby="context-basic-target" popover="manual" hidden>
+    <div role="group">
+      <div role="menuitem"><span>Back</span><kbd>⌘[</kbd></div>
+      <div role="menuitem" aria-disabled="true"><span>Forward</span><kbd>⌘]</kbd></div>
+      <div role="menuitem"><span>Reload</span><kbd>⌘R</kbd></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<!-- Questionnaire - Shortcuts: Guide someone through a short form, one question at a time. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<form class="questionnaire" id="questionnaire-shortcuts" data-shortcuts="letters">
+  <label class="justify-self-end"><span class="sr-only">Shortcut style</span><select class="select" onchange="this.form.dataset.shortcuts = this.value; this.form.querySelectorAll('kbd').forEach((key, i) => { key.hidden = !this.value; key.textContent = this.value === 'letters' ? String.fromCharCode(65 + i) : i + 1; const input = key.parentElement.querySelector('input'); if (this.value) input.setAttribute('aria-keyshortcuts', key.textContent); else input.removeAttribute('aria-keyshortcuts'); })"><option value="letters">Letters</option><option value="numbers">Numbers</option><option value="">No shortcuts</option></select></label>
+  <fieldset name="step-action">
+    <legend>What should the agent do next?</legend>
+    <p>Use the displayed shortcut or navigate with the keyboard.</p>
+    <label>
+      <input class="input" type="radio" name="action" value="inspect" required aria-keyshortcuts="A" />
+      <span>Inspect the implementation</span>
+      <kbd aria-hidden="true">A</kbd>
+    </label>
+    <label>
+      <input class="input" type="radio" name="action" value="tests" aria-keyshortcuts="B" />
+      <span>Run the relevant tests</span>
+      <kbd aria-hidden="true">B</kbd>
+    </label>
+    <label>
+      <input class="input" type="radio" name="action" value="patch" aria-keyshortcuts="C" />
+      <span>Prepare the patch</span>
+      <kbd aria-hidden="true">C</kbd>
+    </label>
+  </fieldset>
+  <footer>
+    <button type="submit" class="btn ms-auto">Confirm action</button>
+  </footer>
+</form>
+<script>
+{
+  const form = document.getElementById('questionnaire-shortcuts');
+  form.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select, textarea, input:not([type=radio],[type=checkbox])')) return;
+    const input = Array.from(form.querySelectorAll('fieldset:not([hidden]) input[aria-keyshortcuts]'))
+      .find(input => input.getAttribute('aria-keyshortcuts') === event.key.toUpperCase());
+    if (input) { event.preventDefault(); input.focus(); input.click(); }
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const answers = new FormData(form);
+    document.getElementById('toaster').toast({
+      category: null,
+      title: 'Next action selected',
+      description: 'Action: ' + answers.get('action') + ' · ' +
+        'Shortcuts: ' + form.dataset.shortcuts,
+    });
+  });
+}
+</script>

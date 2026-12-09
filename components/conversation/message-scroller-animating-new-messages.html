@@ -1,0 +1,170 @@
+<!-- Message Scroller - Animating new messages: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-animation">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Animation</h3>
+      <p>Choose how user messages are animated when they are added to the conversation.</p>
+      <button type="button" aria-label="Reset Animation" class="btn card-action" data-size="icon" data-variant="outline" data-reset disabled><svg aria-hidden="true" class="lucide lucide-rotate-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> </svg></button>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Animation conversation" style="scroll-padding-block-start:64px">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <section class="empty">
+            <header>
+              <figure><svg aria-hidden="true" class="lucide lucide-message-circle-dashed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.1 2.182a10 10 0 0 1 3.8 0" /> <path d="M13.9 21.818a10 10 0 0 1-3.8 0" /> <path d="M17.609 3.72a10 10 0 0 1 2.69 2.7" /> <path d="M2.182 13.9a10 10 0 0 1 0-3.8" /> <path d="M20.28 17.61a10 10 0 0 1-2.7 2.69" /> <path d="M21.818 10.1a10 10 0 0 1 0 3.8" /> <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" /> <path d="m6.163 21.117-2.906.85a1 1 0 0 1-1.236-1.169l.965-2.98" /> </svg></figure>
+              <h3>No Messages Yet</h3>
+              <p>Click the button below to send the first message.</p>
+            </header>
+          </section>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+    <footer class="justify-between gap-2">
+      <select class="select w-auto" aria-label="Animation preset"><option>Fade</option><option>Slide Up</option><option>Slide Side</option><option>Pop</option><option>Spring Bounce</option><option>Blur Fade</option><option>Scale Fade</option></select><button type="button" aria-label="Send" class="btn" data-size="icon" data-send><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+    </footer>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Select an animation then click send to see it in action.</p>
+  <template>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Can user messages pop in like iMessage without breaking anchoring?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.</p>
+            <p>That keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>What makes the animation feel more like iMessage?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.</p>
+            <p>The bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Can I switch between presets while testing the same thread?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.</p>
+            <p>That makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-animation');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  function jump(item) {
+    const offset = parseFloat(getComputedStyle(viewport).scrollPaddingBlockStart) || 0;
+    const top = item.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - offset;
+    log.style.minHeight = Math.max(0, top + viewport.clientHeight) + 'px';
+    viewport.scrollTop = top;
+    updateLatest();
+  }
+  requestAnimationFrame(() => { end(); });
+  const queue = [...card.querySelector('template').content.children];
+  const initial = [...log.children].map(node => node.cloneNode(true));
+  const reset = card.querySelector('[data-reset]');
+  let cursor = 0;
+  function restore() {
+    log.replaceChildren(...initial.map(node => node.cloneNode(true)));
+    cursor = 0;
+    requestAnimationFrame(() => { if (cursor === 0) end(); });
+  }
+  const send = card.querySelector('[data-send]');
+  function animate(turn) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = [
+      {}, { transform: 'translateY(10px)' }, { transform: 'translateX(18px)' },
+      { transform: 'scale(.94)' }, { transform: 'translateY(12px) scale(.96)' },
+      { filter: 'blur(4px)', transform: 'translateY(6px)' }, { transform: 'scale(.98)' }
+    ][card.querySelector('select').selectedIndex];
+    const spring = card.querySelector('select').value === 'Spring Bounce';
+    turn.querySelector('.bubble').animate([{ opacity: 0, ...start }, { opacity: 1, transform: 'none', filter: 'none' }], {
+      duration: spring ? 420 : 220, easing: spring ? 'cubic-bezier(.2,1.6,.4,1)' : 'ease-out'
+    });
+  }
+  function update() {
+    const busy = log.getAttribute('aria-busy') === 'true';
+    send.disabled = busy || cursor >= queue.length;
+    reset.disabled = busy || cursor === 0;
+  }
+  send.onclick = async () => {
+    if (send.disabled) return;
+    const turn = queue[cursor++].cloneNode(true);
+    const reply = queue[cursor++].cloneNode(true);
+    const body = reply.querySelector('.bubble');
+    const full = body.firstElementChild;
+    const text = [...body.querySelectorAll('p')].map(p => p.textContent).join('\n\n');
+    const partial = document.createElement('p');
+    partial.className = 'whitespace-pre-line';
+    body.replaceChildren(partial);
+    log.querySelector('.empty')?.remove();
+    log.setAttribute('aria-busy', 'true');
+    log.append(turn, reply);
+    jump(turn);
+    animate(turn);
+    update();
+    for (const token of text.match(/\S+\s*/g) || []) {
+      if (!reply.isConnected) return;
+      partial.append(token);
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    body.replaceChildren(full);
+    updateLatest();
+    log.removeAttribute('aria-busy');
+    update();
+  };
+  reset.onclick = () => {
+    restore();
+    update();
+  };
+  update();
+}
+</script>

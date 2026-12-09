@@ -1,0 +1,17 @@
+<!-- Select - Disabled: Displays a custom listbox of options triggered by a button with native form submission. -->
+<div id="select-disabled" class="select" data-placeholder="Select a fruit">
+  <button type="button" class="w-[180px]" id="select-disabled-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-disabled-listbox" disabled>
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-disabled-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-disabled-listbox" aria-orientation="vertical" aria-labelledby="select-disabled-trigger">
+      <div role="option" data-value="apple">Apple</div>
+      <div role="option" data-value="banana">Banana</div>
+      <div role="option" data-value="blueberry">Blueberry</div>
+      <div role="option" data-value="grapes" aria-disabled="true">Grapes</div>
+      <div role="option" data-value="pineapple">Pineapple</div>
+    </div>
+  </div>
+  <input type="hidden" name="select-disabled-value" value="" />
+</div>

@@ -1,0 +1,192 @@
+<!-- Message Scroller - Following the live edge: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-streaming">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Streaming Messages</h3>
+      <p>Auto-scroll follows the live edge of the conversation.</p>
+      <button type="button" aria-label="Reset Streaming Messages" class="btn card-action" data-size="icon" data-variant="outline" data-reset disabled><svg aria-hidden="true" class="lucide lucide-rotate-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> </svg></button>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Streaming Messages conversation" style="scroll-padding-block-start:64px">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <section class="empty">
+            <header>
+              <figure><svg aria-hidden="true" class="lucide lucide-message-circle-dashed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.1 2.182a10 10 0 0 1 3.8 0" /> <path d="M13.9 21.818a10 10 0 0 1-3.8 0" /> <path d="M17.609 3.72a10 10 0 0 1 2.69 2.7" /> <path d="M2.182 13.9a10 10 0 0 1 0-3.8" /> <path d="M20.28 17.61a10 10 0 0 1-2.7 2.69" /> <path d="M21.818 10.1a10 10 0 0 1 0 3.8" /> <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" /> <path d="m6.163 21.117-2.906.85a1 1 0 0 1-1.236-1.169l.965-2.98" /> </svg></figure>
+              <h3>Ready to Stream</h3>
+              <p>Press send to stream a scripted launch summary.</p>
+            </header>
+          </section>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+    <footer class="justify-between gap-2">
+      <div class="input-group">
+        <p data-prompt class="mx-3 my-2 h-10 line-clamp-2">I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.</p>
+        <div role="group" aria-label="Message actions" data-align="block-end">
+          <div class="dropdown-menu">
+            <button type="button" id="conversation-streaming-menu-trigger" aria-label="Add files" aria-haspopup="menu" aria-expanded="false" aria-controls="conversation-streaming-menu" class="btn" data-size="icon-sm" data-variant="outline"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></button>
+            <div data-popover aria-hidden="true" data-side="top" class="w-44">
+              <div role="menu" id="conversation-streaming-menu" aria-labelledby="conversation-streaming-menu-trigger">
+                <button type="button" role="menuitem"><svg aria-hidden="true" class="lucide lucide-paperclip" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /> </svg>Add Photos &amp; Files</button>
+                <hr role="separator" />
+                <button type="button" role="menuitem"><svg aria-hidden="true" class="lucide lucide-image" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> </svg>Create Image</button>
+                <button type="button" role="menuitem"><svg aria-hidden="true" class="lucide lucide-telescope" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" /> <path d="m13.56 11.747 4.332-.924" /> <path d="m16 21-3.105-6.21" /> <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" /> <path d="m6.158 8.633 1.114 4.456" /> <path d="m8 21 3.105-6.21" /> <circle cx="12" cy="13" r="2" /> </svg>Deep Research</button>
+                <button type="button" role="menuitem"><svg aria-hidden="true" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg>Web Search</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" aria-label="Send" class="btn ms-auto" data-size="icon-sm" data-send><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+        </div>
+      </div>
+    </footer>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Scroll up during a reply to pause following. Jump to the latest message to resume.</p>
+  <template>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>That's the classic streaming scroll problem. Check the scroll position before appending each token. If the reader is at the bottom, scroll to the new end, so users always see the latest text land in place.</p>
+            <p>The important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top.</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>Mark a message with <code>data-anchor</code> on the turn that should settle near the top instead of blindly snapping to the document bottom.</p>
+            <p>It also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>And if they've scrolled up to re-read an older answer? I don't want to yank them back down.</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.</p>
+            <p>When there is content they haven't seen yet, the jump button appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end" data-anchor>
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Last one — does this work with assistive tech?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>The transcript uses <code>role="log"</code> and <code>aria-relevant="additions"</code> by default, so screen readers announce new messages as they stream in.</p>
+            <p>The scroll button is a real <code>&lt;button&gt;</code> with an sr-only label, and it's removed from the tab order when you're already at the bottom — no ghost focus stops.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-streaming');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  requestAnimationFrame(() => { end(); });
+  const queue = [...card.querySelector('template').content.children];
+  const initial = [...log.children].map(node => node.cloneNode(true));
+  const reset = card.querySelector('[data-reset]');
+  let cursor = 0;
+  function restore() {
+    log.replaceChildren(...initial.map(node => node.cloneNode(true)));
+    cursor = 0;
+    requestAnimationFrame(() => { if (cursor === 0) end(); });
+  }
+  const send = card.querySelector('[data-send]');
+  function update() {
+    const busy = log.getAttribute('aria-busy') === 'true';
+    send.disabled = busy || cursor >= queue.length;
+    reset.disabled = busy || cursor === 0;
+    card.querySelector('[data-prompt]').textContent = queue[cursor]?.querySelector('.bubble').textContent.trim() || 'No messages queued. Reset the conversation.';
+  }
+  send.onclick = async () => {
+    if (send.disabled) return;
+    const turn = queue[cursor++].cloneNode(true);
+    const reply = queue[cursor++].cloneNode(true);
+    const body = reply.querySelector('.bubble');
+    const full = body.firstElementChild;
+    const text = [...body.querySelectorAll('p')].map(p => p.textContent).join('\n\n');
+    const partial = document.createElement('p');
+    partial.className = 'whitespace-pre-line';
+    body.replaceChildren(partial);
+    log.querySelector('.empty')?.remove();
+    log.setAttribute('aria-busy', 'true');
+    const follow = atEnd();
+    log.append(turn, reply);
+    if (follow) end();
+    update();
+    for (const token of text.match(/\S+\s*/g) || []) {
+      if (!reply.isConnected) return;
+      const follow = atEnd();
+      partial.append(token);
+      if (follow) end();
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    const finishAtEnd = atEnd();
+    body.replaceChildren(full);
+    if (finishAtEnd) end();
+    updateLatest();
+    log.removeAttribute('aria-busy');
+    update();
+  };
+  reset.onclick = () => {
+    restore();
+    update();
+  };
+  update();
+}
+</script>

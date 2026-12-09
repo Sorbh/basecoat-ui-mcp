@@ -1,0 +1,18 @@
+<!-- Dropdown Menu - Basic: Displays a menu of actions, links, checkboxes, or radio options triggered by a button. -->
+<div id="dropdown-basic" class="dropdown-menu">
+  <button type="button" id="dropdown-basic-trigger" aria-haspopup="menu" aria-controls="dropdown-basic-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
+  <div id="dropdown-basic-popover" data-popover aria-hidden="true" class="min-w-32">
+    <div role="menu" id="dropdown-basic-menu" aria-labelledby="dropdown-basic-trigger">
+      <div role="group" aria-labelledby="dropdown-basic-account">
+        <div data-group-label aria-hidden="true" id="dropdown-basic-account">My Account</div>
+        <div role="menuitem">Profile</div>
+        <div role="menuitem">Billing</div>
+        <div role="menuitem">Settings</div>
+      </div>
+      <hr role="separator" />
+      <div role="menuitem">GitHub</div>
+      <div role="menuitem">Support</div>
+      <div role="menuitem" aria-disabled="true">API</div>
+    </div>
+  </div>
+</div>

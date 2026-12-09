@@ -1,0 +1,63 @@
+<!-- Chart - Bar chart - multiple: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-visitors" aria-label="Monthly visitors by device" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-visitors", {
+    "type": "bar",
+    "labelKey": "month",
+    "legend": true,
+    "data": [
+      {
+        "month": "Jan",
+        "desktop": 186,
+        "mobile": 80
+      },
+      {
+        "month": "Feb",
+        "desktop": 305,
+        "mobile": 200
+      },
+      {
+        "month": "Mar",
+        "desktop": 237,
+        "mobile": 120
+      },
+      {
+        "month": "Apr",
+        "desktop": 73,
+        "mobile": 190
+      },
+      {
+        "month": "May",
+        "desktop": 209,
+        "mobile": 130
+      },
+      {
+        "month": "Jun",
+        "desktop": 214,
+        "mobile": 140
+      }
+    ],
+    "series": {
+      "desktop": {
+        "label": "Desktop",
+        "color": "var(--chart-1)"
+      },
+      "mobile": {
+        "label": "Mobile",
+        "color": "var(--chart-2)"
+      }
+    },
+    "options": {
+      "scales": {
+        "y": {
+          "beginAtZero": true
+        },
+        "x": {
+          "grid": {
+            "display": false
+          }
+        }
+      }
+    }
+  });
+</script>

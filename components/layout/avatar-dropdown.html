@@ -1,0 +1,18 @@
+<!-- Avatar - Dropdown: An image element with a fallback for representing the user, including avatar groups and badges. -->
+<div class="dropdown-menu">
+  <button type="button" id="avatar-dropdown-trigger" aria-label="CN, open user menu" aria-haspopup="menu" aria-controls="avatar-dropdown-menu" aria-expanded="false" class="btn rounded-full" data-variant="ghost" data-size="icon">
+    <span class="avatar">
+      <img src="https://github.com/shadcn.png" alt="@shadcn" />
+      <span aria-hidden="true">CN</span>
+    </span>
+  </button>
+  <div data-popover aria-hidden="true" class="w-32">
+    <div role="menu" id="avatar-dropdown-menu" aria-labelledby="avatar-dropdown-trigger">
+      <div role="menuitem">Profile</div>
+      <div role="menuitem">Billing</div>
+      <div role="menuitem">Settings</div>
+      <hr role="separator" />
+      <div role="menuitem" data-variant="destructive">Log out</div>
+    </div>
+  </div>
+</div>

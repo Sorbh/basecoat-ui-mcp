@@ -1,0 +1,14 @@
+<!-- Alert Dialog - Basic: A modal dialog that interrupts the user with important content and expects a response. -->
+<button type="button" onclick="document.getElementById('alert-dialog-basic').showModal()" class="btn" data-variant="outline">Show Dialog</button>
+<dialog id="alert-dialog-basic" class="alert-dialog" role="alertdialog" aria-labelledby="alert-dialog-basic-title" aria-describedby="alert-dialog-basic-description">
+  <div>
+    <header>
+      <h2 id="alert-dialog-basic-title">Are you absolutely sure?</h2>
+      <p id="alert-dialog-basic-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
+    </header>
+    <footer>
+      <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+      <button class="btn" onclick="this.closest('dialog').close()">Continue</button>
+    </footer>
+  </div>
+</dialog>

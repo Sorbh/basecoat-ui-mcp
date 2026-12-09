@@ -1,0 +1,25 @@
+<!-- Select - Groups: Displays a custom listbox of options triggered by a button with native form submission. -->
+<div id="select-groups" class="select" data-placeholder="Select a fruit">
+  <button type="button" class="w-[180px]" id="select-groups-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-groups-listbox">
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-groups-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-groups-listbox" aria-orientation="vertical" aria-labelledby="select-groups-trigger">
+      <div role="group" aria-labelledby="select-groups-fruits">
+        <span data-group-label aria-hidden="true" id="select-groups-fruits">Fruits</span>
+        <div role="option" data-value="apple">Apple</div>
+        <div role="option" data-value="banana">Banana</div>
+        <div role="option" data-value="blueberry">Blueberry</div>
+      </div>
+      <hr role="separator" />
+      <div role="group" aria-labelledby="select-groups-vegetables">
+        <span data-group-label aria-hidden="true" id="select-groups-vegetables">Vegetables</span>
+        <div role="option" data-value="carrot">Carrot</div>
+        <div role="option" data-value="broccoli">Broccoli</div>
+        <div role="option" data-value="spinach">Spinach</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="select-groups-value" value="" />
+</div>

@@ -1,0 +1,11 @@
+<!-- Calendar - Range calendar: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="calendar rounded-lg border" id="calendar-range-demo">
+  <input hidden />
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('calendar-range-demo');
+basecoat.calendar(root, {
+  mode: 'range', showMonths: 2, defaultDate: [new Date(year, 0, 12), new Date(year, 1, 11)]
+});
+</script>

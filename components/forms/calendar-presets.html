@@ -1,0 +1,34 @@
+<!-- Calendar - Presets: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="card w-fit max-w-[min(100%,300px)]" data-size="sm">
+  <div>
+    <div class="calendar p-0 [--cell-size:2.375rem]" id="preset-date" data-fixed-weeks>
+      <input hidden />
+    </div>
+  </div>
+  <footer class="flex flex-wrap gap-2 border-t">
+    <button type="button" class="btn flex-1" data-size="sm" data-variant="outline" value="0">Today</button>
+    <button type="button" class="btn flex-1" data-size="sm" data-variant="outline" value="1">Tomorrow</button>
+    <button type="button" class="btn flex-1" data-size="sm" data-variant="outline" value="3">In 3 days</button>
+    <button type="button" class="btn flex-1" data-size="sm" data-variant="outline" value="7">In a week</button>
+    <button type="button" class="btn flex-1" data-size="sm" data-variant="outline" value="14">In 2 weeks</button>
+  </footer>
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('preset-date');
+const footer = root.closest('.card').querySelector('footer');
+basecoat.calendar(root, {
+  defaultDate: new Date(year, 1, 12),
+  onReady(_, __, calendar) {
+    calendar.jumpToDate(new Date());
+    footer.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const date = new Date();
+      date.setDate(date.getDate() + Number(button.value));
+      calendar.setDate(date, true);
+    };
+  },
+  onDestroy() { footer.onclick = null; }
+});
+</script>

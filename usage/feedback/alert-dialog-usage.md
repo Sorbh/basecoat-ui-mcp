@@ -1,21 +1,12 @@
-# Alert Dialog Component Usage
+<!-- Source: https://basecoatui.com/components/alert-dialog.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The alert dialog is a modal dialog that interrupts the user with important content and expects a response. It uses a native `<dialog class="alert-dialog">` element opened with `showModal()`. Unlike the regular dialog, it omits the close button and backdrop-click handler so the user must choose an explicit action.
+# Alert Dialog
 
-## Key Characteristics
-- Native `<dialog>` modality, focus trapping, and Escape handling
-- No Basecoat JavaScript required
-- Uses the Dialog component CSS (`basecoat-css/components/dialog.css`)
-- Optional media `<figure>` for an icon or image
-- Compact size via `data-size="sm"`
+A modal dialog that interrupts the user with important content and expects a response.
 
-## HTML Structure
-
-### Basic Alert Dialog
 ```html
 <button type="button" onclick="document.getElementById('demo-alert-dialog').showModal()" class="btn" data-variant="outline">Show Dialog</button>
-<dialog id="demo-alert-dialog" class="alert-dialog" aria-labelledby="demo-alert-dialog-title" aria-describedby="demo-alert-dialog-description">
+<dialog id="demo-alert-dialog" class="alert-dialog" role="alertdialog" aria-labelledby="demo-alert-dialog-title" aria-describedby="demo-alert-dialog-description">
   <div>
     <header>
       <h2 id="demo-alert-dialog-title">Are you absolutely sure?</h2>
@@ -29,25 +20,112 @@ The alert dialog is a modal dialog that interrupts the user with important conte
 </dialog>
 ```
 
-## Component Elements
+## Usage
 
-| Element | Required | Description |
-| --- | --- | --- |
-| `<button onclick="dialog.showModal()">` | Optional | Trigger button using the native `HTMLDialogElement.showModal()` method. |
-| `<dialog class="alert-dialog" id="...">` | Yes | Native modal dialog. Add `aria-labelledby` and `aria-describedby`. Add `data-size="sm"` for the compact size. |
-| `<div>` | Yes | Dialog content surface. |
-| `<header>` | Yes | Contains the optional `<figure>`, the `<h2>` title, and the optional `<p>` description. |
-| `<figure>` | Optional | Media area for an icon or image. |
-| `<h2 id="...">` | Yes | Title, referenced from `aria-labelledby`. |
-| `<p id="...">` | Optional | Description, referenced from `aria-describedby`. |
-| `<footer>` | Yes | Action area with a cancel action and the primary action. |
+  1. **Include CSS**
 
-## Implementation Examples
+   Import Tailwind and one full Basecoat style bundle.
 
-### With Media
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Alert Dialog component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/dialog.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Alert Dialog uses the Dialog component CSS.
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your alert dialog HTML**
+
+   Alert Dialog uses a native `<dialog class="alert-dialog" role="alertdialog">` element. Omit the close button and backdrop-click handler for a confirmation prompt. Escape cancels the dialog.
+
+```html
+<button type="button" onclick="document.getElementById('demo-alert-dialog').showModal()" class="btn" data-variant="outline">Show Dialog</button>
+<dialog id="demo-alert-dialog" class="alert-dialog" role="alertdialog" aria-labelledby="demo-alert-dialog-title" aria-describedby="demo-alert-dialog-description">
+  <div>
+    <header>
+      <h2 id="demo-alert-dialog-title">Are you absolutely sure?</h2>
+      <p id="demo-alert-dialog-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
+    </header>
+    <footer>
+      <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+      <button class="btn" onclick="this.closest('dialog').close()">Continue</button>
+    </footer>
+  </div>
+</dialog>
+```
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;button type="button" onclick="dialog.showModal()"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+  <dd>Trigger button. Basecoat uses the native <code>HTMLDialogElement.showModal()</code> method.</dd>
+  <dt><code>&lt;dialog class="alert-dialog" role="alertdialog" id="&#123; DIALOG_ID &#125;"&gt;</code></dt>
+  <dd>
+    Native modal dialog. Add <code>aria-labelledby</code> and <code>aria-describedby</code> when title and description are present. Use <code>data-size="sm"</code> for the compact upstream size.
+    <dl>
+      <dt><code>&lt;div&gt;</code></dt>
+      <dd>
+        Dialog content surface.
+        <dl>
+          <dt><code>&lt;header&gt;</code></dt>
+          <dd>
+            Alert dialog header.
+            <dl>
+              <dt><code>&lt;figure&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Media area for an icon or image.</dd>
+              <dt><code>&lt;h2 id="&#123; TITLE_ID &#125;"&gt;</code></dt>
+              <dd>Alert dialog title. Reference it from <code>aria-labelledby</code>.</dd>
+              <dt><code>&lt;p id="&#123; DESCRIPTION_ID &#125;"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Alert dialog description. Reference it from <code>aria-describedby</code>.</dd>
+            </dl>
+          </dd>
+          <dt><code>&lt;footer&gt;</code></dt>
+          <dd>Action area. Include a cancel action and the primary action.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Basic
+
+A basic alert dialog with a title, description, and cancel and continue buttons.
+
+```html
+<button type="button" onclick="document.getElementById('alert-dialog-basic').showModal()" class="btn" data-variant="outline">Show Dialog</button>
+<dialog id="alert-dialog-basic" class="alert-dialog" role="alertdialog" aria-labelledby="alert-dialog-basic-title" aria-describedby="alert-dialog-basic-description">
+  <div>
+    <header>
+      <h2 id="alert-dialog-basic-title">Are you absolutely sure?</h2>
+      <p id="alert-dialog-basic-description">This action cannot be undone. This will permanently delete your account and remove your data from our servers.</p>
+    </header>
+    <footer>
+      <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+      <button class="btn" onclick="this.closest('dialog').close()">Continue</button>
+    </footer>
+  </div>
+</dialog>
+```
+
+### Media
+
+Use a `<figure>` in the header to add a media element such as an icon or image to the alert dialog.
+
 ```html
 <button type="button" onclick="document.getElementById('alert-dialog-media').showModal()" class="btn" data-variant="outline">Share Project</button>
-<dialog id="alert-dialog-media" class="alert-dialog" aria-labelledby="alert-dialog-media-title" aria-describedby="alert-dialog-media-description">
+<dialog id="alert-dialog-media" class="alert-dialog" role="alertdialog" aria-labelledby="alert-dialog-media-title" aria-describedby="alert-dialog-media-description">
   <div>
     <header>
       <figure><svg class="lucide lucide-circle-fading-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 7.38 16.75" /><path d="M12 8v8" /><path d="M16 12H8" /><path d="M2.5 8.88a10 10 0 0 0 0 6.24" /><path d="M4.64 4.64a10 10 0 0 0 0 14.72" /></svg></figure>
@@ -63,9 +141,12 @@ The alert dialog is a modal dialog that interrupts the user with important conte
 ```
 
 ### Destructive
+
+Use a destructive action button when the alert dialog confirms a destructive operation.
+
 ```html
 <button type="button" onclick="document.getElementById('alert-dialog-destructive').showModal()" class="btn" data-variant="destructive">Delete Chat</button>
-<dialog id="alert-dialog-destructive" class="alert-dialog" aria-labelledby="alert-dialog-destructive-title" aria-describedby="alert-dialog-destructive-description">
+<dialog id="alert-dialog-destructive" class="alert-dialog" role="alertdialog" aria-labelledby="alert-dialog-destructive-title" aria-describedby="alert-dialog-destructive-description">
   <div>
     <header>
       <figure><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></figure>
@@ -81,11 +162,15 @@ The alert dialog is a modal dialog that interrupts the user with important conte
 ```
 
 ### Small
-`data-size="sm"` keeps media, title, and description stacked and centers the actions in a two-column footer.
+
+Use `data-size="sm"` for a compact alert dialog. The small size keeps media, title, and description stacked and centers the action buttons in a two-column footer.
+
 ```html
-<dialog id="alert-dialog-small" class="alert-dialog" data-size="sm" aria-labelledby="alert-dialog-small-title" aria-describedby="alert-dialog-small-description">
+<button type="button" onclick="document.getElementById('alert-dialog-small').showModal()" class="btn" data-variant="outline">Invite Members</button>
+<dialog id="alert-dialog-small" class="alert-dialog" role="alertdialog" data-size="sm" aria-labelledby="alert-dialog-small-title" aria-describedby="alert-dialog-small-description">
   <div>
     <header>
+      <figure><svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></figure>
       <h2 id="alert-dialog-small-title">Invite team members?</h2>
       <p id="alert-dialog-small-description">Send an invitation link to your selected teammates.</p>
     </header>
@@ -98,62 +183,23 @@ The alert dialog is a modal dialog that interrupts the user with important conte
 ```
 
 ### RTL
-Set `dir="rtl"` on the dialog or a parent element.
 
-## JavaScript Control
+Alert Dialog supports document direction. Set `dir="rtl"` on the dialog or a parent element.
 
-### Reading the User's Choice
-Pass a return value to `close()` and read it from the native `close` event:
 ```html
-<footer>
-  <button class="btn" data-variant="outline" onclick="this.closest('dialog').close('cancel')">Cancel</button>
-  <button class="btn" data-variant="destructive" onclick="this.closest('dialog').close('confirm')">Delete</button>
-</footer>
+<div dir="rtl">
+  <button type="button" onclick="document.getElementById('alert-dialog-rtl').showModal()" class="btn" data-variant="outline">إظهار الحوار</button>
+  <dialog id="alert-dialog-rtl" class="alert-dialog" role="alertdialog" aria-labelledby="alert-dialog-rtl-title" aria-describedby="alert-dialog-rtl-description">
+    <div>
+      <header>
+        <h2 id="alert-dialog-rtl-title">هل أنت متأكد تماماً؟</h2>
+        <p id="alert-dialog-rtl-description">لا يمكن التراجع عن هذا الإجراء. سيتم حذف حسابك نهائياً وإزالة بياناتك من خوادمنا.</p>
+      </header>
+      <footer>
+        <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">إلغاء</button>
+        <button class="btn" onclick="this.closest('dialog').close()">متابعة</button>
+      </footer>
+    </div>
+  </dialog>
+</div>
 ```
-
-```javascript
-const dialog = document.getElementById('alert-dialog-destructive');
-
-dialog.addEventListener('close', () => {
-  if (dialog.returnValue === 'confirm') {
-    deleteChat();
-  }
-});
-
-// Optional: block Escape so the user must click an action
-dialog.addEventListener('cancel', (e) => e.preventDefault());
-```
-
-### Promise-based Confirm Helper
-```javascript
-function confirmDialog(id) {
-  const dialog = document.getElementById(id);
-  dialog.returnValue = '';
-  dialog.showModal();
-  return new Promise((resolve) => {
-    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
-  });
-}
-
-// Usage
-if (await confirmDialog('alert-dialog-destructive')) {
-  deleteChat();
-}
-```
-
-## Accessibility Guidelines
-- Always reference the title and description with `aria-labelledby` and `aria-describedby`
-- Put the safe action (Cancel) first and the primary/destructive action last
-- Use the destructive button variant for irreversible operations
-- Do not add a backdrop-click handler; alert dialogs require an explicit choice
-
-## Best Practices
-- Use alert dialogs only for decisions that need immediate attention
-- Make the title a direct question ("Delete this chat?")
-- Label buttons with the action, not "Yes"/"No"
-- Use the regular `dialog` component for forms and general content
-
-## Migrating from 0.x
-- 0.x alert dialogs used `<dialog class="dialog">` with an inner `<article>`. In 1.0 use `<dialog class="alert-dialog">` with an inner `<div>`.
-- `btn-outline` / `btn-destructive` are now `class="btn" data-variant="outline|destructive"`.
-- To keep old class names working temporarily, load `@import "basecoat-css/compat";` after Basecoat.

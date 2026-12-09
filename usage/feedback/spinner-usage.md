@@ -1,98 +1,133 @@
-# Spinner Usage
+<!-- Source: https://basecoatui.com/components/spinner.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-Basecoat has no dedicated Spinner component. A spinner is the Lucide `loader-circle` icon with Tailwind's `animate-spin` utility. It composes with Button, Badge, Input Group, Item and Empty, which handle spacing automatically.
+# Spinner
 
-**JavaScript required:** None.
+> **No dedicated component**
+> There is no dedicated Spinner component in Basecoat.
 
-**CSS:** No dedicated component CSS. Tailwind alone is enough; use a full Basecoat bundle (e.g. `basecoat-css/vega.css`) when composing with other Basecoat components.
+```html
+<article class="item bg-muted/50 border-transparent">
+  <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
+  <section> <h2>Processing payment...</h2></section>
+  <div class="tabular-nums text-sm">$100.00</div>
+</article>
+```
 
-## Basic Usage
+## Usage
 
-### Simple Spinner
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import Tailwind only when the component is not composed with other Basecoat components.
+
+```css
+@import "tailwindcss";
+```
+
+   Spinner is pure HTML plus Tailwind utilities and has no dedicated component CSS file.
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your spinner HTML**
+
+   Spinners are pure HTML using the `loader-circle` Lucide icon with the `animate-spin` Tailwind utility. Add `role="status"` and `aria-label="Loading"` for accessibility.
+
 ```html
 <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
 ```
 
-## Variants and Examples
-In the examples below, `<!-- spinner -->` stands for the SVG above.
+## Examples
 
-### Sizes
-Use `size-*` utilities.
+### Size
+
+Use the `size-*` utility class to change the size of the spinner.
+
 ```html
-<svg class="size-3 animate-spin lucide lucide-loader-circle" ...></svg>
-<svg class="size-4 animate-spin lucide lucide-loader-circle" ...></svg>
-<svg class="size-6 animate-spin lucide lucide-loader-circle" ...></svg>
-<svg class="size-8 animate-spin lucide lucide-loader-circle" ...></svg>
+<div class="flex items-center gap-6"><svg aria-label="Loading" role="status" class="size-3 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-4 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-6 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><svg aria-label="Loading" role="status" class="size-8 animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></div>
 ```
 
-### In a Button
-Place the spinner before or after the label and disable the button while loading. (A ready-made snippet exists as `forms/button-loading`.)
-```html
-<button type="button" class="btn" data-size="sm" disabled>
-  <!-- spinner -->
-  Loading...
-</button>
-<button type="button" class="btn" data-variant="outline" data-size="sm" disabled>
-  <!-- spinner -->
-  Please wait
-</button>
-```
+### Button
 
-### In a Badge
-```html
-<span class="badge" data-variant="secondary">
-  <!-- spinner -->
-  Updating
-</span>
-```
+Add a spinner to a button to indicate a loading state. Place the spinner before or after the label; button spacing is handled automatically.
 
-### In an Input Group
 ```html
-<div class="input-group">
-  <input placeholder="Send a message..." aria-label="Message" disabled />
-  <span data-align="end"><!-- spinner --></span>
+<div class="flex flex-col items-center gap-4">
+  <button class="btn" data-size="sm" disabled><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Loading...
+  </button>
+  <button class="btn" data-variant="outline" data-size="sm" disabled><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Please wait
+  </button>
+  <button class="btn" data-variant="secondary" data-size="sm" disabled><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Processing
+  </button>
 </div>
 ```
 
-### In an Item
+### Badge
+
+Add a spinner to a badge to indicate a loading state. Place the spinner before or after the label; badge spacing is handled automatically.
+
 ```html
-<article class="item bg-muted/50 border-transparent">
-  <figure><!-- spinner --></figure>
-  <section><h3>Processing payment...</h3></section>
-  <aside class="tabular-nums text-sm">$100.00</aside>
-</article>
+<div class="flex items-center gap-4">
+  <span class="badge"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Syncing
+  </span>
+  <span class="badge" data-variant="secondary"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Updating
+  </span>
+  <span class="badge" data-variant="outline"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    Processing
+  </span>
+</div>
 ```
 
-### In an Empty State
+### Input group
+
+```html
+<div class="flex w-full max-w-md flex-col gap-4">
+  <div class="input-group">
+    <input placeholder="Send a message..." disabled />
+    <span data-align="inline-end"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span>
+  </div>
+  <div class="input-group">
+    <textarea placeholder="Send a message..." disabled></textarea>
+    <footer data-align="block-end"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+      Validating...
+      <button type="button" class="btn ms-auto" data-size="icon-sm"><svg class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+        <span class="sr-only">Send</span>
+      </button>
+    </footer>
+  </div>
+</div>
+```
+
+### Empty
+
 ```html
 <div class="empty w-full">
   <header>
-    <figure><!-- spinner --></figure>
+    <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
     <h3>Processing your request</h3>
     <p>Please wait while we process your request. Do not refresh the page.</p>
   </header>
-  <section><button type="button" class="btn" data-variant="outline" data-size="sm">Cancel</button></section>
+  <section> <button class="btn" data-variant="outline" data-size="sm">Cancel</button></section>
 </div>
 ```
 
-## Class and Attribute Reference
+### RTL
 
-| Class / Attribute | Purpose |
-|---|---|
-| `animate-spin` | Tailwind rotation animation |
-| `lucide lucide-loader-circle` | Icon identity (any icon works; `lucide-loader` is a common alternative) |
-| `size-3` ... `size-8` | Spinner size |
-| `role="status"` | Announces a live loading status |
-| `aria-label="Loading"` | Accessible name for the status |
+Spinner layout follows document direction. Use logical utilities when surrounding spacing depends on direction.
 
-## Accessibility
-- Add `role="status"` and `aria-label="Loading"` (or a more specific label) to standalone spinners.
-- If visible text already says "Loading...", you may hide the spinner with `aria-hidden="true"` instead, to avoid duplicate announcements.
-- Disable buttons while their action is in progress and set `aria-busy="true"` on regions being updated.
-- Tailwind's `motion-reduce:animate-none` can be added for users who prefer reduced motion.
-
-## Best Practices
-- Use a spinner for short, indeterminate waits; use Progress when you know the percentage.
-- Pair the spinner with text describing what is loading.
-- Keep the spinner next to the content or action it relates to, not in a distant corner.
+```html
+<article class="item bg-muted/50 border-transparent" dir="rtl">
+  <figure><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></figure>
+  <section> <h3>جاري معالجة الدفع...</h3></section>
+  <div class="tabular-nums text-sm">١٠٠.٠٠ دولار</div>
+</article>
+```

@@ -1,0 +1,66 @@
+<!-- Chart - Bar chart - stacked: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-stacked" aria-label="Stacked pipeline bar chart" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-stacked", {
+    "type": "bar",
+    "labelKey": "quarter",
+    "legend": true,
+    "data": [
+      {
+        "quarter": "Q1",
+        "won": 32,
+        "open": 44,
+        "lost": 12
+      },
+      {
+        "quarter": "Q2",
+        "won": 48,
+        "open": 38,
+        "lost": 18
+      },
+      {
+        "quarter": "Q3",
+        "won": 52,
+        "open": 46,
+        "lost": 16
+      },
+      {
+        "quarter": "Q4",
+        "won": 61,
+        "open": 40,
+        "lost": 14
+      }
+    ],
+    "series": {
+      "won": {
+        "label": "Won",
+        "color": "var(--chart-1)"
+      },
+      "open": {
+        "label": "Open",
+        "color": "var(--chart-2)"
+      },
+      "lost": {
+        "label": "Lost",
+        "color": "var(--chart-3)"
+      }
+    },
+    "options": {
+      "scales": {
+        "x": {
+          "stacked": true,
+          "grid": {
+            "display": false
+          }
+        },
+        "y": {
+          "stacked": true,
+          "beginAtZero": true,
+          "ticks": {
+            "display": false
+          }
+        }
+      }
+    }
+  });
+</script>

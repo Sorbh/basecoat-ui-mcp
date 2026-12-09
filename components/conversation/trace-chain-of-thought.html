@@ -1,0 +1,42 @@
+<!-- Trace - Chain of thought: Show the steps in an agent’s turn, with optional status, timing, and expandable output. -->
+<ol role="list" aria-label="Activity" class="trace mx-auto max-w-sm">
+  <li>
+    <details open>
+      <summary class="trace-line">
+        <span>Looking into the slow deploy</span>
+      </summary>
+      <div>
+        <ol role="list" aria-label="Activity" class="trace">
+          <li>
+            <details>
+              <summary class="trace-line">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <span>Searched for the checkout build log</span>
+              </summary>
+              <div>
+                <p>Found logs for the last twelve builds.</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <p class="trace-line">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>
+              <span>Read the last twelve deploys</span>
+            </p>
+          </li>
+          <li>
+            <details>
+              <summary class="trace-line">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <span class="shimmer">Searching for the cache key</span>
+              </summary>
+              <div>
+                <p>Reading the restore step in the build log.</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </li>
+</ol>

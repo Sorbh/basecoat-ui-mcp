@@ -1,0 +1,170 @@
+<!-- Message Scroller - Reading scroll state: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-status">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Scroll Status</h3>
+      <p>Where the reader can go scroll to based on current scroll position.</p>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Scroll Status conversation">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 1.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 2 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 3.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 4 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 5.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 6 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 7.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 8 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 9.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 10 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review scroll checkpoint 11.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Checkpoint 12 is synced. The footer updates as the viewport moves.</p>
+                  <p>At the first message, you can only scroll down. Move into the middle of the transcript to scroll in both directions.</p>
+                  <p>At the latest message, you can only scroll up.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+    <footer class="justify-center border-t">
+      <output class="text-center text-sm text-muted-foreground">At the top. Scroll down.</output>
+    </footer>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Scroll the transcript to see the footer update.</p>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-status');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  requestAnimationFrame(() => { updateLatest(); });
+  const output = card.querySelector('output');
+  function update() {
+    const up = viewport.scrollTop > 2;
+    const down = viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop > 2;
+    if (up && down) output.value = 'You can scroll both ways.';
+    else if (down) output.value = 'At the top. Scroll down.';
+    else if (up) output.value = 'At the bottom. Scroll up.';
+    else output.value = 'All messages fit in the viewport.';
+  }
+  viewport.addEventListener('scroll', update);
+  new ResizeObserver(update).observe(viewport);
+  update();
+}
+</script>
