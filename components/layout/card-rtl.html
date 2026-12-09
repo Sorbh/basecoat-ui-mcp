@@ -1,0 +1,29 @@
+<!-- Card - RTL: Displays a card container with optional header, content, and footer. -->
+<div class="card" dir="rtl">
+  <header>
+    <h2>تسجيل الدخول إلى حسابك</h2>
+    <p>أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</p>
+    <div class="card-action">
+      <button type="button" class="btn" data-variant="link">إنشاء حساب</button>
+    </div>
+  </header>
+  <div>
+    <form class="grid gap-6">
+      <div class="grid gap-2">
+        <label class="label" for="demo-card-rtl-email">البريد الإلكتروني</label>
+        <input class="input" type="email" id="demo-card-rtl-email" placeholder="m@example.com" required />
+      </div>
+      <div class="grid gap-2">
+        <div class="flex items-center">
+          <label class="label" for="demo-card-rtl-password">كلمة المرور</label>
+          <a href="#" class="ms-auto inline-block text-sm underline-offset-4 hover:underline">نسيت كلمة المرور؟</a>
+        </div>
+        <input class="input" type="password" id="demo-card-rtl-password" required />
+      </div>
+    </form>
+  </div>
+  <footer class="flex-col gap-2">
+    <button type="button" class="btn w-full">تسجيل الدخول</button>
+    <button type="button" class="btn w-full" data-variant="outline">تسجيل الدخول باستخدام Google</button>
+  </footer>
+</div>

@@ -1,0 +1,44 @@
+<!-- Dropdown Menu: Displays a menu of actions, links, checkboxes, or radio options triggered by a button. -->
+<div id="demo-dropdown-menu" class="dropdown-menu">
+  <button type="button" id="demo-dropdown-menu-trigger" aria-haspopup="menu" aria-controls="demo-dropdown-menu-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
+  <div id="demo-dropdown-menu-popover" data-popover aria-hidden="true" class="w-40">
+    <div role="menu" id="demo-dropdown-menu-menu" aria-labelledby="demo-dropdown-menu-trigger">
+      <div role="group" aria-labelledby="demo-dropdown-account">
+        <div data-group-label aria-hidden="true" id="demo-dropdown-account">My Account</div>
+        <div role="menuitem">
+          <span>Profile</span>
+          <kbd>⇧⌘P</kbd>
+        </div>
+        <div role="menuitem">
+          <span>Billing</span>
+          <kbd>⌘B</kbd>
+        </div>
+        <div role="menuitem">
+          <span>Settings</span>
+          <kbd>⌘S</kbd>
+        </div>
+      </div>
+      <hr role="separator" />
+      <div role="group">
+        <div role="menuitem">Team</div>
+        <div role="menuitem">
+          <span>New Team</span>
+          <kbd>⌘+T</kbd>
+        </div>
+      </div>
+      <hr role="separator" />
+      <div role="group">
+        <div role="menuitem">GitHub</div>
+        <div role="menuitem">Support</div>
+        <div role="menuitem" aria-disabled="true">API</div>
+      </div>
+      <hr role="separator" />
+      <div role="group">
+        <div role="menuitem">
+          <span>Log out</span>
+          <kbd>⇧⌘Q</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

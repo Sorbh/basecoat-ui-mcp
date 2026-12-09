@@ -1,0 +1,150 @@
+<!-- Message Scroller - Tracking the reader’s position: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-visibility" class="relative">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Transcript Outline</h3>
+      <p>Track the current anchored turn.</p>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Transcript Outline conversation" style="scroll-padding-block-start:12px">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <article class="message" data-message="0" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Review the incident handoff and tell me what to read first.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <p>Start with the summary and the impact section. The regression affected the upload queue, but the recovery path completed for every queued job.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="2" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>What was the customer impact?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Impact was limited to delayed processing.</p>
+                  <p>No records were dropped, and the reconciliation worker confirmed each retry batch. Support saw confusion from two customers, but there were no checkout or billing errors.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="4" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>What actions are open?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Keep the retry window enabled until the next deploy, then add a queue-depth alert as the long-term fix.</p>
+                  <p>The alert should fire on sustained queue growth, not a single short spike.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-message="6" data-align="end" data-anchor>
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Give me the follow-up checklist.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>After that, compare the queue recovery graph with the deploy timeline so the handoff shows exactly when processing returned to baseline. That makes it easier for support and engineering to answer the same customer questions without re-reading the whole incident thread.</p>
+                  <p>I would also add a short owner note beside each follow-up item. The checklist is small, but ownership keeps the retry-window decision, alert tuning, and support macro from drifting into separate follow-up conversations.</p>
+                  <p>Keep the retry window enabled until the next deploy, then add a queue-depth alert as the long-term fix.</p>
+                  <p>The alert should fire on sustained queue growth, not a single short spike.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+  </section>
+  <div class="popover absolute end-1 top-1/2 z-10 -translate-y-1/2 sm:start-full sm:end-auto">
+    <button type="button" class="btn flex-col gap-1" data-variant="ghost" data-size="icon" aria-label="Open transcript outline" aria-expanded="false" aria-controls="conversation-visibility-outline">
+      <span data-line="0" class="h-0.5 w-4 rounded-full bg-muted-foreground/40 data-current:bg-foreground"></span>
+      <span data-line="1" class="h-0.5 w-4 rounded-full bg-muted-foreground/40 data-current:bg-foreground"></span>
+      <span data-line="2" class="h-0.5 w-4 rounded-full bg-muted-foreground/40 data-current:bg-foreground"></span>
+      <span data-line="3" class="h-0.5 w-4 rounded-full bg-muted-foreground/40 data-current:bg-foreground"></span>
+    </button>
+    <div data-popover id="conversation-visibility-outline" aria-hidden="true" data-side="inline-start" data-align="center" class="flex w-64 flex-col gap-1 p-1 aria-[hidden=false]:transition-opacity">
+      <button type="button" class="btn justify-start aria-[current=location]:bg-accent" data-size="sm" data-variant="ghost" data-jump="0"><span class="truncate">Review the incident handoff and tell me what to read first.</span></button>
+      <button type="button" class="btn justify-start aria-[current=location]:bg-accent" data-size="sm" data-variant="ghost" data-jump="2"><span class="truncate">What was the customer impact?</span></button>
+      <button type="button" class="btn justify-start aria-[current=location]:bg-accent" data-size="sm" data-variant="ghost" data-jump="4"><span class="truncate">What actions are open?</span></button>
+      <button type="button" class="btn justify-start aria-[current=location]:bg-accent" data-size="sm" data-variant="ghost" data-jump="6"><span class="truncate">Give me the follow-up checklist.</span></button>
+    </div>
+  </div>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Open the outline to jump between anchored turns as you read.</p>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-visibility');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  function jump(item) {
+    const offset = parseFloat(getComputedStyle(viewport).scrollPaddingBlockStart) || 0;
+    const top = item.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - offset;
+    log.style.minHeight = Math.max(0, top + viewport.clientHeight) + 'px';
+    viewport.scrollTop = top;
+    updateLatest();
+  }
+  requestAnimationFrame(() => { end(); });
+  card.addEventListener('click', event => {
+    const item = event.target.closest('[data-jump]');
+    if (!item) return;
+    card.querySelector('.popover > button').click();
+    jump(log.querySelector('[data-message="' + item.dataset.jump + '"]'));
+  });
+  const turns = [...log.querySelectorAll('[data-anchor]')];
+  function update() {
+    const top = viewport.getBoundingClientRect().top;
+    const current = turns.findLast(turn => turn.getBoundingClientRect().top <= top + 16) || turns[0];
+    turns.forEach((turn, i) => {
+      card.querySelector('[data-line="' + i + '"]').toggleAttribute('data-current', turn === current);
+      const link = card.querySelector('[data-jump="' + turn.dataset.message + '"]');
+      if (turn === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  viewport.addEventListener('scroll', update);
+  update();
+}
+</script>

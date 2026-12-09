@@ -1,0 +1,21 @@
+<!-- Calendar - Custom cell size: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="card w-fit max-w-full p-0">
+  <div class="calendar [--cell-size:2.5rem] md:[--cell-size:3rem] [&_small]:text-xs [&_small]:opacity-75" id="nightly-rates">
+    <input hidden />
+  </div>
+</div>
+<script type="module">
+const year = new Date().getFullYear();
+const root = document.getElementById('nightly-rates');
+basecoat.calendar(root, {
+  mode: 'range', monthSelectorType: 'dropdown',
+  defaultDate: [new Date(year, 11, 8), new Date(year, 11, 18)],
+  onDayCreate(_, __, instance, day) {
+    if (day.matches('.prevMonthDay, .nextMonthDay')) return;
+    const price = document.createElement('small');
+    price.textContent = [0, 6].includes(day.dateObj.getDay()) ? '$120' : '$100';
+    day.append(price);
+    day.setAttribute('aria-label', day.getAttribute('aria-label') + ', ' + price.textContent);
+  }
+});
+</script>

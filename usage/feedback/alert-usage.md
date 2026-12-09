@@ -1,109 +1,137 @@
-# Alert Component Usage
+<!-- Source: https://basecoatui.com/components/alert.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The alert component displays important messages to users with optional icons, titles, descriptions, and an inline action. It supports a default (informational/success) style and a destructive (error) variant.
+# Alert
 
-## HTML Structure
-Use the `alert` root class. Variants are set with a data attribute:
-- `class="alert"` - Default informational/success alert
-- `class="alert" data-variant="destructive"` - Error alert
+```html
+<div class="grid items-start gap-4">
+  <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+    <h2>Payment successful</h2>
+    <p>Your payment of $29.99 has been processed. A receipt has been sent to your email address.</p>
+  </div>
+  <div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+    <h2>New feature available</h2>
+    <p>We've added dark mode support. You can enable it in your account settings.</p>
+  </div>
+</div>
+```
 
-## Component Elements
-1. `<svg>` - Icon (optional)
-2. `<h2>` - Title (required)
-3. `<section>` - Description (optional)
-4. `<footer>` - Action region aligned to the inline end (optional)
+## Usage
 
-## Basic Implementation
+  1. **Include CSS**
 
-### Success Alert
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/alert.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your alert HTML**
+
+   Use `alert` for default styling. Add `data-variant="destructive"` for error states. Add a direct child `<footer>` for an inline-end action region.
+
+```html
+<div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+  <h2>Heads up!</h2>
+  <p>You can add components and dependencies to your app.</p>
+  <footer>
+    <button type="button" class="btn" data-variant="outline">Enable</button>
+  </footer>
+</div>
+```
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="alert"&gt;</code></dt>
+  <dd>
+    Main container. Use <code>data-variant="destructive"</code> for error states.
+    <dl>
+      <dt><code>&lt;svg&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>The icon.</dd>
+      <dt><code>&lt;h2&gt;</code></dt>
+      <dd>The title.</dd>
+      <dt><code>&lt;p&gt; or &lt;div&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>The description. Inline links in the title and description are underlined.</dd>
+      <dt><code>&lt;footer&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>The action region, aligned to the inline end of the alert. Put the action element inside it, such as a button or link.</dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Basic
+
+A basic alert with an icon, title and description.
+
 ```html
 <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
-  <h2>Success!</h2>
-  <section>Operation completed successfully.</section>
+  <h2>Account updated successfully</h2>
+  <p>Your profile information has been saved. Changes will be reflected immediately.</p>
 </div>
 ```
 
-### Error Alert
+### Destructive
+
+Use `data-variant="destructive"` to create a destructive alert.
+
 ```html
 <div class="alert" data-variant="destructive"><svg class="lucide lucide-circle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>
-  <h2>Error!</h2>
-  <section>Something went wrong.</section>
+  <h2>Payment failed</h2>
+  <p>Your payment could not be processed. Please check your payment method and try again.</p>
 </div>
 ```
 
-### Alert with Action
+### Action
+
+Use `<footer>` to add a button or other action element to the alert.
+
 ```html
 <div class="alert">
   <h2>Dark mode is now available</h2>
-  <section>Enable it under your profile settings to get started.</section>
+  <p>Enable it under your profile settings to get started.</p>
   <footer>
     <button type="button" class="btn" data-size="xs">Enable</button>
   </footer>
 </div>
 ```
 
-### Alert without Icon
-```html
-<div class="alert">
-  <h2>Success! Your changes have been saved</h2>
-</div>
-```
+### Custom colors
 
-### Alert without Description
-```html
-<div class="alert">
-  <svg><!-- icon --></svg>
-  <h2>Operation completed</h2>
-</div>
-```
+You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the alert.
 
-### Custom Colors
-Add Tailwind utilities to the root for one-off colors:
 ```html
-<div class="alert border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
+<div class="alert border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
   <h2>Your subscription will expire in 3 days.</h2>
-  <section>Renew now to avoid service interruption.</section>
+  <p>Renew now to avoid service interruption or upgrade to a paid plan to continue using the service.</p>
 </div>
 ```
 
-## Variations
-| Variation | Markup |
-| --- | --- |
-| Default | `class="alert"` |
-| Destructive | `class="alert" data-variant="destructive"` |
-| With icon | Add an `<svg>` as the first child |
-| With description | Add a `<section>` after the `<h2>` |
-| With action | Add a `<footer>` containing a button or link |
-| RTL | Add `dir="rtl"` to the alert or an ancestor |
+### RTL
 
-## Best Practices
-- Always include a clear, concise title in `<h2>`
-- Use icons to provide visual context and improve scanning
-- Keep descriptions brief and informative
-- Choose the variant based on message severity
-- Position alerts prominently but not intrusively
+Add `dir="rtl"` to the alert or an ancestor.
 
-## Accessibility Considerations
-- Use semantic HTML structure with proper headings
-- Ensure icons and text provide clear communication
-- Add `role="alert"` (urgent) or `role="status"` (polite) when inserting alerts dynamically
-- Use appropriate color contrast for text readability
-
-## JavaScript Integration
-Alerts are CSS-only. For dynamic alerts, create the markup yourself:
-
-```javascript
-function showAlert(message, type = 'success') {
-  const alertDiv = document.createElement('div');
-  alertDiv.className = 'alert';
-  if (type === 'error') alertDiv.dataset.variant = 'destructive';
-  alertDiv.setAttribute('role', type === 'error' ? 'alert' : 'status');
-  alertDiv.innerHTML = `<h2>${message}</h2>`;
-  document.body.appendChild(alertDiv);
-}
+```html
+<div class="grid items-start gap-4" dir="rtl">
+  <div class="alert"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+    <h2>تم الدفع بنجاح</h2>
+    <p>تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.</p>
+  </div>
+  <div class="alert"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+    <h2>ميزة جديدة متاحة</h2>
+    <p>لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.</p>
+  </div>
+</div>
 ```
-
-## Migrating from 0.x
-- `alert-destructive` is now `class="alert" data-variant="destructive"`.
-- To keep old class names working temporarily, load the compatibility stylesheet after Basecoat: `@import "basecoat-css/compat";` (or `dist/basecoat-compat.cdn.min.css` from the CDN).

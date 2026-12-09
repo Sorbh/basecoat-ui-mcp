@@ -1,0 +1,15 @@
+<!-- Field - Input: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<fieldset class="fieldset">
+  <div role="group" aria-label="Account credentials">
+    <div role="group" class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="Max Leiter" aria-describedby="username-description" />
+      <p id="username-description">Choose a unique username for your account.</p>
+    </div>
+    <div role="group" class="field">
+      <label for="password">Password</label>
+      <p id="password-description">Must be at least 8 characters long.</p>
+      <input id="password" type="password" placeholder="••••••••" aria-describedby="password-description" />
+    </div>
+  </div>
+</fieldset>

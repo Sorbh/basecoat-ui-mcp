@@ -1,0 +1,22 @@
+<!-- Select - RTL: Displays a custom listbox of options triggered by a button with native form submission. -->
+<div dir="rtl">
+  <div id="select-rtl" class="select" data-placeholder="اختر فاكهة">
+    <button type="button" class="w-[180px]" id="select-rtl-trigger" aria-label="الفاكهة" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-rtl-listbox">
+      <span>اختر فاكهة</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <div id="select-rtl-popover" data-popover aria-hidden="true">
+      <div role="listbox" id="select-rtl-listbox" aria-orientation="vertical" aria-labelledby="select-rtl-trigger">
+        <div role="group" aria-labelledby="select-rtl-fruits">
+          <span data-group-label aria-hidden="true" id="select-rtl-fruits">الفواكه</span>
+          <div role="option" data-value="apple">تفاح</div>
+          <div role="option" data-value="banana">موز</div>
+          <div role="option" data-value="blueberry">توت أزرق</div>
+          <div role="option" data-value="grapes">عنب</div>
+          <div role="option" data-value="pineapple">أناناس</div>
+        </div>
+      </div>
+    </div>
+    <input type="hidden" name="select-rtl-value" value="" />
+  </div>
+</div>

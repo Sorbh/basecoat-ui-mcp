@@ -1,0 +1,34 @@
+<!-- Bubble - Variants: Display conversation content with message bubbles, reactions, and optional actions. -->
+<div class="mx-auto flex w-full max-w-sm flex-col gap-12 py-12 [--color-primary:var(--primary)] [--color-primary-foreground:var(--primary-foreground)] [--color-secondary:var(--secondary)] [--color-secondary-foreground:var(--secondary-foreground)] [--primary:oklch(0.488_0.243_264.376)] dark:[--primary:oklch(0.424_0.199_265.638)] [--primary-foreground:oklch(0.97_0.014_254.604)] [--secondary:oklch(0.967_0.001_286.375)] dark:[--secondary:oklch(0.274_0.006_286.033)] [--secondary-foreground:oklch(0.21_0.006_285.885)] dark:[--secondary-foreground:oklch(0.985_0_0)]">
+  <div class="bubble">
+    <p>This is the default primary bubble.</p>
+  </div>
+  <div class="bubble" data-variant="secondary" data-align="end">
+    <p>This is the secondary variant.</p>
+  </div>
+  <div class="bubble" data-variant="muted">
+    <p>This one is muted. It uses a lower emphasis color for the chat bubble.</p>
+    <div role="img" aria-label="Reaction: thumbs up">
+      <span>👍</span>
+    </div>
+  </div>
+  <div class="bubble" data-variant="tinted" data-align="end">
+    <p>This one is tinted. The tint is a softer color derived from the primary color.</p>
+  </div>
+  <div class="bubble" data-variant="outline">
+    <p>We can also use an outlined variant.</p>
+  </div>
+  <div class="bubble" data-variant="destructive" data-align="end">
+    <p>Or a destructive variant with a reaction.</p>
+    <div role="img" aria-label="Reaction: fire">
+      <span>🔥</span>
+    </div>
+  </div>
+  <div class="bubble" data-variant="ghost">
+    <div class="space-y-4">
+      <p>Ghost bubbles work for assistant text, <strong>markdown</strong>, and other content that should not be framed.</p>
+      <p>This is perfect for assistant messages that should not have a frame and can take the full width of the container. You can also render <code>code</code> in it.</p>
+      <p>Ghost bubbles are full width and can take the full width of the container.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<!-- Select - Scrollable: Displays a custom listbox of options triggered by a button with native form submission. -->
+<div id="select-scrollable" class="select" data-placeholder="Select a timezone">
+  <button type="button" class="w-[280px]" id="select-scrollable-trigger" aria-label="Time zone" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-scrollable-listbox">
+    <span>Select a timezone</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-scrollable-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-scrollable-listbox" class="scrollbar scrollbar-thin max-h-70 overflow-y-auto" aria-orientation="vertical" aria-labelledby="select-scrollable-trigger">
+      <div role="group" aria-labelledby="select-scrollable-north-america">
+        <span data-group-label aria-hidden="true" id="select-scrollable-north-america">North America</span>
+        <div role="option" data-value="est">Eastern Standard Time (EST)</div>
+        <div role="option" data-value="cst">Central Standard Time (CST)</div>
+        <div role="option" data-value="mst">Mountain Standard Time (MST)</div>
+        <div role="option" data-value="pst">Pacific Standard Time (PST)</div>
+        <div role="option" data-value="akst">Alaska Standard Time (AKST)</div>
+        <div role="option" data-value="hst">Hawaii Standard Time (HST)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-europe-africa">
+        <span data-group-label aria-hidden="true" id="select-scrollable-europe-africa">Europe &amp; Africa</span>
+        <div role="option" data-value="gmt">Greenwich Mean Time (GMT)</div>
+        <div role="option" data-value="cet">Central European Time (CET)</div>
+        <div role="option" data-value="eet">Eastern European Time (EET)</div>
+        <div role="option" data-value="west">Western European Summer Time (WEST)</div>
+        <div role="option" data-value="cat">Central Africa Time (CAT)</div>
+        <div role="option" data-value="eat">East Africa Time (EAT)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-asia">
+        <span data-group-label aria-hidden="true" id="select-scrollable-asia">Asia</span>
+        <div role="option" data-value="msk">Moscow Time (MSK)</div>
+        <div role="option" data-value="ist">India Standard Time (IST)</div>
+        <div role="option" data-value="cst_china">China Standard Time (CST)</div>
+        <div role="option" data-value="jst">Japan Standard Time (JST)</div>
+        <div role="option" data-value="kst">Korea Standard Time (KST)</div>
+        <div role="option" data-value="ist_indonesia">Indonesia Central Standard Time (WITA)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-australia-pacific">
+        <span data-group-label aria-hidden="true" id="select-scrollable-australia-pacific">Australia &amp; Pacific</span>
+        <div role="option" data-value="awst">Australian Western Standard Time (AWST)</div>
+        <div role="option" data-value="acst">Australian Central Standard Time (ACST)</div>
+        <div role="option" data-value="aest">Australian Eastern Standard Time (AEST)</div>
+        <div role="option" data-value="nzst">New Zealand Standard Time (NZST)</div>
+        <div role="option" data-value="fjt">Fiji Time (FJT)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-south-america">
+        <span data-group-label aria-hidden="true" id="select-scrollable-south-america">South America</span>
+        <div role="option" data-value="art">Argentina Time (ART)</div>
+        <div role="option" data-value="bot">Bolivia Time (BOT)</div>
+        <div role="option" data-value="brt">Brasilia Time (BRT)</div>
+        <div role="option" data-value="clt">Chile Standard Time (CLT)</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="select-scrollable-value" value="" />
+</div>

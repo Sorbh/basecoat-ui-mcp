@@ -1,0 +1,58 @@
+<!-- Dropdown Menu - RTL: Displays a menu of actions, links, checkboxes, or radio options triggered by a button. -->
+<div dir="rtl">
+  <div id="dropdown-rtl" class="dropdown-menu">
+    <button type="button" id="dropdown-rtl-trigger" aria-haspopup="menu" aria-controls="dropdown-rtl-menu" aria-expanded="false" class="btn" data-variant="outline">افتح القائمة</button>
+    <div id="dropdown-rtl-popover" data-popover aria-hidden="true" class="w-36" data-align="end">
+      <div role="menu" id="dropdown-rtl-menu" aria-labelledby="dropdown-rtl-trigger">
+        <div role="group" aria-labelledby="dropdown-rtl-team">
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-team">الفريق</div>
+          <div role="menuitem">الفريق</div>
+          <div role="menuitem">
+            <span>فريق جديد</span>
+            <kbd>⌘+T</kbd>
+          </div>
+        </div>
+        <hr role="separator" />
+        <div role="group" aria-labelledby="dropdown-rtl-view">
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-view">عرض</div>
+          <div role="menuitemcheckbox" aria-checked="true">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            شريط الحالة
+          </div>
+          <div role="menuitemcheckbox" aria-checked="false">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            شريط النشاط
+          </div>
+          <div role="menuitemcheckbox" aria-checked="false">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            اللوحة
+          </div>
+        </div>
+        <hr role="separator" />
+        <div role="group" aria-labelledby="dropdown-rtl-position">
+          <div data-group-label aria-hidden="true" id="dropdown-rtl-position">الموضع</div>
+          <div role="menuitemradio" aria-checked="false">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            أعلى
+          </div>
+          <div role="menuitemradio" aria-checked="true">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            أسفل
+          </div>
+          <div role="menuitemradio" aria-checked="false">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            يمين
+          </div>
+          <div role="menuitemradio" aria-checked="false">
+            <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            يسار
+          </div>
+        </div>
+        <hr role="separator" />
+        <div role="group">
+          <div role="menuitem" data-variant="destructive">تسجيل الخروج</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

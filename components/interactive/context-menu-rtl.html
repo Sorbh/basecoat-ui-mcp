@@ -1,0 +1,16 @@
+<!-- Context Menu - RTL: Opens a menu at the pointer or beside a keyboard-focused target. -->
+<div class="context-menu w-full max-w-xs" dir="rtl">
+  <div id="context-rtl-target" tabindex="0" aria-controls="context-rtl-panel" class="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm">انقر بزر الماوس الأيمن هنا</div>
+  <div id="context-rtl-panel" role="menu" aria-labelledby="context-rtl-target" popover="manual" hidden>
+    <div role="group">
+      <div role="menuitem"><span>رجوع</span><kbd>⌘[</kbd></div>
+      <div role="menuitem" aria-disabled="true"><span>تقدم</span><kbd>⌘]</kbd></div>
+      <div role="menuitem"><span>إعادة تحميل</span><kbd>⌘R</kbd></div>
+    </div>
+    <hr role="separator" />
+    <div role="group">
+      <div role="menuitemcheckbox" aria-checked="true"><span data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>إظهار الإشارات المرجعية</span></div>
+      <div role="menuitemcheckbox" aria-checked="false"><span data-indicator aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" /></svg></span><span>إظهار عناوين URL الكاملة</span></div>
+    </div>
+  </div>
+</div>

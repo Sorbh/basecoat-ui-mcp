@@ -1,0 +1,19 @@
+<!-- Radio Group - Fieldset: A set of mutually exclusive radio buttons built on native radio inputs. -->
+<fieldset class="fieldset">
+  <legend data-variant="label">Subscription Plan</legend>
+  <p>Yearly and lifetime plans offer significant savings.</p>
+  <div role="radiogroup" aria-label="Subscription plan">
+    <div role="group" class="field" data-orientation="horizontal">
+      <input type="radio" id="plan-monthly" name="subscription-plan" value="monthly" class="input" checked />
+      <label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input type="radio" id="plan-yearly" name="subscription-plan" value="yearly" class="input" />
+      <label for="plan-yearly" class="font-normal">Yearly ($99.99/year)</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input type="radio" id="plan-lifetime" name="subscription-plan" value="lifetime" class="input" />
+      <label for="plan-lifetime" class="font-normal">Lifetime ($299.99)</label>
+    </div>
+  </div>
+</fieldset>

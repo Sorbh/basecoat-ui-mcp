@@ -1,0 +1,29 @@
+<!-- Sheet: A modal panel for viewing or editing information alongside the current page. -->
+<button type="button" onclick="document.getElementById('sheet-profile').showModal()" class="btn" data-variant="outline">Open</button>
+<dialog id="sheet-profile" class="sheet" data-side="right" aria-labelledby="sheet-profile-title" aria-describedby="sheet-profile-description">
+  <div>
+    <header>
+      <h2 id="sheet-profile-title">Edit profile</h2>
+      <p id="sheet-profile-description">Make changes to your profile here. Click save when you're done.</p>
+    </header>
+    <section class="px-4">
+      <form id="sheet-profile-form" method="dialog" class="grid gap-6">
+        <div class="grid gap-3">
+          <label class="label" for="sheet-profile-name">Name</label>
+          <input class="input" type="text" value="Pedro Duarte" id="sheet-profile-name" />
+        </div>
+        <div class="grid gap-3">
+          <label class="label" for="sheet-profile-username">Username</label>
+          <input class="input" type="text" value="@peduarte" id="sheet-profile-username" />
+        </div>
+      </form>
+    </section>
+    <footer>
+      <button type="submit" form="sheet-profile-form" class="btn">Save changes</button>
+      <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Close</button>
+    </footer>
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close sheet" onclick="this.closest('dialog').close()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+  </div>
+</dialog>

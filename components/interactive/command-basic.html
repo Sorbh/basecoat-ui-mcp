@@ -1,0 +1,17 @@
+<!-- Command - Basic: Fast, composable command menu for filtering and running actions. -->
+<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('command-basic').showModal()">Open Menu</button>
+<dialog id="command-basic" class="command-dialog" aria-label="Command menu" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div class="command">
+    <header><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+      <input type="text" id="command-basic-input" placeholder="Type a command or search..." autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="command-basic-menu" />
+    </header>
+    <div role="listbox" aria-label="Commands" id="command-basic-menu" aria-orientation="vertical" data-empty="No results found.">
+      <div role="group" aria-labelledby="command-basic-suggestions">
+        <span data-group-label aria-hidden="true" id="command-basic-suggestions">Suggestions</span>
+        <div role="option" data-filter="Calendar">Calendar</div>
+        <div role="option" data-filter="Search Emoji">Search Emoji</div>
+        <div role="option" data-filter="Calculator">Calculator</div>
+      </div>
+    </div>
+  </div>
+</dialog>

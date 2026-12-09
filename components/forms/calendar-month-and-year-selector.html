@@ -1,0 +1,10 @@
+<!-- Calendar - Month and year selector: Select a day or a date range using a keyboard-accessible calendar. -->
+<div class="calendar rounded-lg border" id="caption-calendar">
+  <input hidden />
+</div>
+<script type="module">
+const root = document.getElementById('caption-calendar');
+basecoat.calendar(root, {
+  monthSelectorType: 'dropdown', shorthandCurrentMonth: true
+});
+</script>

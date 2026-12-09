@@ -1,0 +1,45 @@
+<!-- Bubble - Reactions: Display conversation content with message bubbles, reactions, and optional actions. -->
+<!-- Toast container used by this example; omit it if your page already has one -->
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+<ol class="mx-auto flex w-full max-w-sm flex-col gap-12 py-12 [--color-primary:var(--primary)] [--color-primary-foreground:var(--primary-foreground)] [--color-secondary:var(--secondary)] [--color-secondary-foreground:var(--secondary-foreground)] [--primary:oklch(0.488_0.243_264.376)] dark:[--primary:oklch(0.424_0.199_265.638)] [--primary-foreground:oklch(0.97_0.014_254.604)] [--secondary:oklch(0.967_0.001_286.375)] dark:[--secondary:oklch(0.274_0.006_286.033)] [--secondary-foreground:oklch(0.21_0.006_285.885)] dark:[--secondary-foreground:oklch(0.985_0_0)]" role="list" aria-label="Conversation">
+  <li class="flex min-w-0 flex-col">
+    <p class="sr-only">You:</p>
+    <div class="bubble" data-variant="muted" data-align="end">
+      <p>I don't need tests, I know my code works.</p>
+      <div role="img" aria-label="Reactions: thumbs up, surprised" data-align="start">
+        <span>👍</span>
+        <span>😮</span>
+      </div>
+    </div>
+  </li>
+  <li class="flex min-w-0 flex-col">
+    <p class="sr-only">Assistant:</p>
+    <div class="bubble" data-variant="muted">
+      <p>Bold. Fine I'll add some tests. I'll let you know when they're done.</p>
+      <div role="img" aria-label="Reactions: eyes, rocket, and 2 more">
+        <span>👀</span>
+        <span>🚀</span>
+        <span>+2</span>
+      </div>
+    </div>
+  </li>
+  <li class="flex min-w-0 flex-col">
+    <p class="sr-only">You:</p>
+    <div class="bubble" data-align="end">
+      <p>Tests passed on the first try. All 142 of them. Looking good!</p>
+      <div role="img" aria-label="Reactions: party popper, clapping hands" data-side="top" data-align="start">
+        <span>🎉</span>
+        <span>👏</span>
+      </div>
+    </div>
+  </li>
+  <li class="flex min-w-0 flex-col">
+    <p class="sr-only">Assistant:</p>
+    <div class="bubble" data-variant="destructive">
+      <p>Are you sure I can run this command?</p>
+      <div>
+        <button type="button" class="btn" data-variant="ghost" data-size="xs" onclick="document.getElementById('toaster').toast({ category: 'success', title: 'You clicked yes, running command...' })">Yes, run it</button>
+      </div>
+    </div>
+  </li>
+</ol>

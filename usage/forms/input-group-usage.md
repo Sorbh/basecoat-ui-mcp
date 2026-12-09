@@ -1,153 +1,367 @@
-# Input Group Component Usage
+<!-- Source: https://basecoatui.com/components/input-group.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-Input group wraps a native `input`, `textarea` or `select` in a shared shell so you can add icons, text, keyboard hints, buttons or spinners inline (start/end) or as header/footer rows. The native control inside becomes borderless; the `.input-group` root draws the border, focus ring and invalid state.
+# Input Group
 
-**JavaScript required:** None. Only interactive components placed inside the group (e.g. a Dropdown Menu) need their own script (`dropdown-menu.js` or `all.js`).
-
-**CSS:** Included in any full bundle (e.g. `basecoat-css/vega.css`). For granular imports, use `basecoat-css/components/input-group.css`.
-
-## Basic Usage
-
-### Icon and Text Addons
 ```html
 <div class="input-group">
-  <input type="text" placeholder="Search..." aria-label="Search" />
-  <span data-align="start" aria-hidden="true"><!-- search icon --></span>
+  <input type="text" placeholder="Search..." />
+  <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
   <span data-align="end">12 results</span>
 </div>
 ```
-Addons can appear before or after the control in the markup; `data-align` controls placement.
 
-### With a Field Label
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Input Group component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/input-group.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your input group HTML**
+
 ```html
-<div role="group" class="field">
-  <label for="email">Email</label>
+<div class="input-group">
+  <input type="text" placeholder="Search..." />
+  <span data-align="start" aria-hidden="true"> <!-- icon --></span>
+  <span data-align="end">12 results</span>
+</div>
+```
+
+Add `class="input-group"` to the root. Native controls stay semantic and become borderless children inside that shell.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="input-group"&gt;</code></dt>
+  <dd>
+    The root shell. Add <code>role="group"</code> and an accessible label only when the group itself needs to be named.
+    <dl>
+      <dt><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code></dt>
+      <dd>The native control. Use <code>aria-invalid="true"</code> for invalid state and <code>disabled</code> for disabled state.</dd>
+      <dt><code>&lt;span&gt;</code>, <code>&lt;svg&gt;</code>, <code>&lt;kbd&gt;</code></dt>
+      <dd>Decorative or helper content. Use <code>aria-hidden="true"</code> for decorative icons.</dd>
+      <dt><code>&lt;button&gt;</code>, <code>&lt;div role="group"&gt;</code></dt>
+      <dd>Interactive actions. Use <code>role="group"</code> with an accessible label when multiple related actions share one side of the input.</dd>
+      <dt><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code></dt>
+      <dd>Header or footer addon rows for vertically oriented input groups.</dd>
+      <dt><code>data-align="start|end"</code></dt>
+      <dd>Optional visual placement. Values use logical direction, so start/end automatically flip in RTL. Use <code>data-orientation="vertical"</code> on the root for header/footer layouts.</dd>
+      <dt><code>[data-control]</code></dt>
+      <dd>Escape hatch for custom controls that are not native <code>input</code>, <code>textarea</code>, or <code>select</code>.</dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+Use `data-align="start|end"` on addon wrappers to position them inline. Use `data-orientation="vertical"` with `header` or `footer` for block placement.
+
+### Inline start
+
+```html
+<div class="field">
+  <label for="inline-start-input">Input</label>
   <div class="input-group">
-    <input id="email" type="email" placeholder="Enter your email" />
-    <span data-align="start" aria-hidden="true"><!-- mail icon --></span>
+    <input id="inline-start-input" type="text" placeholder="Search..." />
+    <span data-align="start" aria-hidden="true"><svg class="text-muted-foreground lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
   </div>
-  <p>We'll never share your email.</p>
+  <p>Icon positioned at the start.</p>
 </div>
 ```
 
-## Variants and Examples
+### Inline end
 
-### Text Prefix / Suffix
 ```html
-<div class="input-group">
-  <input type="text" placeholder="0.00" aria-label="Amount" />
-  <span data-align="start">$</span>
-  <span data-align="end">USD</span>
-</div>
-
-<div class="input-group">
-  <input type="text" placeholder="example" aria-label="Domain" />
-  <span data-align="start">https://</span>
-  <span data-align="end">.com</span>
+<div class="field">
+  <label for="inline-end-input">Input</label>
+  <div class="input-group">
+    <input id="inline-end-input" type="password" placeholder="Enter password" />
+    <span data-align="end" aria-hidden="true"><svg class="lucide lucide-eye-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg></span>
+  </div>
+  <p>Icon positioned at the end.</p>
 </div>
 ```
 
-### Buttons
-```html
-<div class="input-group">
-  <input type="text" readonly value="https://x.com/shadcn" aria-label="Profile URL" />
-  <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-align="end" aria-label="Copy"><!-- copy icon --></button>
-</div>
+### Block start
 
-<div class="input-group">
-  <input type="text" placeholder="Type to search..." aria-label="Search" />
-  <button type="button" class="btn" data-size="xs" data-variant="secondary" data-align="end">Search</button>
+```html
+<div role="group" aria-label="Block start input group examples" class="fieldset">
+  <div class="field">
+    <label for="block-start-input">Input</label>
+    <div class="input-group" data-orientation="vertical">
+      <header data-align="start">
+        <span>Full Name</span>
+      </header>
+      <input id="block-start-input" type="text" placeholder="Enter your name" />
+    </div>
+    <p>Header positioned above the input.</p>
+  </div>
+  <div class="field">
+    <label for="block-start-textarea">Textarea</label>
+    <div class="input-group" data-orientation="vertical">
+      <header data-align="start">
+        <svg class="text-muted-foreground lucide lucide-file-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg>
+        <span class="font-mono">script.js</span>
+        <button type="button" class="btn ms-auto" data-variant="ghost" data-size="icon-xs" aria-label="Copy"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></button>
+      </header>
+      <textarea id="block-start-textarea" class="font-mono text-sm" placeholder="console.log('Hello, world!');"></textarea>
+    </div>
+    <p>Header positioned above the textarea.</p>
+  </div>
 </div>
 ```
 
-### Keyboard Hint
+### Block end
+
+```html
+<div role="group" aria-label="Block end input group examples" class="fieldset">
+  <div class="field">
+    <label for="block-end-input">Input</label>
+    <div class="input-group" data-orientation="vertical">
+      <input id="block-end-input" type="text" placeholder="Enter amount" />
+      <footer data-align="end">
+        <span>USD</span>
+      </footer>
+    </div>
+    <p>Footer positioned below the input.</p>
+  </div>
+  <div class="field">
+    <label for="block-end-textarea">Textarea</label>
+    <div class="input-group" data-orientation="vertical">
+      <textarea id="block-end-textarea" placeholder="Write a comment..."></textarea>
+      <footer data-align="end">
+        <span>0/280</span>
+        <button type="button" class="btn ms-auto" data-size="sm">Post</button>
+      </footer>
+    </div>
+    <p>Footer positioned below the textarea.</p>
+  </div>
+</div>
+```
+
+### Icon
+
+```html
+<div class="grid gap-6">
+  <div class="input-group">
+    <input type="text" placeholder="Search..." />
+    <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="email" placeholder="Enter your email" />
+    <span data-align="start" aria-hidden="true"><svg class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Card number" />
+    <span data-align="start" aria-hidden="true"><svg class="lucide lucide-credit-card" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg></span>
+    <span data-align="end" aria-hidden="true"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Card number" />
+    <span data-align="end" aria-hidden="true"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></span>
+  </div>
+</div>
+```
+
+### Text
+
+```html
+<div class="grid gap-6">
+  <div class="input-group">
+    <input type="text" placeholder="0.00" />
+    <span data-align="start">$</span>
+    <span data-align="end">USD</span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="example.com" />
+    <span data-align="start">https://</span>
+    <span data-align="end">.com</span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Enter your username" />
+    <span data-align="end">@company.com</span>
+  </div>
+  <div class="input-group" data-orientation="vertical">
+    <textarea placeholder="Enter your message"></textarea>
+    <footer data-align="end">
+      <span class="text-xs text-muted-foreground">120 characters left</span>
+    </footer>
+  </div>
+</div>
+```
+
+### Button
+
+```html
+<div class="grid gap-6">
+  <div class="input-group">
+    <input type="text" readonly placeholder="https://x.com/shadcn" />
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-align="end" aria-label="Copy" title="Copy"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></button>
+  </div>
+  <div class="input-group [--radius:9999px]">
+    <button type="button" class="btn" data-variant="secondary" data-size="icon-xs" data-align="start" aria-label="Connection information"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg></button>
+    <span data-align="start" class="text-muted-foreground">https://</span>
+    <input type="text" id="input-secure-19" aria-label="Secure address" />
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" data-align="end" aria-label="Favorite"><svg class="lucide lucide-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></button>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Type to search..." />
+    <button type="button" class="btn" data-size="xs" data-variant="secondary" data-align="end">Search</button>
+  </div>
+</div>
+```
+
+### Kbd
+
 ```html
 <div class="input-group">
-  <input type="text" placeholder="Search..." aria-label="Search" />
-  <span data-align="start" aria-hidden="true"><!-- search icon --></span>
+  <input type="text" placeholder="Search..." />
+  <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
   <span data-align="end"><kbd class="kbd">⌘K</kbd></span>
 </div>
 ```
 
-### Loading Spinner
+### Dropdown
+
 ```html
-<div class="input-group">
-  <input type="text" placeholder="Searching..." aria-label="Search" />
-  <span data-align="end">
-    <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
-  </span>
+<div class="grid gap-6">
+  <div class="input-group">
+    <input type="text" placeholder="Enter file name" />
+    <div id="dropdown-menu-601971" class="dropdown-menu" data-align="end">
+      <button type="button" id="dropdown-menu-601971-trigger" aria-haspopup="menu" aria-controls="dropdown-menu-601971-menu" aria-expanded="false" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Open file actions"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></button>
+      <div id="dropdown-menu-601971-popover" data-popover aria-hidden="true" data-align="end" class="min-w-32">
+        <div role="menu" id="dropdown-menu-601971-menu" aria-labelledby="dropdown-menu-601971-trigger">
+          <div id="dropdown-menu-601971-items-1" role="menuitem">Settings</div>
+          <div id="dropdown-menu-601971-items-2" role="menuitem">Copy path</div>
+          <div id="dropdown-menu-601971-items-3" role="menuitem">Open location</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="input-group [--radius:1rem]">
+    <input type="text" placeholder="Enter search query" />
+    <div id="dropdown-menu-689868" class="dropdown-menu" data-align="end">
+      <button type="button" id="dropdown-menu-689868-trigger" aria-haspopup="menu" aria-controls="dropdown-menu-689868-menu" aria-expanded="false" class="btn pe-1.5 text-xs" data-variant="ghost" data-size="xs">
+        Search In...
+        <svg class="size-3 lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="dropdown-menu-689868-popover" data-popover aria-hidden="true" data-align="end" class="min-w-32 [--radius:0.95rem]">
+        <div role="menu" id="dropdown-menu-689868-menu" aria-labelledby="dropdown-menu-689868-trigger">
+          <div id="dropdown-menu-689868-items-1" role="menuitem">Documentation</div>
+          <div id="dropdown-menu-689868-items-2" role="menuitem">Blog Posts</div>
+          <div id="dropdown-menu-689868-items-3" role="menuitem">Changelog</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 ```
 
-### Header / Footer (Vertical Orientation)
-Set `data-orientation="vertical"` on the root and use `<header>` / `<footer>` addon rows.
-```html
-<div class="input-group" data-orientation="vertical">
-  <textarea placeholder="Write a comment..." aria-label="Comment"></textarea>
-  <footer data-align="end">
-    <span>0/280</span>
-    <button type="button" class="btn ml-auto" data-size="sm">Post</button>
-  </footer>
-</div>
+### Spinner
 
-<div class="input-group" data-orientation="vertical">
-  <textarea class="font-mono text-sm" placeholder="console.log('Hello, world!');" aria-label="Code"></textarea>
-  <header data-align="start">
-    <span class="font-mono">script.js</span>
+```html
+<div class="grid gap-6">
+  <div class="input-group">
+    <input type="text" placeholder="Searching..." />
+    <span data-align="end"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Processing..." />
+    <span data-align="start"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Saving changes..." />
+    <span data-align="end">
+      Saving...
+      <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    </span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="Refreshing data..." />
+    <span data-align="start" aria-hidden="true"><svg class="animate-spin lucide lucide-loader" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4" /><path d="m16.2 7.8 2.9-2.9" /><path d="M18 12h4" /><path d="m16.2 16.2 2.9 2.9" /><path d="M12 18v4" /><path d="m4.9 19.1 2.9-2.9" /><path d="M2 12h4" /><path d="m4.9 4.9 2.9 2.9" /></svg></span>
+    <span data-align="end" class="text-muted-foreground">Please wait...</span>
+  </div>
+</div>
+```
+
+### Textarea
+
+```html
+<div class="input-group min-h-[200px]" data-orientation="vertical">
+  <header data-align="start" class="border-b">
+    <svg class="text-muted-foreground lucide lucide-file-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 12.5 8 15l2 2.5" /><path d="m14 12.5 2 2.5-2 2.5" /></svg>
+    <span>script.js</span>
+    <div role="group" aria-label="File actions" class="ms-auto flex gap-1">
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Refresh file"><svg class="lucide lucide-refresh-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></svg></button>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Copy file"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></button>
+    </div>
   </header>
-</div>
-```
-
-### Custom Control
-Mark non-standard controls with `data-control` so they get the inner-control styles.
-```html
-<div class="input-group" data-orientation="vertical">
-  <textarea data-control class="field-sizing-content min-h-16 resize-none" placeholder="Autoresize textarea..." aria-label="Message"></textarea>
-  <footer data-align="end">
-    <button type="button" class="btn ml-auto" data-size="sm">Submit</button>
+  <textarea placeholder="console.log('Hello, world!');"></textarea>
+  <footer data-align="end" class="border-t">
+    <span>Line 1, Column 1</span>
+    <button type="button" class="btn ms-auto" data-size="sm">
+      Run
+      <svg class="lucide lucide-corner-down-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v7a4 4 0 0 1-4 4H4" /><path d="m9 10-5 5 5 5" /></svg>
+    </button>
   </footer>
 </div>
 ```
 
-### Invalid and Disabled
-```html
-<div class="input-group">
-  <input type="email" value="wrong-email" aria-invalid="true" aria-label="Email" />
-  <span data-align="start" aria-hidden="true"><!-- mail icon --></span>
-</div>
+### Custom input
 
-<div class="input-group">
-  <input type="text" placeholder="Disabled" disabled aria-label="Disabled input" />
+```html
+<div class="input-group" data-orientation="vertical">
+  <textarea data-control placeholder="Autoresize textarea..." class="field-sizing-content min-h-16 resize-none"></textarea>
+  <footer data-align="end">
+    <button type="button" class="btn ms-auto" data-size="sm">Submit</button>
+  </footer>
 </div>
 ```
 
-### Rounded Shell
-Override the radius with a CSS variable utility: `class="input-group [--radius:9999px]"`.
+### RTL
 
-## Attribute and Class Reference
-
-| Selector / Attribute | Purpose |
-|---|---|
-| `<div class="input-group">` | Root shell (border, focus ring, invalid state). Add `role="group"` + label only if the group itself needs a name |
-| `<input>`, `<textarea>`, `<select>` | Native control, rendered borderless |
-| `[data-control]` | Escape hatch for custom controls |
-| `<span>`, `<svg>`, `<kbd>` | Text / icon addons |
-| `<button class="btn">`, `<div role="group">` | Interactive addons (use `data-size="xs"`, `icon-xs`, `sm`) |
-| `data-align="start"` / `"end"` | Inline placement (logical, flips in RTL). Aliases: `inline-start`, `inline-end` |
-| `data-orientation="vertical"` | Enables `<header>` / `<footer>` block rows |
-| `<header data-align="start">`, `<footer data-align="end">` | Block addon rows. Aliases: `block-start`, `block-end` |
-
-## Accessibility
-- The native control still needs a label: a `<label for>` in a surrounding `.field`, or `aria-label`.
-- Mark decorative icons `aria-hidden="true"`.
-- Icon-only buttons need `aria-label`.
-- Spinners should use `role="status"` and `aria-label="Loading"`.
-- Use `aria-invalid="true"` on the control for errors and link error text with `aria-describedby`.
-- Group multiple related buttons on one side with `<div role="group" aria-label="...">`.
-
-## Best Practices
-- Keep addons short; long text squeezes the input.
-- Use `start` for context (icons, prefixes) and `end` for actions or results.
-- Use Button Group instead when you need an input joined to standalone full-size buttons.
-- Use `data-align` logical values so layouts work in RTL without changes.
+```html
+<div dir="rtl" class="grid gap-6">
+  <div class="input-group">
+    <input type="text" placeholder="بحث..." />
+    <span data-align="start" aria-hidden="true"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></span>
+    <span data-align="end">١٢ نتيجة</span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="جاري البحث..." />
+    <span data-align="end"><svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg></span>
+  </div>
+  <div class="input-group">
+    <input type="text" placeholder="جاري حفظ التغييرات..." />
+    <span data-align="end">
+      جاري الحفظ...
+      <svg aria-label="Loading" role="status" class="animate-spin lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg>
+    </span>
+  </div>
+  <div class="field">
+    <label for="rtl-textarea">منطقة النص</label>
+    <div class="input-group" data-orientation="vertical">
+      <textarea id="rtl-textarea" placeholder="اكتب تعليقًا..."></textarea>
+      <footer data-align="end">
+        <span>٠/٢٨٠</span>
+        <button type="button" class="btn ms-auto" data-size="sm">نشر</button>
+      </footer>
+    </div>
+    <p>تذييل موضع أسفل منطقة النص.</p>
+  </div>
+</div>
+```

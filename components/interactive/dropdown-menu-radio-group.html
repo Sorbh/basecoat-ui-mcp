@@ -1,0 +1,23 @@
+<!-- Dropdown Menu - Radio group: Displays a menu of actions, links, checkboxes, or radio options triggered by a button. -->
+<div id="dropdown-radio-group" class="dropdown-menu">
+  <button type="button" id="dropdown-radio-group-trigger" aria-haspopup="menu" aria-controls="dropdown-radio-group-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
+  <div id="dropdown-radio-group-popover" data-popover aria-hidden="true" class="min-w-32">
+    <div role="menu" id="dropdown-radio-group-menu" aria-labelledby="dropdown-radio-group-trigger">
+      <div role="group" aria-labelledby="dropdown-radio-label">
+        <div data-group-label aria-hidden="true" id="dropdown-radio-label">Panel Position</div>
+        <div role="menuitemradio" aria-checked="false">
+          <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          Top
+        </div>
+        <div role="menuitemradio" aria-checked="true">
+          <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          Bottom
+        </div>
+        <div role="menuitemradio" aria-checked="false">
+          <span data-indicator><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          Right
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

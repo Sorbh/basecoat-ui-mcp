@@ -1,0 +1,35 @@
+<!-- Field - Checkbox: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<div role="group" aria-label="Finder preferences" class="fieldset">
+  <fieldset class="fieldset">
+    <legend data-variant="label">Show these items on the desktop</legend>
+    <p>Select the items you want to show on the desktop.</p>
+    <div role="group" aria-label="Desktop items">
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="finder-hard-disks" type="checkbox" />
+        <label for="finder-hard-disks" class="font-normal">Hard disks</label>
+      </div>
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="finder-external-disks" type="checkbox" />
+        <label for="finder-external-disks" class="font-normal">External disks</label>
+      </div>
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="finder-cds" type="checkbox" />
+        <label for="finder-cds" class="font-normal">CDs, DVDs, and iPods</label>
+      </div>
+      <div role="group" class="field" data-orientation="horizontal">
+        <input id="finder-connected-servers" type="checkbox" />
+        <label for="finder-connected-servers" class="font-normal">Connected servers</label>
+      </div>
+    </div>
+  </fieldset>
+  <div class="field-separator">
+    <hr role="separator" />
+  </div>
+  <div role="group" class="field" data-orientation="horizontal">
+    <input id="sync-folders" type="checkbox" checked />
+    <section>
+      <label for="sync-folders">Sync Desktop & Documents folders</label>
+      <p>Your Desktop & Documents folders are being synced with iCloud Drive. You can access them from other devices.</p>
+    </section>
+  </div>
+</div>

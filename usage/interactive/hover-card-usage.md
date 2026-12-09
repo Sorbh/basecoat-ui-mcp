@@ -1,0 +1,111 @@
+<!-- Source: https://basecoatui.com/components/hover-card.md (Basecoat 1.4.5, MIT License) -->
+
+# Hover Card
+
+Preview the content available behind a link.
+
+```html
+<div class="hover-card w-fit">
+  <a href="https://github.com/hunvreus/basecoat" class="btn" data-variant="link">Hover Here</a>
+  <div data-popover class="flex w-64 flex-col gap-0.5">
+    <div class="font-semibold">Basecoat</div>
+    <div>shadcn/ui components for any web stack, built with Tailwind CSS.</div>
+    <div class="mt-1 text-xs text-muted-foreground">Open source · MIT License</div>
+  </div>
+</div>
+```
+
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import the base CSS, the component CSS files used in the examples, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/components/popover.css";
+@import "basecoat-css/components/hover-card.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your hover card HTML**
+
+   Hover Card is CSS-only and needs no JavaScript.
+
+```html
+<div class="hover-card w-fit">
+  <a href="/profile" class="btn" data-variant="link">Hover Here</a>
+  <div data-popover>A preview of this profile.</div>
+</div>
+```
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="hover-card"&gt;</code> or <code>&lt;span class="hover-card"&gt;</code></dt>
+  <dd>
+    Relative wrapper for the trigger and preview. Keeps its normal display: use <code>&lt;span&gt;</code> in running text or add <code>w-fit</code> on a block wrapper so centered previews align to the trigger.
+    <dl>
+      <dt><code>&lt;a href="&#123; URL &#125;"&gt;</code> or <code>&lt;button type="button"&gt;</code></dt>
+      <dd>Focusable trigger. Keep essential information at the destination so links remain usable on touch devices.</dd>
+      <dt><code>&lt;div data-popover&gt;</code> or <code>&lt;span data-popover&gt;</code></dt>
+      <dd>Supplementary preview. Opens after <code>200ms</code> on hover or immediately on keyboard focus, and closes after <code>150ms</code>. Override timing with Tailwind <code>delay-*</code> utilities. Supports <code>data-side="top|right|bottom|left|inline-start|inline-end"</code> and <code>data-align="start|center|end"</code>; defaults to bottom center. Use <a href="https://basecoatui.com/components/popover">Popover</a> when Escape dismissal is needed.</dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Sides
+
+```html
+<div class="flex flex-wrap justify-center gap-2">
+  <div class="hover-card">
+    <button type="button" class="btn" data-variant="outline">Left</button>
+    <div data-popover data-side="left">
+      <div class="font-medium">Hover Card</div>
+      <p>This hover card appears on the left side of the trigger.</p>
+    </div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn" data-variant="outline">Top</button>
+    <div data-popover data-side="top">
+      <div class="font-medium">Hover Card</div>
+      <p>This hover card appears on the top side of the trigger.</p>
+    </div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn" data-variant="outline">Bottom</button>
+    <div data-popover data-side="bottom">
+      <div class="font-medium">Hover Card</div>
+      <p>This hover card appears on the bottom side of the trigger.</p>
+    </div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn" data-variant="outline">Right</button>
+    <div data-popover data-side="right">
+      <div class="font-medium">Hover Card</div>
+      <p>This hover card appears on the right side of the trigger.</p>
+    </div>
+  </div>
+</div>
+```
+
+### RTL
+
+```html
+<div dir="rtl" class="hover-card w-fit">
+  <button type="button" class="btn" data-variant="outline">معاينة</button>
+  <div data-popover data-side="inline-end">معلومات إضافية.</div>
+</div>
+```

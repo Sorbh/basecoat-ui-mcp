@@ -1,110 +1,77 @@
-# Select Component Usage
+<!-- Source: https://basecoatui.com/components/select.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-Basecoat offers two select options:
-- **Native Select**: add `class="select"` to a native `<select>`. CSS-only, best for form integration and mobile-optimized pickers.
-- **Select (JavaScript)**: a `<div class="select">` with a trigger button, a popover listbox, and a hidden input. Use it for custom option content, groups with headings, multi-select, or the JavaScript API.
+# Select
 
-## JavaScript Requirements
-
-Native Select needs no JavaScript. The JavaScript Select needs the Basecoat runtime plus the Select script, or the all-in-one bundle.
-
-### Required Scripts
 ```html
-<!-- Include Basecoat CSS and JavaScript -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/select.min.js" defer></script>
-
-<!-- Or the all-in-one bundle -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
-```
-
-## Class and Attribute Reference
-
-### Native Select
-| Markup | Description |
-| --- | --- |
-| `<select class="select">` | Styled native select. Use `<option>` and `<optgroup>`. |
-| `data-size="sm"` | Small size. |
-| `aria-invalid="true"` | Invalid styling (pair with `data-invalid` on a wrapping `.field`). |
-
-### JavaScript Select
-| Markup | Description |
-| --- | --- |
-| `<div class="select">` | Select root. `data-placeholder="..."` shows placeholder text when nothing is selected. `data-close-on-select="true"` for multiple select; `data-format="object"` serializes `{ value, label }` objects. |
-| `<button type="button">` | Trigger. Needs `aria-haspopup="listbox"`, `aria-expanded`, and `aria-controls` (the listbox id). Contains a `<span class="truncate">` label and a chevron icon. |
-| `<div data-popover aria-hidden="true">` | Popover. Supports `data-side` and `data-align`. |
-| `<div role="listbox">` | Options container with `aria-orientation="vertical"` and `aria-labelledby` (the trigger id). Add `aria-multiselectable="true"` for multiple selection. |
-| `<div role="option" data-value="...">` | Option. `data-value` is submitted; optional `data-label` sets the displayed label. `aria-disabled="true"` disables it. |
-| `<div role="group" aria-labelledby="...">` + `<span role="heading">` | Optional option group with heading. |
-| `<hr role="separator" />` | Optional separator. |
-| `<input type="hidden" name="..." value="">` | Submitted value. String for single select, JSON array for multiple select. |
-
-The JavaScript Select has no built-in search box. For a searchable list, use the Combobox component.
-
-## Native HTML Select
-
-### Basic Native Select
-```html
-<select class="select" aria-label="Fruit">
-  <option value="">Select a fruit</option>
-  <option value="apple">Apple</option>
-  <option value="banana">Banana</option>
-  <option value="blueberry">Blueberry</option>
-  <option value="pineapple">Pineapple</option>
-</select>
-```
-
-### Native Select with Label
-```html
-<div role="group" class="field">
-  <label for="department">Department</label>
-  <select id="department" class="select w-full" aria-describedby="department-description">
-    <option value="">Choose department</option>
-    <option value="engineering">Engineering</option>
-    <option value="design">Design</option>
-    <option value="marketing">Marketing</option>
-  </select>
-  <p id="department-description">Select your department or area of work.</p>
+<div id="select-demo" class="select" data-placeholder="Select a fruit">
+  <button type="button" class="w-[180px]" id="select-demo-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-demo-listbox">
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-demo-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-demo-listbox" aria-orientation="vertical" aria-labelledby="select-demo-trigger">
+      <div role="group" aria-labelledby="select-demo-fruits">
+        <span data-group-label aria-hidden="true" id="select-demo-fruits">Fruits</span>
+        <div role="option" data-value="apple">Apple</div>
+        <div role="option" data-value="banana">Banana</div>
+        <div role="option" data-value="blueberry">Blueberry</div>
+        <div role="option" data-value="grapes">Grapes</div>
+        <div role="option" data-value="pineapple">Pineapple</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="select-demo-value" value="" />
 </div>
 ```
 
-### Native Select with Option Groups
-```html
-<select class="select w-full" aria-label="Food">
-  <option value="">Select food</option>
-  <optgroup label="Fruits">
-    <option value="apple">Apple</option>
-    <option value="banana">Banana</option>
-    <option value="blueberry">Blueberry</option>
-  </optgroup>
-  <optgroup label="Vegetables">
-    <option value="carrot">Carrot</option>
-    <option value="potato">Potato</option>
-    <option value="tomato">Tomato</option>
-  </optgroup>
-</select>
+## Usage
+
+When the list is open, type to move to a matching option. The runtime adds the combobox role and identifies the highlighted option for assistive technology.
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
 ```
 
-### Native Select Sizes
-```html
-<select class="select w-42" aria-label="Default size">
-  <option>Default</option>
-</select>
-<select class="select w-42" data-size="sm" aria-label="Small size">
-  <option>Small</option>
-</select>
+   Or import only the base CSS, Select component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/scrollbar.css";
+@import "basecoat-css/components/popover.css";
+@import "basecoat-css/components/select.css";
+@import "basecoat-css/styles/vega.css";
 ```
 
-## Custom JavaScript Select
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Include JavaScript**
 
-### Basic Custom Select
+   Copy or serve the full Basecoat JavaScript bundle.
+
+```html
+<script src="/assets/js/all.min.js" defer></script>
+```
+
+   Or copy or serve the Basecoat runtime and Select script.
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/select.min.js" defer></script>
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  3. **Add your select HTML**
+
 ```html
 <div id="select-theme" class="select" data-placeholder="Theme">
-  <button type="button" class="w-[180px]" id="select-theme-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-theme-listbox">
-    <span class="truncate">Theme</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+  <button type="button" class="w-[180px]" id="select-theme-trigger" aria-label="Theme" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-theme-listbox">
+    <span>Theme</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
   </button>
   <div id="select-theme-popover" data-popover aria-hidden="true">
     <div role="listbox" id="select-theme-listbox" aria-orientation="vertical" aria-labelledby="select-theme-trigger">
@@ -117,24 +84,81 @@ The JavaScript Select has no built-in search box. For a searchable list, use the
 </div>
 ```
 
-### Custom Select with Groups
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="select"&gt;</code></dt>
+  <dd>
+    Select root. Add <code>data-placeholder</code> to show placeholder text when no value is selected. Supports <code>data-close-on-select="true"</code> for multiple select and <code>data-format="object"</code> for serialized object values.
+    <dl>
+      <dt><code>&lt;button type="button"&gt;</code></dt>
+      <dd>Trigger button. Use <code>aria-haspopup="listbox"</code>, <code>aria-expanded</code>, and <code>aria-controls</code>. Add <code>data-size="sm"</code> for a compact trigger.</dd>
+      <dt><code>&lt;div data-popover aria-hidden="true"&gt;</code></dt>
+      <dd>
+        Popover content. Supports <code>data-side</code> and <code>data-align</code> through the shared Popover rules.
+        <dl>
+          <dt><code>&lt;div role="listbox"&gt;</code></dt>
+          <dd>
+            Options container. Add <code>aria-multiselectable="true"</code> for multiple selection.
+            <dl>
+              <dt><code>&lt;div role="option" data-value="..." data-label="..."&gt;</code></dt>
+              <dd>Selectable option. <code>data-value</code> is submitted. <code>data-label</code> is optional and controls the selected display label and <code>data-format="object"</code> label; when omitted, single select uses the option's inner HTML for the trigger label and trimmed text content for object or multiple-select labels.</dd>
+              <dt><code>&lt;hr role="separator"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Separator between groups or options.</dd>
+              <dt><code>&lt;div role="group"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Option group. Use <code>aria-labelledby</code> to connect it to its heading.</dd>
+              <dt><code>&lt;span data-group-label aria-hidden="true"&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Group heading.</dd>
+            </dl>
+          </dd>
+        </dl>
+      </dd>
+      <dt><code>&lt;input type="hidden"&gt;</code></dt>
+      <dd>Submitted value. Empty value means no selection when the root has <code>data-placeholder</code>. Single select stores a string; multiple select stores a JSON array. With <code>data-format="object"</code>, values are serialized as <code>&#123; value, label &#125;</code> objects.</dd>
+    </dl>
+  </dd>
+</dl>
+
+### JavaScript API
+
+| API | Type | Description |
+| --- | --- | --- |
+| `change` | Event | Dispatched on selection changes with `event.detail.value` and `event.detail.selected`. |
+| `select.value` | Property | Gets or sets the current value (string in single mode, array in multiple mode). |
+| `select.selected` | Property | Read-only current selection (`{ value, label }`, `null` when empty, or an array of objects in multiple mode). |
+| `select.refresh()` | Method | Rescans options after children change inside the existing `role="listbox"` element. |
+| `select.open()` | Method | Opens the option list. |
+| `select.close()` | Method | Closes the option list and returns focus to the trigger. |
+| `select.togglePopover()` | Method | Opens or closes the option list. |
+| `select.select(value)` | Method | Selects an option by value. `selectByValue(value)` is an alias. |
+| `select.deselect(value)` | Method | Removes a selected value in multiple mode. |
+| `select.toggle(value)` | Method | Toggles a value in multiple mode. |
+| `select.selectAll()` | Method | Selects all available options in multiple mode. |
+| `select.selectNone()` | Method | Clears the selection in multiple mode. |
+
+After the owning form resets, Basecoat restores the initial selection and submitted value on the next task, without emitting a change event. If you call `form.reset()` and immediately need the restored `FormData`, read it in a `setTimeout` callback.
+
+## Examples
+
+### Groups
+
 ```html
 <div id="select-groups" class="select" data-placeholder="Select a fruit">
-  <button type="button" class="w-[180px]" id="select-groups-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-groups-listbox">
-    <span class="truncate">Select a fruit</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+  <button type="button" class="w-[180px]" id="select-groups-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-groups-listbox">
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
   </button>
   <div id="select-groups-popover" data-popover aria-hidden="true">
     <div role="listbox" id="select-groups-listbox" aria-orientation="vertical" aria-labelledby="select-groups-trigger">
       <div role="group" aria-labelledby="select-groups-fruits">
-        <span role="heading" id="select-groups-fruits">Fruits</span>
+        <span data-group-label aria-hidden="true" id="select-groups-fruits">Fruits</span>
         <div role="option" data-value="apple">Apple</div>
         <div role="option" data-value="banana">Banana</div>
         <div role="option" data-value="blueberry">Blueberry</div>
       </div>
       <hr role="separator" />
       <div role="group" aria-labelledby="select-groups-vegetables">
-        <span role="heading" id="select-groups-vegetables">Vegetables</span>
+        <span data-group-label aria-hidden="true" id="select-groups-vegetables">Vegetables</span>
         <div role="option" data-value="carrot">Carrot</div>
         <div role="option" data-value="broccoli">Broccoli</div>
         <div role="option" data-value="spinach">Spinach</div>
@@ -145,77 +169,104 @@ The JavaScript Select has no built-in search box. For a searchable list, use the
 </div>
 ```
 
-### Scrollable Custom Select
-For long lists, add scroll utilities to the listbox.
+### Scrollable
+
+A select with many items that scrolls.
+
 ```html
-<div role="listbox" id="select-scrollable-listbox" class="scrollbar-sm max-h-70 overflow-y-auto" aria-orientation="vertical" aria-labelledby="select-scrollable-trigger">
-  <!-- options -->
+<div id="select-scrollable" class="select" data-placeholder="Select a timezone">
+  <button type="button" class="w-[280px]" id="select-scrollable-trigger" aria-label="Time zone" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-scrollable-listbox">
+    <span>Select a timezone</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-scrollable-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-scrollable-listbox" class="scrollbar scrollbar-thin max-h-70 overflow-y-auto" aria-orientation="vertical" aria-labelledby="select-scrollable-trigger">
+      <div role="group" aria-labelledby="select-scrollable-north-america">
+        <span data-group-label aria-hidden="true" id="select-scrollable-north-america">North America</span>
+        <div role="option" data-value="est">Eastern Standard Time (EST)</div>
+        <div role="option" data-value="cst">Central Standard Time (CST)</div>
+        <div role="option" data-value="mst">Mountain Standard Time (MST)</div>
+        <div role="option" data-value="pst">Pacific Standard Time (PST)</div>
+        <div role="option" data-value="akst">Alaska Standard Time (AKST)</div>
+        <div role="option" data-value="hst">Hawaii Standard Time (HST)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-europe-africa">
+        <span data-group-label aria-hidden="true" id="select-scrollable-europe-africa">Europe &amp; Africa</span>
+        <div role="option" data-value="gmt">Greenwich Mean Time (GMT)</div>
+        <div role="option" data-value="cet">Central European Time (CET)</div>
+        <div role="option" data-value="eet">Eastern European Time (EET)</div>
+        <div role="option" data-value="west">Western European Summer Time (WEST)</div>
+        <div role="option" data-value="cat">Central Africa Time (CAT)</div>
+        <div role="option" data-value="eat">East Africa Time (EAT)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-asia">
+        <span data-group-label aria-hidden="true" id="select-scrollable-asia">Asia</span>
+        <div role="option" data-value="msk">Moscow Time (MSK)</div>
+        <div role="option" data-value="ist">India Standard Time (IST)</div>
+        <div role="option" data-value="cst_china">China Standard Time (CST)</div>
+        <div role="option" data-value="jst">Japan Standard Time (JST)</div>
+        <div role="option" data-value="kst">Korea Standard Time (KST)</div>
+        <div role="option" data-value="ist_indonesia">Indonesia Central Standard Time (WITA)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-australia-pacific">
+        <span data-group-label aria-hidden="true" id="select-scrollable-australia-pacific">Australia &amp; Pacific</span>
+        <div role="option" data-value="awst">Australian Western Standard Time (AWST)</div>
+        <div role="option" data-value="acst">Australian Central Standard Time (ACST)</div>
+        <div role="option" data-value="aest">Australian Eastern Standard Time (AEST)</div>
+        <div role="option" data-value="nzst">New Zealand Standard Time (NZST)</div>
+        <div role="option" data-value="fjt">Fiji Time (FJT)</div>
+      </div>
+      <div role="group" aria-labelledby="select-scrollable-south-america">
+        <span data-group-label aria-hidden="true" id="select-scrollable-south-america">South America</span>
+        <div role="option" data-value="art">Argentina Time (ART)</div>
+        <div role="option" data-value="bot">Bolivia Time (BOT)</div>
+        <div role="option" data-value="brt">Brasilia Time (BRT)</div>
+        <div role="option" data-value="clt">Chile Standard Time (CLT)</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="select-scrollable-value" value="" />
 </div>
 ```
 
-## Select States
+### Disabled
 
-### Disabled Select
 ```html
-<!-- Native disabled -->
-<select class="select w-full" aria-label="Fruit" disabled>
-  <option value="">Select a fruit</option>
-  <option value="apple">Apple</option>
-</select>
-
-<!-- Custom select: disable the trigger, or single options with aria-disabled -->
 <div id="select-disabled" class="select" data-placeholder="Select a fruit">
-  <button type="button" class="w-[180px]" id="select-disabled-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-disabled-listbox" disabled>
-    <span class="truncate">Select a fruit</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+  <button type="button" class="w-[180px]" id="select-disabled-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-disabled-listbox" disabled>
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
   </button>
   <div id="select-disabled-popover" data-popover aria-hidden="true">
     <div role="listbox" id="select-disabled-listbox" aria-orientation="vertical" aria-labelledby="select-disabled-trigger">
       <div role="option" data-value="apple">Apple</div>
+      <div role="option" data-value="banana">Banana</div>
+      <div role="option" data-value="blueberry">Blueberry</div>
       <div role="option" data-value="grapes" aria-disabled="true">Grapes</div>
+      <div role="option" data-value="pineapple">Pineapple</div>
     </div>
   </div>
   <input type="hidden" name="select-disabled-value" value="" />
 </div>
 ```
 
-### Required Select
-```html
-<div role="group" class="field">
-  <label for="required-select">Country <span class="text-destructive">*</span></label>
-  <select class="select w-full" id="required-select" required>
-    <option value="">Select country...</option>
-    <option value="us">United States</option>
-    <option value="ca">Canada</option>
-  </select>
-</div>
-```
+### Invalid
 
-### Invalid Select
 ```html
-<!-- Native -->
-<div role="group" class="field" data-invalid="true">
-  <label for="native-select-invalid">Fruit</label>
-  <select id="native-select-invalid" class="select w-full" aria-invalid="true" aria-describedby="native-select-invalid-error">
-    <option value="">Select a fruit</option>
-    <option value="apple">Apple</option>
-    <option value="banana">Banana</option>
-  </select>
-  <p id="native-select-invalid-error" role="alert">Select a fruit to continue.</p>
-</div>
-
-<!-- Custom: aria-invalid goes on the trigger button -->
 <div class="field" data-invalid="true">
   <label for="select-invalid-trigger">Fruit</label>
   <div id="select-invalid" class="select" data-placeholder="Select a fruit">
     <button type="button" class="w-[180px]" id="select-invalid-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-invalid-listbox" aria-invalid="true">
-      <span class="truncate">Select a fruit</span>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+      <span>Select a fruit</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
     </button>
     <div id="select-invalid-popover" data-popover aria-hidden="true">
       <div role="listbox" id="select-invalid-listbox" aria-orientation="vertical" aria-labelledby="select-invalid-trigger">
         <div role="option" data-value="apple">Apple</div>
         <div role="option" data-value="banana">Banana</div>
+        <div role="option" data-value="blueberry">Blueberry</div>
+        <div role="option" data-value="grapes">Grapes</div>
+        <div role="option" data-value="pineapple">Pineapple</div>
       </div>
     </div>
     <input type="hidden" name="fruit" value="" />
@@ -224,115 +275,28 @@ For long lists, add scroll utilities to the listbox.
 </div>
 ```
 
-## JavaScript API
+### RTL
 
-| API | Type | Description |
-| --- | --- | --- |
-| `change` | Event | Dispatched on the `.select` root on selection changes, with `event.detail.value` and `event.detail.selected`. Bubbles. |
-| `select.refresh()` | Method | Rescans options after children change inside the existing `role="listbox"` element. |
-
-Basecoat initializes selects on page load and when new DOM is inserted. After inserting HTML manually, call `window.basecoat.initAll()`.
-
-### Listening for Changes
-```javascript
-const select = document.querySelector('#select-theme');
-
-select.addEventListener('change', (event) => {
-  console.log('Selected value:', event.detail.value);
-  console.log('Selected option:', event.detail.selected);
-});
-```
-
-### Dynamic Options
-```javascript
-function updateSelectOptions(selectElement, options) {
-  const listbox = selectElement.querySelector('[role="listbox"]');
-
-  listbox.innerHTML = '';
-
-  options.forEach(option => {
-    const optionElement = document.createElement('div');
-    optionElement.setAttribute('role', 'option');
-    optionElement.setAttribute('data-value', option.value);
-    optionElement.textContent = option.label;
-    listbox.appendChild(optionElement);
-  });
-
-  // Let Basecoat pick up the new options
-  selectElement.refresh();
-}
-```
-
-## Accessibility Guidelines
-
-### ARIA Attributes
-- Trigger: `aria-haspopup="listbox"`, `aria-expanded="false"`, `aria-controls` pointing at the listbox id
-- Listbox: `aria-labelledby` pointing at the trigger id, `aria-orientation="vertical"`
-- Popover: starts with `aria-hidden="true"`; Basecoat toggles it
-- Groups: `role="group"` with `aria-labelledby` pointing at its `role="heading"` span
-- Native select without a visible label: add `aria-label`
-
-### Keyboard Navigation
-- **Enter/Space**: Open/close select
-- **Arrow Up/Down**: Navigate options
-- **Escape**: Close select
-- **Tab**: Move focus to next element
-
-## Best Practices
-
-### User Experience
-- Provide clear placeholder text via `data-placeholder` and the trigger label
-- Use groups with headings for many options
-- Use the Combobox component when users need to search long lists
-- Prefer Native Select for simple choices and mobile forms
-
-### Accessibility
-- Always associate labels with select elements
-- Use semantic HTML and ARIA attributes
-- Ensure keyboard navigation works properly
-- Provide clear focus indicators
-
-### Performance
-- Lazy load options for large datasets
-- Call `refresh()` once after a batch of option changes, not per option
-- Cache frequently used option sets
-
-### Form Integration
 ```html
-<form class="space-y-6">
-  <div role="group" class="field">
-    <label for="category">Category</label>
-    <select class="select w-full" id="category" name="category" required>
-      <option value="">Select category...</option>
-      <option value="tech">Technology</option>
-      <option value="design">Design</option>
-    </select>
-  </div>
-
-  <div role="group" class="field">
-    <label for="select-priority-trigger">Priority</label>
-    <div id="select-priority" class="select" data-placeholder="Choose priority">
-      <button type="button" class="w-full" id="select-priority-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-priority-listbox">
-        <span class="truncate">Choose priority</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down text-muted-foreground opacity-50 shrink-0"><path d="m6 9 6 6 6-6" /></svg>
-      </button>
-      <div id="select-priority-popover" data-popover aria-hidden="true">
-        <div role="listbox" id="select-priority-listbox" aria-orientation="vertical" aria-labelledby="select-priority-trigger">
-          <div role="option" data-value="high">High</div>
-          <div role="option" data-value="medium">Medium</div>
-          <div role="option" data-value="low">Low</div>
+<div dir="rtl">
+  <div id="select-rtl" class="select" data-placeholder="اختر فاكهة">
+    <button type="button" class="w-[180px]" id="select-rtl-trigger" aria-label="الفاكهة" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-rtl-listbox">
+      <span>اختر فاكهة</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+    </button>
+    <div id="select-rtl-popover" data-popover aria-hidden="true">
+      <div role="listbox" id="select-rtl-listbox" aria-orientation="vertical" aria-labelledby="select-rtl-trigger">
+        <div role="group" aria-labelledby="select-rtl-fruits">
+          <span data-group-label aria-hidden="true" id="select-rtl-fruits">الفواكه</span>
+          <div role="option" data-value="apple">تفاح</div>
+          <div role="option" data-value="banana">موز</div>
+          <div role="option" data-value="blueberry">توت أزرق</div>
+          <div role="option" data-value="grapes">عنب</div>
+          <div role="option" data-value="pineapple">أناناس</div>
         </div>
       </div>
-      <input type="hidden" name="priority" value="" />
     </div>
+    <input type="hidden" name="select-rtl-value" value="" />
   </div>
-
-  <button type="submit" class="btn">Submit</button>
-</form>
+</div>
 ```
-
-## Migrating from 0.x
-- The custom select no longer has a search `<header>` inside the popover; use the Combobox component for searchable lists.
-- Options no longer need utility classes (`p-2 hover:bg-muted ...`) and the trigger no longer needs border/padding utilities; Basecoat styles them.
-- The `.form` wrapper was removed; use `<div role="group" class="field">` around each label + control.
-- The optional `basecoat-css/compat` stylesheet only restores legacy aliases for older markup during migration.

@@ -1,102 +1,166 @@
-# Scroll Area Component Usage
+<!-- Source: https://basecoatui.com/components/scroll-area.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-Scroll area gives native scrolling regions consistent, themed scrollbars across browsers. Add `scrollbar` (default width) or `scrollbar-sm` (thin) to an element that already scrolls with `overflow-auto`, `overflow-y-auto`, or `overflow-x-auto`.
+# Scroll Area
 
-It does not wrap content, replace browser scroll behavior, or require JavaScript.
+Style the native scrollbar on an element with overflowing content.
 
-> In Basecoat 1.0 the thin variant is `scrollbar-sm`. The old `scrollbar-thin` class is legacy (compat CSS only); don't use it.
-
-## Required JavaScript
-None. Scroll area is pure CSS (included in the base CSS).
-
-## Basic Usage
-
-### Vertical Scroll
 ```html
-<div class="scrollbar h-72 overflow-y-auto rounded-md border p-4">
+<div class="scrollbar mx-auto h-72 w-48 max-w-full overflow-y-auto rounded-md border" role="region" tabindex="0" aria-labelledby="scroll-area-tags">
+  <div class="p-4">
+    <h2 id="scroll-area-tags" class="mb-4 text-sm leading-none font-medium">Tags</h2>
+    <ul class="space-y-2 pb-2 text-sm [&>li]:border-b [&>li]:pb-2">
+      <li>v1.2.0-beta.50</li>
+      <li>v1.2.0-beta.49</li>
+      <li>v1.2.0-beta.48</li>
+      <li>v1.2.0-beta.47</li>
+      <li>v1.2.0-beta.46</li>
+      <li>v1.2.0-beta.45</li>
+      <li>v1.2.0-beta.44</li>
+      <li>v1.2.0-beta.43</li>
+      <li>v1.2.0-beta.42</li>
+      <li>v1.2.0-beta.41</li>
+      <li>v1.2.0-beta.40</li>
+      <li>v1.2.0-beta.39</li>
+      <li>v1.2.0-beta.38</li>
+      <li>v1.2.0-beta.37</li>
+      <li>v1.2.0-beta.36</li>
+      <li>v1.2.0-beta.35</li>
+      <li>v1.2.0-beta.34</li>
+      <li>v1.2.0-beta.33</li>
+      <li>v1.2.0-beta.32</li>
+      <li>v1.2.0-beta.31</li>
+      <li>v1.2.0-beta.30</li>
+      <li>v1.2.0-beta.29</li>
+      <li>v1.2.0-beta.28</li>
+      <li>v1.2.0-beta.27</li>
+      <li>v1.2.0-beta.26</li>
+      <li>v1.2.0-beta.25</li>
+      <li>v1.2.0-beta.24</li>
+      <li>v1.2.0-beta.23</li>
+      <li>v1.2.0-beta.22</li>
+      <li>v1.2.0-beta.21</li>
+      <li>v1.2.0-beta.20</li>
+      <li>v1.2.0-beta.19</li>
+      <li>v1.2.0-beta.18</li>
+      <li>v1.2.0-beta.17</li>
+      <li>v1.2.0-beta.16</li>
+      <li>v1.2.0-beta.15</li>
+      <li>v1.2.0-beta.14</li>
+      <li>v1.2.0-beta.13</li>
+      <li>v1.2.0-beta.12</li>
+      <li>v1.2.0-beta.11</li>
+      <li>v1.2.0-beta.10</li>
+      <li>v1.2.0-beta.9</li>
+      <li>v1.2.0-beta.8</li>
+      <li>v1.2.0-beta.7</li>
+      <li>v1.2.0-beta.6</li>
+      <li>v1.2.0-beta.5</li>
+      <li>v1.2.0-beta.4</li>
+      <li>v1.2.0-beta.3</li>
+      <li>v1.2.0-beta.2</li>
+      <li>v1.2.0-beta.1</li>
+    </ul>
+  </div>
+</div>
+```
+
+## Usage
+
+With a [Basecoat style bundle](https://basecoatui.com/installation) loaded, give the viewport a height or width, enable scrolling on that axis, and add `scrollbar`. Make the viewport focusable so keyboard users can scroll it.
+
+```html
+<div class="scrollbar h-[200px] w-[350px] max-w-full overflow-auto rounded-md border p-4" role="region" tabindex="0" aria-label="Release notes">
   Your scrollable content here.
 </div>
 ```
 
-### Framed with a Card
-```html
-<div class="card h-72 p-0">
-  <div class="scrollbar h-full overflow-y-auto p-4">
-    <div class="space-y-4">
-      <h4 class="text-sm leading-none font-medium">Tags</h4>
-      <div class="text-sm">
-        <div class="border-b py-2">v1.2.0-beta.50</div>
-        <div class="border-b py-2">v1.2.0-beta.49</div>
-        <div class="py-2">v1.2.0-beta.48</div>
-      </div>
-    </div>
-  </div>
-</div>
-```
+Scrollbar appearance and visibility follow the browser and operating system. See [Scrollbar](https://basecoatui.com/utils/scrollbar) for Basecoat’s compact style and [Scroll Fade](https://basecoatui.com/utils/scroll-fade) for fading the edges of a viewport.
 
 ## Examples
 
 ### Horizontal
-```html
-<div class="card w-full max-w-sm p-0">
-  <div class="scrollbar overflow-x-auto">
-    <div class="flex w-max gap-4 p-4">
-      <figure class="shrink-0">
-        <div class="aspect-[3/4] w-40 rounded-md bg-muted"></div>
-        <figcaption class="text-muted-foreground pt-2 text-xs">Photo by Ornella Binni</figcaption>
-      </figure>
-      <figure class="shrink-0">
-        <div class="aspect-[3/4] w-40 rounded-md bg-muted"></div>
-        <figcaption class="text-muted-foreground pt-2 text-xs">Photo by Tom Byrom</figcaption>
-      </figure>
-    </div>
-  </div>
-</div>
-```
 
-### Thin
-Use `scrollbar-sm` for compact regions like menus, listboxes, sidebars and command results.
+Use `overflow-x-auto` on the viewport and let the photo strip take its full width.
+
 ```html
-<div class="card w-full max-w-sm p-1">
-  <div class="px-2 py-1.5 text-xs font-medium text-muted-foreground">Recent files</div>
-  <div class="scrollbar-sm max-h-48 overflow-y-auto">
-    <button type="button" class="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-sm hover:bg-accent">
-      <span>project-roadmap.md</span>
-      <span class="text-xs text-muted-foreground">2m</span>
-    </button>
-    <!-- more rows -->
+<div class="scrollbar mx-auto w-96 max-w-full overflow-x-auto rounded-md border" role="region" tabindex="0" aria-label="Photo gallery">
+  <div class="flex w-max gap-4 p-4">
+    <figure class="shrink-0">
+      <img class="aspect-[3/4] rounded-md object-cover" src="https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Photo by Ornella Binni" width="300" height="400" />
+      <figcaption class="pt-2 text-xs text-muted-foreground">Photo by <span class="font-semibold text-foreground">Ornella Binni</span></figcaption>
+    </figure>
+    <figure class="shrink-0">
+      <img class="aspect-[3/4] rounded-md object-cover" src="https://images.unsplash.com/photo-1548516173-3cabfa4607e9?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Photo by Tom Byrom" width="300" height="400" />
+      <figcaption class="pt-2 text-xs text-muted-foreground">Photo by <span class="font-semibold text-foreground">Tom Byrom</span></figcaption>
+    </figure>
+    <figure class="shrink-0">
+      <img class="aspect-[3/4] rounded-md object-cover" src="https://images.unsplash.com/photo-1494337480532-3725c85fd2ab?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Photo by Vladimir Malyavko" width="300" height="400" />
+      <figcaption class="pt-2 text-xs text-muted-foreground">Photo by <span class="font-semibold text-foreground">Vladimir Malyavko</span></figcaption>
+    </figure>
   </div>
 </div>
 ```
 
 ### RTL
-Set `dir="rtl"` on the scrollable element or an ancestor; the vertical scrollbar moves to the left.
+
+Set `dir="rtl"` on the viewport or an ancestor. The browser handles the scrollbar and the list’s reading direction.
+
 ```html
-<div dir="rtl" class="scrollbar h-72 overflow-y-auto p-4">...</div>
+<div class="scrollbar mx-auto h-72 w-48 max-w-full overflow-y-auto rounded-md border" role="region" tabindex="0" aria-labelledby="scroll-area-tags-rtl" dir="rtl" lang="ar">
+  <div class="p-4">
+    <h4 id="scroll-area-tags-rtl" class="mb-4 text-sm leading-none font-medium">العلامات</h4>
+    <ul class="space-y-2 pb-2 text-sm [&>li]:border-b [&>li]:pb-2">
+      <li>v1.2.0-beta.50</li>
+      <li>v1.2.0-beta.49</li>
+      <li>v1.2.0-beta.48</li>
+      <li>v1.2.0-beta.47</li>
+      <li>v1.2.0-beta.46</li>
+      <li>v1.2.0-beta.45</li>
+      <li>v1.2.0-beta.44</li>
+      <li>v1.2.0-beta.43</li>
+      <li>v1.2.0-beta.42</li>
+      <li>v1.2.0-beta.41</li>
+      <li>v1.2.0-beta.40</li>
+      <li>v1.2.0-beta.39</li>
+      <li>v1.2.0-beta.38</li>
+      <li>v1.2.0-beta.37</li>
+      <li>v1.2.0-beta.36</li>
+      <li>v1.2.0-beta.35</li>
+      <li>v1.2.0-beta.34</li>
+      <li>v1.2.0-beta.33</li>
+      <li>v1.2.0-beta.32</li>
+      <li>v1.2.0-beta.31</li>
+      <li>v1.2.0-beta.30</li>
+      <li>v1.2.0-beta.29</li>
+      <li>v1.2.0-beta.28</li>
+      <li>v1.2.0-beta.27</li>
+      <li>v1.2.0-beta.26</li>
+      <li>v1.2.0-beta.25</li>
+      <li>v1.2.0-beta.24</li>
+      <li>v1.2.0-beta.23</li>
+      <li>v1.2.0-beta.22</li>
+      <li>v1.2.0-beta.21</li>
+      <li>v1.2.0-beta.20</li>
+      <li>v1.2.0-beta.19</li>
+      <li>v1.2.0-beta.18</li>
+      <li>v1.2.0-beta.17</li>
+      <li>v1.2.0-beta.16</li>
+      <li>v1.2.0-beta.15</li>
+      <li>v1.2.0-beta.14</li>
+      <li>v1.2.0-beta.13</li>
+      <li>v1.2.0-beta.12</li>
+      <li>v1.2.0-beta.11</li>
+      <li>v1.2.0-beta.10</li>
+      <li>v1.2.0-beta.9</li>
+      <li>v1.2.0-beta.8</li>
+      <li>v1.2.0-beta.7</li>
+      <li>v1.2.0-beta.6</li>
+      <li>v1.2.0-beta.5</li>
+      <li>v1.2.0-beta.4</li>
+      <li>v1.2.0-beta.3</li>
+      <li>v1.2.0-beta.2</li>
+      <li>v1.2.0-beta.1</li>
+    </ul>
+  </div>
+</div>
 ```
-
-## Class and Token Reference
-
-| Class | Description |
-| --- | --- |
-| `scrollbar` | Standard-width themed scrollbar. |
-| `scrollbar-sm` | Thin themed scrollbar. |
-
-| CSS variable | Default | Description |
-| --- | --- | --- |
-| `--scrollbar-track` | `transparent` | Track color. |
-| `--scrollbar-thumb` | `var(--border)` | Thumb color. |
-| `--scrollbar-width` | `0.625rem` | Width for `scrollbar`. |
-| `--scrollbar-sm-width` | `0.375rem` | Width for `scrollbar-sm`. |
-| `--scrollbar-radius` | `9999px` | Thumb radius. |
-
-## Accessibility
-- Native scrolling keeps keyboard, touch and screen reader behavior intact.
-- Make scrollable regions keyboard-focusable when they contain no focusable children: add `tabindex="0"` plus `role="region"` and an `aria-label`.
-- Don't hide important content behind horizontal scrolling without a visual hint.
-
-## Best Practices
-- Always set a height or max-height (`h-72`, `max-h-48`) and an overflow utility; the class alone does not create scrolling.
-- Use `scrollbar-sm` for dense UI, `scrollbar` for main content areas.
-- Customize colors via the CSS variables instead of overriding pseudo-elements.

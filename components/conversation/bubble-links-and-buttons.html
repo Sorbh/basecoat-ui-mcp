@@ -1,0 +1,33 @@
+<!-- Bubble - Links and buttons: Display conversation content with message bubbles, reactions, and optional actions. -->
+<div class="mx-auto flex w-full max-w-sm flex-col gap-8 py-12 [--color-primary:var(--primary)] [--color-primary-foreground:var(--primary-foreground)] [--color-secondary:var(--secondary)] [--color-secondary-foreground:var(--secondary-foreground)] [--primary:oklch(0.488_0.243_264.376)] dark:[--primary:oklch(0.424_0.199_265.638)] [--primary-foreground:oklch(0.97_0.014_254.604)] [--secondary:oklch(0.967_0.001_286.375)] dark:[--secondary:oklch(0.274_0.006_286.033)] [--secondary-foreground:oklch(0.21_0.006_285.885)] dark:[--secondary-foreground:oklch(0.985_0_0)]">
+  <ol role="list" aria-label="Conversation">
+    <li class="flex min-w-0 flex-col">
+      <p class="sr-only">Assistant:</p>
+      <div class="bubble" data-variant="muted">
+        <p>How can I help you today?</p>
+      </div>
+    </li>
+  </ol>
+  <ul class="bubble-group" role="list" aria-label="Suggested replies">
+    <li class="flex min-w-0 flex-col">
+      <div class="bubble" data-variant="tinted" data-align="end">
+        <button type="button" onclick="document.getElementById('toaster').toast({ title: 'You clicked forgot password' })">I forgot my password</button>
+      </div>
+    </li>
+    <li class="flex min-w-0 flex-col">
+      <div class="bubble" data-variant="tinted" data-align="end">
+        <button type="button" onclick="document.getElementById('toaster').toast({ title: 'You clicked help with subscription' })">I need help with my subscription</button>
+      </div>
+    </li>
+    <li class="flex min-w-0 flex-col">
+      <div class="bubble" data-variant="tinted" data-align="end">
+        <button type="button" onclick="document.getElementById('toaster').toast({ title: 'You clicked something else. Talk to a human.' })">Something else. Talk to a human.</button>
+      </div>
+    </li>
+  </ul>
+</div>
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+
+<div class="bubble" data-variant="tinted">
+  <a href="/installation">Read the installation guide</a>
+</div>

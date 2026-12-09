@@ -1,0 +1,21 @@
+<!-- Field - Fieldset: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<fieldset class="fieldset">
+  <legend>Address Information</legend>
+  <p>We need your address to deliver your order.</p>
+  <div role="group" aria-label="Address fields">
+    <div role="group" class="field">
+      <label for="street">Street Address</label>
+      <input id="street" type="text" placeholder="123 Main St" />
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div role="group" class="field">
+        <label for="city">City</label>
+        <input id="city" type="text" placeholder="New York" />
+      </div>
+      <div role="group" class="field">
+        <label for="zip">Postal Code</label>
+        <input id="zip" type="text" placeholder="90502" />
+      </div>
+    </div>
+  </div>
+</fieldset>

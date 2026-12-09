@@ -1,31 +1,27 @@
-<!-- Dialog Trigger -->
-<button type="button" onclick="document.getElementById('example-dialog').showModal()" class="btn" data-variant="outline">Edit Profile</button>
-
-<!-- Modal Dialog (backdrop click closes it; close button is the last child of the inner <div>) -->
-<dialog id="example-dialog" class="dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description" onclick="if (event.target === this) this.close()">
+<!-- Dialog: A modal window built on the native HTML dialog element. -->
+<button type="button" onclick="document.getElementById('demo-dialog-edit-profile').showModal()" class="btn" data-variant="outline">Open Dialog</button>
+<dialog id="demo-dialog-edit-profile" class="dialog" aria-labelledby="demo-dialog-edit-profile-title" aria-describedby="demo-dialog-edit-profile-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
   <div class="sm:max-w-sm">
     <header>
-      <h2 id="example-dialog-title">Edit Profile</h2>
-      <p id="example-dialog-description">Update your profile information. Click save when you're done.</p>
+      <h2 id="demo-dialog-edit-profile-title">Edit profile</h2>
+      <p id="demo-dialog-edit-profile-description">Make changes to your profile here. Click save when you're done.</p>
     </header>
     <section>
       <form class="grid gap-4">
-        <div role="group" class="field">
-          <label for="example-dialog-name">Name</label>
-          <input type="text" id="example-dialog-name" placeholder="Enter name" autofocus />
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-name">Name</label>
+          <input class="input" type="text" value="Pedro Duarte" id="demo-dialog-edit-profile-name" autofocus />
         </div>
-        <div role="group" class="field">
-          <label for="example-dialog-email">Email</label>
-          <input type="email" id="example-dialog-email" placeholder="Enter email" />
+        <div class="grid gap-3">
+          <label class="label" for="demo-dialog-edit-profile-username">Username</label>
+          <input class="input" type="text" value="@peduarte" id="demo-dialog-edit-profile-username" />
         </div>
       </form>
     </section>
     <footer>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-      <button type="button" class="btn" onclick="this.closest('dialog').close()">Save Changes</button>
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">Save changes</button>
     </footer>
     <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
   </div>
 </dialog>
-
-<!-- For confirmations that require an explicit choice, use the alert-dialog component instead -->

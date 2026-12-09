@@ -1,43 +1,29 @@
-<!-- Basic Card Structure -->
+<!-- Card: Displays a card container with optional header, content, and footer. -->
 <div class="card">
   <header>
-    <h2>Card Title</h2>
-    <p>Card description</p>
+    <h2>Login to your account</h2>
+    <p>Enter your email below to login to your account</p>
     <div class="card-action">
-      <button type="button" class="btn" data-variant="link">Action</button>
+      <button type="button" class="btn" data-variant="link">Sign Up</button>
     </div>
   </header>
-  <section>
-    <p>Card content goes here.</p>
-  </section>
-  <footer>
-    <button type="button" class="btn">Action</button>
-  </footer>
-</div>
-
-<!-- Small Card (denser spacing) -->
-<div class="card" data-size="sm">
-  <header>
-    <h2>Small Card</h2>
-    <p>This card uses the small size variant.</p>
-  </header>
-  <section>
-    <p>Compact content.</p>
-  </section>
-</div>
-
-<!-- Card with Image -->
-<div class="card">
-  <img alt="Cover image" class="aspect-video w-full object-cover" src="/path/to/cover.jpg" />
-  <header>
-    <h2>Card Title</h2>
-    <p>Subtitle</p>
-    <div class="card-action">
-      <span class="badge" data-variant="secondary">Featured</span>
-    </div>
-  </header>
-  <footer class="gap-2">
-    <button type="button" class="btn" data-variant="outline">Cancel</button>
-    <button type="button" class="btn">Confirm</button>
+  <div>
+    <form class="grid gap-6">
+      <div class="grid gap-2">
+        <label class="label" for="demo-card-email">Email</label>
+        <input class="input" type="email" id="demo-card-email" placeholder="m@example.com" required />
+      </div>
+      <div class="grid gap-2">
+        <div class="flex items-center">
+          <label class="label" for="demo-card-password">Password</label>
+          <a href="#" class="ms-auto inline-block text-sm underline-offset-4 hover:underline">Forgot your password?</a>
+        </div>
+        <input class="input" type="password" id="demo-card-password" required />
+      </div>
+    </form>
+  </div>
+  <footer class="flex-col gap-2">
+    <button type="button" class="btn w-full">Login</button>
+    <button type="button" class="btn w-full" data-variant="outline">Login with Google</button>
   </footer>
 </div>

@@ -1,0 +1,44 @@
+<!-- Chart - Pie chart - donut: Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends. -->
+<canvas id="chart-example-donut" aria-label="Traffic source donut chart" role="img"></canvas>
+<script type="module">
+  basecoat.chart("#chart-example-donut", {
+    "type": "doughnut",
+    "labelKey": "source",
+    "legend": true,
+    "data": [
+      {
+        "source": "Search",
+        "visitors": 275,
+        "color": "var(--chart-1)"
+      },
+      {
+        "source": "Direct",
+        "visitors": 200,
+        "color": "var(--chart-2)"
+      },
+      {
+        "source": "Social",
+        "visitors": 187,
+        "color": "var(--chart-3)"
+      },
+      {
+        "source": "Referral",
+        "visitors": 173,
+        "color": "var(--chart-4)"
+      },
+      {
+        "source": "Email",
+        "visitors": 90,
+        "color": "var(--chart-5)"
+      }
+    ],
+    "series": {
+      "visitors": {
+        "label": "Visitors"
+      }
+    },
+    "options": {
+      "cutout": "62%"
+    }
+  });
+</script>

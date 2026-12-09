@@ -1,314 +1,257 @@
-# Tabs Component Usage
+<!-- Source: https://basecoatui.com/components/tabs.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The tabs component provides an accessible way to organize content into multiple panels that users can switch between. It includes keyboard navigation, ARIA support, and follows WAI-ARIA guidelines. Basecoat styles the tablist and tab buttons, so no utility classes are needed on the tabs themselves.
+# Tabs
 
-## JavaScript Requirements
-
-### Required Scripts
 ```html
-<!-- Include Basecoat CSS and JavaScript -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/tabs.min.js" defer></script>
-
-<!-- Or load every component script at once -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
-```
-
-## HTML Structure
-
-### Basic Tabs Structure
-```html
-<div class="tabs w-full" id="demo-tabs">
-  <nav role="tablist" aria-orientation="horizontal" class="w-full">
-    <button type="button" role="tab" id="demo-tabs-tab-1" aria-controls="demo-tabs-panel-1" aria-selected="true" tabindex="0">Tab 1</button>
-    <button type="button" role="tab" id="demo-tabs-tab-2" aria-controls="demo-tabs-panel-2" aria-selected="false" tabindex="-1">Tab 2</button>
-    <button type="button" role="tab" id="demo-tabs-tab-3" aria-controls="demo-tabs-panel-3" aria-selected="false" tabindex="-1">Tab 3</button>
+<div class="tabs w-full" id="demo-tabs-with-panels">
+  <nav role="tablist" aria-label="Settings" aria-orientation="horizontal" class="w-full">
+    <button type="button" role="tab" id="demo-tabs-with-panels-tab-1" aria-controls="demo-tabs-with-panels-panel-1" aria-selected="true" tabindex="0">Account</button>
+    <button type="button" role="tab" id="demo-tabs-with-panels-tab-2" aria-controls="demo-tabs-with-panels-panel-2" aria-selected="false" tabindex="-1">Password</button>
   </nav>
-
-  <div role="tabpanel" id="demo-tabs-panel-1" aria-labelledby="demo-tabs-tab-1" tabindex="-1" aria-selected="true">
-    <p>Content for the first tab panel.</p>
-  </div>
-
-  <div role="tabpanel" id="demo-tabs-panel-2" aria-labelledby="demo-tabs-tab-2" tabindex="-1" aria-selected="false" hidden>
-    <p>Content for the second tab panel.</p>
-  </div>
-
-  <div role="tabpanel" id="demo-tabs-panel-3" aria-labelledby="demo-tabs-tab-3" tabindex="-1" aria-selected="false" hidden>
-    <p>Content for the third tab panel.</p>
-  </div>
-</div>
-```
-
-## Component Elements
-
-| Element | Description |
-| --- | --- |
-| `<div class="tabs" id="...">` | Root container. Becomes horizontal or vertical based on the tablist's `aria-orientation`. |
-| `<nav role="tablist" aria-orientation="horizontal">` | Tablist. Use `aria-orientation="vertical"` for vertical tabs and `data-variant="line"` for the line style. |
-| `<button role="tab" id aria-controls aria-selected tabindex>` | Tab trigger. Active: `aria-selected="true"` + `tabindex="0"`. Inactive: `tabindex="-1"`. Disable with `disabled` or `aria-disabled="true"`. |
-| `<div role="tabpanel" id aria-labelledby tabindex="-1">` | Panel controlled by a tab. Inactive panels have `hidden`. |
-
-### Variants
-| Variant | Markup |
-| --- | --- |
-| Default (pill) | `<nav role="tablist" aria-orientation="horizontal">` |
-| Line | `<nav role="tablist" aria-orientation="horizontal" data-variant="line">` |
-| Vertical | `<nav role="tablist" aria-orientation="vertical">` |
-
-## Implementation Examples
-
-### Account Settings Tabs
-```html
-<div class="tabs w-full" id="account-tabs">
-  <nav role="tablist" aria-orientation="horizontal" class="w-full">
-    <button type="button" role="tab" id="profile-tab" aria-controls="profile-panel" aria-selected="true" tabindex="0">Profile</button>
-    <button type="button" role="tab" id="security-tab" aria-controls="security-panel" aria-selected="false" tabindex="-1">Security</button>
-    <button type="button" role="tab" id="billing-tab" aria-controls="billing-panel" aria-selected="false" tabindex="-1">Billing</button>
-  </nav>
-
-  <div role="tabpanel" id="profile-panel" aria-labelledby="profile-tab" tabindex="-1" aria-selected="true">
+  <div role="tabpanel" id="demo-tabs-with-panels-panel-1" aria-labelledby="demo-tabs-with-panels-tab-1" tabindex="0">
     <div class="card">
       <header>
-        <h2>Profile Information</h2>
-        <p>Update your name and email address.</p>
+        <h2>Account</h2>
+        <p>Make changes to your account here. Click save when you're done.</p>
       </header>
       <section>
         <form class="grid gap-4">
           <div role="group" class="field">
-            <label for="profile-name">Name</label>
-            <input type="text" id="profile-name" value="John Doe" />
+            <label for="demo-tabs-account-name">Name</label>
+            <input type="text" id="demo-tabs-account-name" value="Pedro Duarte" />
           </div>
           <div role="group" class="field">
-            <label for="profile-email">Email</label>
-            <input type="email" id="profile-email" value="john@example.com" />
+            <label for="demo-tabs-account-username">Username</label>
+            <input type="text" id="demo-tabs-account-username" value="@peduarte" />
           </div>
         </form>
       </section>
       <footer>
-        <button type="button" class="btn">Save Changes</button>
+        <button type="button" class="btn">Save changes</button>
       </footer>
     </div>
   </div>
-
-  <div role="tabpanel" id="security-panel" aria-labelledby="security-tab" tabindex="-1" aria-selected="false" hidden>
+  <div role="tabpanel" id="demo-tabs-with-panels-panel-2" aria-labelledby="demo-tabs-with-panels-tab-2" tabindex="0" hidden>
     <div class="card">
       <header>
-        <h2>Security Settings</h2>
-        <p>Manage two-factor authentication and your password.</p>
+        <h2>Password</h2>
+        <p>Change your password here. After saving, you'll be logged out.</p>
       </header>
-      <section class="grid gap-4">
-        <div role="group" class="field" data-orientation="horizontal">
-          <input type="checkbox" id="security-2fa" role="switch" class="input" />
-          <label for="security-2fa">Two-factor authentication</label>
-        </div>
-        <div role="group" class="field">
-          <label for="current-password">Current Password</label>
-          <input type="password" id="current-password" />
-        </div>
-        <div role="group" class="field">
-          <label for="new-password">New Password</label>
-          <input type="password" id="new-password" />
-        </div>
+      <section>
+        <form class="grid gap-4">
+          <div role="group" class="field">
+            <label for="demo-tabs-password-current">Current password</label>
+            <input type="password" id="demo-tabs-password-current" />
+          </div>
+          <div role="group" class="field">
+            <label for="demo-tabs-password-new">New password</label>
+            <input type="password" id="demo-tabs-password-new" />
+          </div>
+        </form>
       </section>
       <footer>
-        <button type="button" class="btn">Update Password</button>
-      </footer>
-    </div>
-  </div>
-
-  <div role="tabpanel" id="billing-panel" aria-labelledby="billing-tab" tabindex="-1" aria-selected="false" hidden>
-    <div class="card">
-      <header>
-        <h2>Current Plan</h2>
-        <p>$29/month</p>
-        <div class="card-action">
-          <span class="badge" data-variant="secondary">Pro</span>
-        </div>
-      </header>
-      <footer>
-        <button type="button" class="btn" data-variant="outline">Change Plan</button>
+        <button type="button" class="btn">Save password</button>
       </footer>
     </div>
   </div>
 </div>
 ```
 
-### Product Information Tabs (Line Variant)
+## Usage
+
+  1. **Include CSS**
+
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Tabs component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/tabs.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Include JavaScript**
+
+   Copy or serve the full Basecoat JavaScript bundle.
+
 ```html
-<div class="tabs w-full" id="product-tabs">
-  <nav role="tablist" aria-orientation="horizontal" data-variant="line">
-    <button type="button" role="tab" id="description-tab" aria-controls="description-panel" aria-selected="true" tabindex="0">Description</button>
-    <button type="button" role="tab" id="specifications-tab" aria-controls="specifications-panel" aria-selected="false" tabindex="-1">Specifications</button>
-    <button type="button" role="tab" id="reviews-tab" aria-controls="reviews-panel" aria-selected="false" tabindex="-1">Reviews (24)</button>
+<script src="/assets/js/all.min.js" defer></script>
+```
+
+   Or copy or serve the Basecoat runtime and Tabs script.
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/tabs.min.js" defer></script>
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  3. **Add your tabs HTML**
+
+```html
+<div class="tabs w-full" id="tabs-example">
+  <nav role="tablist" aria-label="Settings" aria-orientation="horizontal" class="w-full">
+    <button type="button" role="tab" id="tabs-example-tab-1" aria-controls="tabs-example-panel-1" aria-selected="true" tabindex="0">Account</button>
+    <button type="button" role="tab" id="tabs-example-tab-2" aria-controls="tabs-example-panel-2" aria-selected="false" tabindex="-1">Password</button>
   </nav>
-
-  <div role="tabpanel" id="description-panel" aria-labelledby="description-tab" tabindex="-1">
-    <p class="mb-4">This is a high-quality product designed for everyday use...</p>
-    <ul class="list-disc list-inside space-y-1">
-      <li>Feature 1</li>
-      <li>Feature 2</li>
-      <li>Feature 3</li>
-    </ul>
+  <div role="tabpanel" id="tabs-example-panel-1" aria-labelledby="tabs-example-tab-1" tabindex="0">
+    <p>Make changes to your account here.</p>
   </div>
-
-  <div role="tabpanel" id="specifications-panel" aria-labelledby="specifications-tab" tabindex="-1" hidden>
-    <div class="table-container">
-      <table class="table">
-        <tbody>
-          <tr>
-            <td class="font-medium">Dimensions</td>
-            <td>10" x 8" x 2"</td>
-          </tr>
-          <tr>
-            <td class="font-medium">Weight</td>
-            <td>2.5 lbs</td>
-          </tr>
-          <tr>
-            <td class="font-medium">Material</td>
-            <td>Premium aluminum</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div role="tabpanel" id="reviews-panel" aria-labelledby="reviews-tab" tabindex="-1" hidden>
-    <div class="space-y-4">
-      <div class="border-b pb-4">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="font-medium">John D.</span>
-          <div class="text-yellow-500">★★★★★</div>
-        </div>
-        <p>Great product! Highly recommended.</p>
-      </div>
-    </div>
+  <div role="tabpanel" id="tabs-example-panel-2" aria-labelledby="tabs-example-tab-2" tabindex="0" hidden>
+    <p>Change your password here.</p>
   </div>
 </div>
 ```
 
-### Vertical Tabs
-Panels stay direct children of `.tabs`; the root lays them out next to the tablist.
-```html
-<div class="tabs" id="vertical-tabs">
-  <nav role="tablist" aria-orientation="vertical">
-    <button type="button" role="tab" id="dashboard-tab" aria-controls="dashboard-panel" aria-selected="true" tabindex="0">Dashboard</button>
-    <button type="button" role="tab" id="analytics-tab" aria-controls="analytics-panel" aria-selected="false" tabindex="-1">Analytics</button>
-    <button type="button" role="tab" id="settings-tab" aria-controls="settings-panel" aria-selected="false" tabindex="-1">Settings</button>
-  </nav>
-  <div role="tabpanel" id="dashboard-panel" aria-labelledby="dashboard-tab" tabindex="-1">Dashboard content goes here...</div>
-  <div role="tabpanel" id="analytics-panel" aria-labelledby="analytics-tab" tabindex="-1" hidden>Analytics content goes here...</div>
-  <div role="tabpanel" id="settings-panel" aria-labelledby="settings-tab" tabindex="-1" hidden>Settings content goes here...</div>
-</div>
-```
+### HTML structure
 
-### Disabled Tab
-```html
-<button type="button" role="tab" id="tabs-disabled-tab-settings" aria-controls="tabs-disabled-panel-settings" aria-selected="false" tabindex="-1" disabled>Disabled</button>
-```
+<dl>
+  <dt><code>&lt;div class="tabs"&gt;</code></dt>
+  <dd>
+    Root tabs container. It becomes horizontal or vertical based on the child tablist's <code>aria-orientation</code>.
+    <dl>
+      <dt><code>&lt;nav role="tablist" aria-orientation="horizontal"&gt;</code></dt>
+      <dd>
+        Tablist containing tab buttons. Set <code>aria-orientation="vertical"</code> for vertical tabs and <code>data-variant="line"</code> for the line style.
+        <dl>
+          <dt><code>&lt;button role="tab" id="&#123; TAB_ID &#125;" aria-controls="&#123; PANEL_ID &#125;" aria-selected="true" tabindex="0"&gt;</code></dt>
+          <dd>Tab trigger. The active tab has <code>aria-selected="true"</code> and <code>tabindex="0"</code>. Inactive tabs use <code>tabindex="-1"</code>. Disabled tabs use <code>disabled</code> or <code>aria-disabled="true"</code>.</dd>
+        </dl>
+      </dd>
+      <dt><code>&lt;div role="tabpanel" id="&#123; PANEL_ID &#125;" aria-labelledby="&#123; TAB_ID &#125;"&gt;</code></dt>
+      <dd>Panel controlled by a tab. Inactive panels are hidden.</dd>
+    </dl>
+  </dd>
+</dl>
 
-### Tabs with Icons
-```html
-<button type="button" role="tab" id="tabs-icons-tab-code" aria-controls="tabs-icons-panel-code" aria-selected="false" tabindex="-1"><svg class="lucide lucide-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg> Code</button>
-```
-
-## JavaScript API
+### JavaScript API
 
 | API | Type | Description |
 | --- | --- | --- |
 | `tabs.select(tab)` | Method | Selects a tab button in the tablist. |
-| `tabs.refresh()` | Method | Rescans tabs and panels after children change inside the existing tablist/panel structure. |
+| `tabs.refresh()` | Method | Call after adding, removing or replacing the tablist or its tabs. Keeps the selected tab if it is still available. |
 
-`tabs` is the `.tabs` root element, available after the tabs script initializes it.
+## Examples
 
-### Programmatic Tab Selection
-```javascript
-function selectTab(tabsId, tabId) {
-  const tabs = document.getElementById(tabsId);
-  const tab = document.getElementById(tabId);
-  if (tabs && tab) {
-    tabs.select(tab);
-  }
-}
+### Line
 
-// Example usage
-selectTab('account-tabs', 'security-tab');
-```
-
-### Adding Tabs Dynamically
-```javascript
-const tabs = document.getElementById('account-tabs');
-tabs.querySelector('[role="tablist"]').insertAdjacentHTML('beforeend',
-  '<button type="button" role="tab" id="api-tab" aria-controls="api-panel" aria-selected="false" tabindex="-1">API</button>');
-tabs.insertAdjacentHTML('beforeend',
-  '<div role="tabpanel" id="api-panel" aria-labelledby="api-tab" tabindex="-1" hidden>API keys</div>');
-tabs.refresh();
-```
-
-### Reacting to Tab Changes
-Basecoat does not dispatch custom tab events. Observe `aria-selected` or listen for clicks on the tablist:
-```javascript
-document.querySelector('#account-tabs [role="tablist"]').addEventListener('click', function(e) {
-  const tab = e.target.closest('[role="tab"]');
-  if (tab) {
-    console.log('Tab changed:', tab.textContent.trim());
-  }
-});
-```
-
-## Keyboard Navigation
-
-### Supported Keys
-- **Left/Right Arrow**: Navigate between tabs (horizontal orientation)
-- **Up/Down Arrow**: Navigate between tabs (vertical orientation)
-- **Home**: Move to first tab
-- **End**: Move to last tab
-
-Keyboard handling and roving `tabindex` are provided by the tabs script; no custom key handlers are required.
-
-## Accessibility Guidelines
-
-### ARIA Requirements
-- Use proper roles (`tablist`, `tab`, `tabpanel`)
-- Implement `aria-selected` for current state
-- Link tabs and panels with `aria-controls` and `aria-labelledby`
-- Manage `tabindex` (`0` for the active tab, `-1` for others)
-
-### Screen Reader Support
 ```html
-<!-- Provide additional context -->
-<div class="tabs" id="settings-tabs">
-  <nav role="tablist" aria-orientation="horizontal" aria-label="Settings sections">
-    <!-- tabs -->
+<div class="tabs" id="tabs-line">
+  <nav role="tablist" aria-label="Dashboard" aria-orientation="horizontal" data-variant="line">
+    <button type="button" role="tab" id="tabs-line-tab-overview" aria-controls="tabs-line-panel-overview" aria-selected="true" tabindex="0">Overview</button>
+    <button type="button" role="tab" id="tabs-line-tab-analytics" aria-controls="tabs-line-panel-analytics" aria-selected="false" tabindex="-1">Analytics</button>
+    <button type="button" role="tab" id="tabs-line-tab-reports" aria-controls="tabs-line-panel-reports" aria-selected="false" tabindex="-1">Reports</button>
   </nav>
-  <!-- panels -->
+  <div role="tabpanel" id="tabs-line-panel-overview" aria-labelledby="tabs-line-tab-overview" tabindex="0">Overview content.</div>
+  <div role="tabpanel" id="tabs-line-panel-analytics" aria-labelledby="tabs-line-tab-analytics" tabindex="0" hidden>Analytics content.</div>
+  <div role="tabpanel" id="tabs-line-panel-reports" aria-labelledby="tabs-line-tab-reports" tabindex="0" hidden>Reports content.</div>
 </div>
 ```
 
-## Best Practices
+### Vertical
 
-### Content Organization
-- Keep tab labels short and descriptive
-- Limit the number of tabs (5-7 maximum)
-- Group related content logically
-- Consider vertical tabs for many options
+```html
+<div class="tabs" id="tabs-vertical">
+  <nav role="tablist" aria-label="Settings" aria-orientation="vertical">
+    <button type="button" role="tab" id="tabs-vertical-tab-account" aria-controls="tabs-vertical-panel-account" aria-selected="true" tabindex="0">Account</button>
+    <button type="button" role="tab" id="tabs-vertical-tab-password" aria-controls="tabs-vertical-panel-password" aria-selected="false" tabindex="-1">Password</button>
+    <button type="button" role="tab" id="tabs-vertical-tab-notifications" aria-controls="tabs-vertical-panel-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+  </nav>
+  <div role="tabpanel" id="tabs-vertical-panel-account" aria-labelledby="tabs-vertical-tab-account" tabindex="0">Account content.</div>
+  <div role="tabpanel" id="tabs-vertical-panel-password" aria-labelledby="tabs-vertical-tab-password" tabindex="0" hidden>Password content.</div>
+  <div role="tabpanel" id="tabs-vertical-panel-notifications" aria-labelledby="tabs-vertical-tab-notifications" tabindex="0" hidden>Notifications content.</div>
+</div>
+```
 
-### Visual Design
-- Use the built-in default or `data-variant="line"` style instead of custom border utilities
-- Wrap panel content in a `.card` for grouped forms
-- Provide adequate touch targets for mobile
+### Disabled
 
-### Performance
-- Lazy load tab content when possible
-- Call `tabs.refresh()` after inserting new tabs or panels
+```html
+<div class="tabs" id="tabs-disabled">
+  <nav role="tablist" aria-label="Settings" aria-orientation="horizontal">
+    <button type="button" role="tab" id="tabs-disabled-tab-home" aria-controls="tabs-disabled-panel-home" aria-selected="true" tabindex="0">Home</button>
+    <button type="button" role="tab" id="tabs-disabled-tab-settings" aria-controls="tabs-disabled-panel-settings" aria-selected="false" tabindex="-1" disabled>Disabled</button>
+  </nav>
+  <div role="tabpanel" id="tabs-disabled-panel-home" aria-labelledby="tabs-disabled-tab-home" tabindex="0">Home content.</div>
+  <div role="tabpanel" id="tabs-disabled-panel-settings" aria-labelledby="tabs-disabled-tab-settings" tabindex="0" hidden>Settings content.</div>
+</div>
+```
+
+### Icons
+
+```html
+<div class="tabs" id="tabs-with-icons">
+  <nav role="tablist" aria-label="Settings" aria-orientation="horizontal">
+    <button type="button" role="tab" id="tabs-with-icons-tab-preview" aria-controls="tabs-with-icons-panel-preview" aria-selected="true" tabindex="0"><svg class="lucide lucide-app-window" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></svg> Preview</button>
+    <button type="button" role="tab" id="tabs-with-icons-tab-code" aria-controls="tabs-with-icons-panel-code" aria-selected="false" tabindex="-1"><svg class="lucide lucide-code" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg> Code</button>
+  </nav>
+  <div role="tabpanel" id="tabs-with-icons-panel-preview" aria-labelledby="tabs-with-icons-tab-preview" tabindex="0">Preview content.</div>
+  <div role="tabpanel" id="tabs-with-icons-panel-code" aria-labelledby="tabs-with-icons-tab-code" tabindex="0" hidden>Code content.</div>
+</div>
+```
 
 ### RTL
-Set `dir="rtl"` on the tabs root or a parent element.
 
-## Migrating from 0.x
-- Remove manual utility classes from tabs (`px-4 py-2 border-b-2 border-primary ...`); Basecoat styles active and inactive tabs from `aria-selected`.
-- Use `data-variant="line"` on the tablist for an underline style.
-- The `basecoat:initialized` document event was removed; use `tabs.select(tab)` and `tabs.refresh()` instead.
-- The `.form` wrapper is gone: wrap each control in `<div role="group" class="field">`.
-- To keep old class names (for example `btn-outline`) working temporarily, load `@import "basecoat-css/compat";` after Basecoat.
+To enable RTL support, set `dir="rtl"` on the tabs root or a parent element. Horizontal arrow keys follow the text direction; vertical tabs keep Up/Down navigation.
+
+```html
+<div class="tabs w-full max-w-sm" id="tabs-rtl" dir="rtl">
+  <nav role="tablist" aria-label="إعدادات الحساب" aria-orientation="horizontal" dir="rtl">
+    <button type="button" role="tab" id="tabs-rtl-tab-overview" aria-controls="tabs-rtl-panel-overview" aria-selected="true" tabindex="0">نظرة عامة</button>
+    <button type="button" role="tab" id="tabs-rtl-tab-analytics" aria-controls="tabs-rtl-panel-analytics" aria-selected="false" tabindex="-1">التحليلات</button>
+    <button type="button" role="tab" id="tabs-rtl-tab-reports" aria-controls="tabs-rtl-panel-reports" aria-selected="false" tabindex="-1">التقارير</button>
+    <button type="button" role="tab" id="tabs-rtl-tab-settings" aria-controls="tabs-rtl-panel-settings" aria-selected="false" tabindex="-1">الإعدادات</button>
+  </nav>
+  <div role="tabpanel" id="tabs-rtl-panel-overview" aria-labelledby="tabs-rtl-tab-overview" tabindex="0">
+    <div class="card">
+      <header>
+        <h2>نظرة عامة</h2>
+        <p>عرض مقاييسك الرئيسية وأنشطة المشروع الأخيرة. تتبع التقدم عبر جميع مشاريعك النشطة.</p>
+      </header>
+      <section>
+        <p class="text-muted-foreground text-sm">لديك ١٢ مشروعًا نشطًا و٣ مهام معلقة.</p>
+      </section>
+    </div>
+  </div>
+  <div role="tabpanel" id="tabs-rtl-panel-analytics" aria-labelledby="tabs-rtl-tab-analytics" tabindex="0" hidden>
+    <div class="card">
+      <header>
+        <h2>التحليلات</h2>
+        <p>تتبع مقاييس الأداء ومشاركة المستخدمين. راقب الاتجاهات وحدد فرص النمو.</p>
+      </header>
+      <section>
+        <p class="text-muted-foreground text-sm">زادت مشاهدات الصفحة بنسبة ٢٥٪ مقارنة بالشهر الماضي.</p>
+      </section>
+    </div>
+  </div>
+  <div role="tabpanel" id="tabs-rtl-panel-reports" aria-labelledby="tabs-rtl-tab-reports" tabindex="0" hidden>
+    <div class="card">
+      <header>
+        <h2>التقارير</h2>
+        <p>إنشاء وتنزيل تقاريرك التفصيلية. تصدير البيانات بتنسيقات متعددة للتحليل.</p>
+      </header>
+      <section>
+        <p class="text-muted-foreground text-sm">لديك ٥ تقارير جاهزة ومتاحة للتصدير.</p>
+      </section>
+    </div>
+  </div>
+  <div role="tabpanel" id="tabs-rtl-panel-settings" aria-labelledby="tabs-rtl-tab-settings" tabindex="0" hidden>
+    <div class="card">
+      <header>
+        <h2>الإعدادات</h2>
+        <p>إدارة تفضيلات حسابك وخياراته. تخصيص تجربتك لتناسب احتياجاتك.</p>
+      </header>
+      <section>
+        <p class="text-muted-foreground text-sm">تكوين الإشعارات والأمان والسمات.</p>
+      </section>
+    </div>
+  </div>
+</div>
+```

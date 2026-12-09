@@ -1,26 +1,74 @@
-# Accordion Component Usage
+<!-- Source: https://basecoatui.com/components/accordion.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The accordion is a vertically stacked set of headings that each reveal a section of content. It is built on native `<details>` and `<summary>` elements. The accordion script only enforces single-item behavior by default and prevents disabled items from toggling.
+# Accordion
 
-## JavaScript Requirements
+A vertically stacked set of interactive headings that each reveal a section of content.
 
-### Required Scripts
 ```html
-<!-- Include Basecoat CSS and JavaScript -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/basecoat.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/accordion.min.js" defer></script>
-
-<!-- Or load every component script at once -->
-<script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/js/all.min.js" defer></script>
+<section class="accordion">
+  <details open>
+    <summary>
+      What are your shipping options?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on international orders.</section>
+  </details>
+  <details>
+    <summary>
+      What is your return policy?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>You can return items within 30 days of delivery. Items must be unused and in their original packaging.</section>
+  </details>
+  <details>
+    <summary>
+      How can I contact customer support?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>Email support@example.com or use live chat during business hours.</section>
+  </details>
+</section>
 ```
 
-Without the script the accordion still works with native `details` behavior, but several items can be open at once and `aria-disabled` items still toggle.
+## Usage
 
-## HTML Structure
+  1. **Include CSS**
 
-### Basic Accordion Structure
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, Accordion component CSS, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/accordion.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Include JavaScript**
+
+   Copy or serve the full Basecoat JavaScript bundle.
+
+```html
+<script src="/assets/js/all.min.js" defer></script>
+```
+
+   Or copy or serve the Basecoat runtime and Accordion script.
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/accordion.min.js" defer></script>
+```
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  3. **Add your accordion HTML**
+
 ```html
 <section class="accordion">
   <details open>
@@ -30,28 +78,74 @@ Without the script the accordion still works with native `details` behavior, but
     </summary>
     <section>Yes. It uses native disclosure semantics.</section>
   </details>
-  <details>
+</section>
+```
+
+Basecoat uses native `<details>` and `<summary>` elements for disclosure semantics. The accordion JavaScript only enforces single-item behavior by default and prevents disabled items from toggling. Add `data-multiple` to the root when more than one item can be open at a time.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;section class="accordion"&gt;</code></dt>
+  <dd>
+    Root accordion container. Add <code>data-multiple</code> to allow multiple open items.
+    <dl>
+      <dt><code>&lt;details open&gt;</code></dt>
+      <dd>
+        Accordion item. Use the native <code>open</code> attribute for the default expanded item. Add <code>aria-disabled="true"</code> when an item should not toggle.
+        <dl>
+          <dt><code>&lt;summary&gt;</code></dt>
+          <dd>Accordion trigger. Keep the trigger text visible and add an optional trailing icon.</dd>
+          <dt><code>&lt;section&gt;</code></dt>
+          <dd>Accordion content. Use any semantic element that fits your content.</dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+Programmatically open or close an item with the native `details.open` boolean.
+
+```js
+document.querySelector("#billing").open = true
+```
+
+## Examples
+
+### Basic
+
+A basic accordion that shows one item at a time. The first item is open by default.
+
+```html
+<section class="accordion">
+  <details open>
     <summary>
-      Is it styled?
+      How do I reset my password?
       <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
-    <section>Yes. It matches the other Basecoat components.</section>
+    <section>Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. The link will expire in 24 hours.</section>
+  </details>
+  <details>
+    <summary>
+      Can I change my subscription plan?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>Yes. You can upgrade or downgrade your plan from the billing settings page.</section>
+  </details>
+  <details>
+    <summary>
+      What payment methods do you accept?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>We accept all major credit cards, PayPal, and bank transfers for annual plans.</section>
   </details>
 </section>
 ```
 
-## Component Elements
+### Multiple
 
-| Element | Required | Description |
-| --- | --- | --- |
-| `<section class="accordion">` | Yes | Root container. Add `data-multiple` to allow several open items. |
-| `<details>` | Yes | Accordion item. Use `open` for the default expanded item. Add `aria-disabled="true"` to stop it from toggling. |
-| `<summary>` | Yes | Trigger. Visible text plus an optional trailing chevron icon. |
-| `<section>` | Yes | Item content. Any semantic element works. |
+Use `data-multiple` to allow multiple items to be open at the same time.
 
-## Implementation Examples
-
-### Multiple Open Items
 ```html
 <section class="accordion" data-multiple>
   <details open>
@@ -59,31 +153,59 @@ Without the script the accordion still works with native `details` behavior, but
       Notification Settings
       <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
-    <section>Manage how you receive notifications.</section>
+    <section>Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.</section>
   </details>
   <details>
     <summary>
-      Privacy &amp; Security
+      Privacy & Security
       <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
     <section>Control account security, session history, and privacy preferences.</section>
   </details>
+  <details>
+    <summary>
+      Billing & Subscription
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>Review invoices, change plans, and update payment methods.</section>
+  </details>
 </section>
 ```
 
-### Disabled Item
+### Disabled
+
+Use `aria-disabled="true"` on an item to disable it.
+
 ```html
-<details aria-disabled="true">
-  <summary>
-    Premium feature information
-    <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
-  </summary>
-  <section>This item is disabled.</section>
-</details>
+<section class="accordion">
+  <details open>
+    <summary>
+      Can I access my account history?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>Yes. Your account history is available from the activity page.</section>
+  </details>
+  <details aria-disabled="true">
+    <summary>
+      Premium feature information
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>This item is disabled.</section>
+  </details>
+  <details>
+    <summary>
+      How do I update my email address?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>Go to account settings, update your email, then confirm the change from your inbox.</section>
+  </details>
+</section>
 ```
 
-### Bordered
-Add horizontal padding to the rows when the root has a border.
+### Borders
+
+Add horizontal padding to the rows when using a bordered root.
+
 ```html
 <section class="accordion rounded-md border [&>details>summary]:px-4 [&>details>:not(summary)]:px-4">
   <details id="billing" open>
@@ -91,7 +213,7 @@ Add horizontal padding to the rows when the root has a border.
       How does billing work?
       <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
     </summary>
-    <section>Billing is charged at the beginning of each cycle, and you can cancel anytime.</section>
+    <section>We offer monthly and annual subscription plans. Billing is charged at the beginning of each cycle, and you can cancel anytime. All plans include automatic backups, 24/7 support, and unlimited team members.</section>
   </details>
   <details>
     <summary>
@@ -100,54 +222,80 @@ Add horizontal padding to the rows when the root has a border.
     </summary>
     <section>Data is encrypted in transit and at rest.</section>
   </details>
+  <details>
+    <summary>
+      What integrations do you support?
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>We support Slack, GitHub, Google Workspace, and webhooks.</section>
+  </details>
 </section>
 ```
 
-### Inside a Card
+### Card
+
+Wrap the accordion in a card for grouped support or billing content.
+
 ```html
 <div class="card">
   <header>
-    <h2>Subscription &amp; Billing</h2>
-    <p>Common questions about plans, payments and cancellations.</p>
+    <h2>Subscription & Billing</h2>
+    <p>Common questions about your account, plans, payments and cancellations.</p>
   </header>
   <section>
     <section class="accordion">
-      <!-- details items -->
+      <details open>
+        <summary>
+          What subscription plans do you offer?
+          <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <section>We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.</section>
+      </details>
+      <details>
+        <summary>
+          How does billing work?
+          <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <section>Billing is charged at the beginning of each cycle.</section>
+      </details>
+      <details>
+        <summary>
+          How do I cancel my subscription?
+          <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <section>Cancel from billing settings. Your plan remains active until the end of the current cycle.</section>
+      </details>
     </section>
   </section>
 </div>
 ```
 
 ### RTL
+
 Accordion spacing uses logical properties. Set `dir="rtl"` on the accordion or a parent element.
 
-## JavaScript API
-The accordion has no custom methods or events. Open or close an item with the native `details.open` property, and listen for the native `toggle` event.
-
-```javascript
-// Open an item
-document.querySelector('#billing').open = true;
-
-// React to changes
-document.querySelectorAll('.accordion details').forEach((item) => {
-  item.addEventListener('toggle', () => {
-    console.log(item.querySelector('summary').textContent.trim(), item.open);
-  });
-});
+```html
+<section class="accordion" dir="rtl">
+  <details open>
+    <summary>
+      كيف يمكنني إعادة تعيين كلمة المرور؟
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>انقر على 'نسيت كلمة المرور' في صفحة تسجيل الدخول، أدخل عنوان بريدك الإلكتروني، وسنرسل لك رابطا لإعادة تعيين كلمة المرور. سينتهي صلاحية الرابط خلال 24 ساعة.</section>
+  </details>
+  <details>
+    <summary>
+      هل يمكنني تغيير خطة الاشتراك الخاصة بي؟
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>نعم، يمكنك تغيير الخطة من إعدادات الفوترة.</section>
+  </details>
+  <details>
+    <summary>
+      ما هي طرق الدفع التي تقبلونها؟
+      <svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+    <section>نقبل بطاقات الائتمان الرئيسية والتحويلات البنكية.</section>
+  </details>
+</section>
 ```
-
-## Accessibility Guidelines
-- Native `details`/`summary` provide keyboard support (Enter/Space) and expanded state
-- Keep the trigger text visible; the chevron icon is decorative
-- Use `aria-disabled="true"` instead of hiding unavailable items
-
-## Best Practices
-- Keep summaries short and phrased as questions or topics
-- Open the most relevant item by default with `open`
-- Use `data-multiple` when users need to compare sections
-- Avoid nesting accordions
-
-## Migrating from 0.x
-- Use `<section class="accordion">` as the root instead of utility-only wrappers; Basecoat now styles the dividers, trigger and chevron rotation.
-- Remove custom JavaScript that closed sibling items; `accordion.min.js` handles single-open behavior. Add `data-multiple` to opt out.
-- To keep old class names working temporarily, load `@import "basecoat-css/compat";` after Basecoat.

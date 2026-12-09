@@ -1,0 +1,19 @@
+<!-- Field - Radio: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<fieldset class="fieldset">
+  <legend data-variant="label">Subscription Plan</legend>
+  <p>Yearly and lifetime plans offer significant savings.</p>
+  <div role="radiogroup" aria-label="Subscription plan">
+    <div role="group" class="field" data-orientation="horizontal">
+      <input id="plan-monthly" type="radio" name="plan" value="monthly" checked />
+      <label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input id="plan-yearly" type="radio" name="plan" value="yearly" />
+      <label for="plan-yearly" class="font-normal">Yearly ($99.99/year)</label>
+    </div>
+    <div role="group" class="field" data-orientation="horizontal">
+      <input id="plan-lifetime" type="radio" name="plan" value="lifetime" />
+      <label for="plan-lifetime" class="font-normal">Lifetime ($299.99)</label>
+    </div>
+  </div>
+</fieldset>

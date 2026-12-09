@@ -1,14 +1,15 @@
 {
   "name": "basecoat-ui-mcp",
   "mcpName": "io.github.Sorbh/basecoat-ui-mcp",
-  "version": "2.0.1",
-  "basecoatVersion": "1.0.2",
-  "description": "MCP server for Basecoat UI 1.x components - provides HTML components and usage examples",
+  "version": "2.1.0",
+  "basecoatVersion": "1.4.5",
+  "description": "MCP server for Basecoat UI 1.4 components - HTML snippets, full component docs and CDN setup",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "sync": "node scripts/sync-upstream.mjs"
   },
   "keywords": [
     "mcp",
@@ -37,7 +38,7 @@
     "server": {
       "name": "basecoat-ui-mcp",
       "description": "Basecoat UI component library MCP server",
-      "version": "2.0.1"
+      "version": "2.1.0"
     }
   },
   "repository": {

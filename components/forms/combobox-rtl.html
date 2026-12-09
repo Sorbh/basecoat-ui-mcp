@@ -1,0 +1,16 @@
+<!-- Combobox - RTL: Autocomplete input and searchable listbox supporting single and multiple selection. -->
+<div dir="rtl" class="field w-full max-w-xs">
+  <label for="rtl-combobox-input">الفئات</label>
+  <div id="rtl-combobox" class="combobox w-full" data-auto-highlight="true">
+    <input id="rtl-combobox-input" type="text" role="combobox" placeholder="أضف فئات" autocomplete="off" autocorrect="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="rtl-combobox-listbox" />
+    <div id="rtl-combobox-popover" data-popover aria-hidden="true">
+      <div role="listbox" id="rtl-combobox-listbox" aria-orientation="vertical" aria-multiselectable="true" data-empty="لم يتم العثور على فئات.">
+        <div role="option" data-value="technology" data-label="التكنولوجيا">التكنولوجيا</div>
+        <div role="option" data-value="design" data-label="التصميم">التصميم</div>
+        <div role="option" data-value="business" data-label="الأعمال">الأعمال</div>
+        <div role="option" data-value="marketing" data-label="التسويق">التسويق</div>
+      </div>
+    </div>
+    <input type="hidden" value='["technology"]' />
+  </div>
+</div>

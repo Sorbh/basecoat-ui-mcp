@@ -1,0 +1,12 @@
+<!-- Calendar - RTL: Select a day or a date range using a keyboard-accessible calendar. -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
+
+<div class="calendar rounded-lg border [--cell-size:2.25rem]" id="rtl-calendar" dir="rtl" lang="ar">
+  <input hidden />
+</div>
+<script type="module">
+const root = document.getElementById('rtl-calendar');
+basecoat.calendar(root, {
+  defaultDate: new Date(), monthSelectorType: 'dropdown'
+});
+</script>

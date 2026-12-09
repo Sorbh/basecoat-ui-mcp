@@ -1,0 +1,16 @@
+<!-- Avatar - RTL: An image element with a fallback for representing the user, including avatar groups and badges. -->
+<div class="flex flex-row flex-wrap items-center gap-12" dir="rtl">
+  <span class="avatar">
+    <img src="https://github.com/shadcn.png" alt="@shadcn" />
+    <span aria-hidden="true">CN</span>
+  </span>
+  <span class="avatar rounded-lg">
+    <img src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
+    <span aria-hidden="true">ER</span>
+  </span>
+  <div class="avatar-group [&_.avatar]:grayscale">
+    <span class="avatar"><img src="https://github.com/shadcn.png" alt="@shadcn" /><span aria-hidden="true">CN</span></span>
+    <span class="avatar"><img src="https://github.com/maxleiter.png" alt="@maxleiter" /><span aria-hidden="true">LR</span></span>
+    <span class="avatar"><img src="https://github.com/evilrabbit.png" alt="@evilrabbit" /><span aria-hidden="true">ER</span></span>
+  </div>
+</div>

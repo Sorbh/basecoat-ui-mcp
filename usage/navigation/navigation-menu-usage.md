@@ -1,0 +1,202 @@
+<!-- Source: https://basecoatui.com/components/navigation-menu.md (Basecoat 1.4.5, MIT License) -->
+
+# Navigation Menu
+
+A collection of links for navigating websites.
+
+```html
+<nav class="navigation-menu" aria-label="Main navigation">
+  <ul>
+    <li>
+      <button type="button" aria-controls="navigation-getting-started" aria-expanded="false">Getting started <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="navigation-getting-started" data-popover aria-hidden="true" inert>
+        <ul class="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+          <li class="row-span-3">
+            <a href="/" class="flex h-full w-full flex-col items-start justify-end bg-linear-to-b from-muted/50 to-muted p-4 no-underline">
+              <div class="mb-2 text-lg font-medium">Basecoat</div>
+              <p class="text-sm leading-tight text-muted-foreground">Beautifully designed components built with Tailwind CSS.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/introduction" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Introduction</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">Re-usable components built with Tailwind CSS.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/installation" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Installation</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">How to install dependencies and structure your app.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/typeset" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Typography</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">Styles for headings, paragraphs, lists...etc</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <li class="hidden md:flex">
+      <button type="button" aria-controls="navigation-components" aria-expanded="false">Components <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="navigation-components" data-popover aria-hidden="true" inert>
+        <ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+          <li>
+            <a href="/components/alert-dialog" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Alert Dialog</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">A modal dialog that interrupts the user with important content and expects a response.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/components/hover-card" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Hover Card</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">For sighted users to preview content available behind a link.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/components/progress" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Progress</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/components/scroll-area" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Scroll Area</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">Scroll through content within a fixed area.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/components/tabs" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Tabs</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">A set of layered sections of content—known as tab panels—that are displayed one at a time.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/components/tooltip" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">Tooltip</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <button type="button" aria-controls="navigation-icons" aria-expanded="false">With Icon <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="navigation-icons" data-popover aria-hidden="true" inert>
+        <ul class="w-[200px]">
+          <li><a href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="M12 8v4m0 4h.01" /></svg>Backlog</a></li>
+          <li><a href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3" /></svg>To Do</a></li>
+          <li><a href="#"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></svg>Done</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="/introduction">Docs</a></li>
+  </ul>
+</nav>
+```
+
+## Usage
+
+Use a navigation landmark with top-level items inside a `<ul>`. Place each dropdown trigger button alongside its own `<div data-popover>` inside the same `<li>`, so each panel opens directly under its trigger and DOM order matches reading and focus order.
+
+```html
+<nav class="navigation-menu" aria-label="Main navigation">
+  <ul>
+    <li>
+      <button type="button" aria-expanded="false" aria-controls="nav-docs">Documentation <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="nav-docs" data-popover aria-hidden="true" inert>
+        <ul>
+          <li><a href="/introduction">Introduction</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+```
+
+The full Basecoat bundles include Navigation Menu. For a selective build, load these styles and scripts.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/popover.css";
+@import "basecoat-css/components/navigation-menu.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+```html
+<script src="/assets/js/basecoat.min.js" defer></script>
+<script src="/assets/js/navigation-menu.min.js" defer></script>
+```
+
+See [Installation](https://basecoatui.com/installation) for CDN and package imports.
+
+Dropdowns open on hover or click, morphing smoothly between panels when switching triggers. Use Left and Right to move between visible, enabled top-level items. Enter, Space, or Down opens a panel and focuses its first link; arrow keys move between panel links. Escape closes the panel and returns focus to its trigger. One level of dropdown links is supported. A trigger’s trailing SVG is treated as a decorative chevron and rotates when its panel opens.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;nav class="navigation-menu" aria-label="Main navigation"&gt;</code></dt>
+  <dd>
+    Navigation landmark. Use an accessible label to distinguish it from other navigation landmarks.
+    <dl>
+      <dt><code>&lt;ul&gt;</code></dt>
+      <dd>
+        Direct-child list of top-level items.
+        <dl>
+          <dt><code>&lt;li&gt;</code></dt>
+          <dd>
+            Contains one direct navigation link, or a dropdown trigger paired with its popover panel.
+            <dl>
+              <dt><code>&lt;button type="button" aria-controls="&#123; PANEL_ID &#125;" aria-expanded="false"&gt;</code></dt>
+              <dd>Dropdown trigger. A trailing decorative SVG rotates when open.</dd>
+              <dt><code>&lt;div id="&#123; PANEL_ID &#125;" data-popover aria-hidden="true"&gt;</code></dt>
+              <dd>
+                Dropdown panel anchored to its parent <code>&lt;li&gt;</code>. Supports <code>data-side</code> and <code>data-align="start|center|end"</code> like <a href="https://basecoatui.com/components/popover">Popover</a>.
+                <dl>
+                  <dt><code>&lt;ul&gt;</code></dt>
+                  <dd>List of links for this trigger. Compose richer layouts (such as multi-column grids, featured cards, or title + description links) with utility classes inside the panel.</dd>
+                </dl>
+              </dd>
+              <dt><code>&lt;a href="&#123; URL &#125;"&gt;</code></dt>
+              <dd>A top-level link without a dropdown.</dd>
+            </dl>
+          </dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### RTL
+
+```html
+<nav dir="rtl" class="navigation-menu" aria-label="التنقل">
+  <ul>
+    <li>
+      <button type="button" aria-expanded="false" aria-controls="nav-rtl-docs">المستندات <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="nav-rtl-docs" data-popover aria-hidden="true" inert>
+        <ul class="w-56">
+          <li>
+            <a href="/introduction" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">مقدمة</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">مكونات HTML دلالية مع Tailwind CSS.</p>
+            </a>
+          </li>
+          <li>
+            <a href="/installation" class="flex-col items-start gap-1">
+              <div class="font-medium leading-none">التثبيت</div>
+              <p class="line-clamp-2 leading-snug text-muted-foreground">إضافة Basecoat عبر npm أو CDN.</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="/customization">التخصيص</a></li>
+  </ul>
+</nav>
+```

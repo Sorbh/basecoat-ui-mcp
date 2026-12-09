@@ -1,8 +1,20 @@
-<!-- Native Select -->
-<select class="select" aria-label="Fruit">
-  <option value="">Select a fruit</option>
-  <option value="apple">Apple</option>
-  <option value="banana">Banana</option>
-  <option value="blueberry">Blueberry</option>
-  <option value="pineapple">Pineapple</option>
-</select>
+<!-- Select: Displays a custom listbox of options triggered by a button with native form submission. -->
+<div id="select-demo" class="select" data-placeholder="Select a fruit">
+  <button type="button" class="w-[180px]" id="select-demo-trigger" aria-label="Fruit" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-demo-listbox">
+    <span>Select a fruit</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div id="select-demo-popover" data-popover aria-hidden="true">
+    <div role="listbox" id="select-demo-listbox" aria-orientation="vertical" aria-labelledby="select-demo-trigger">
+      <div role="group" aria-labelledby="select-demo-fruits">
+        <span data-group-label aria-hidden="true" id="select-demo-fruits">Fruits</span>
+        <div role="option" data-value="apple">Apple</div>
+        <div role="option" data-value="banana">Banana</div>
+        <div role="option" data-value="blueberry">Blueberry</div>
+        <div role="option" data-value="grapes">Grapes</div>
+        <div role="option" data-value="pineapple">Pineapple</div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="select-demo-value" value="" />
+</div>

@@ -1,0 +1,1080 @@
+{
+  "basecoatVersion": "1.4.5",
+  "source": "https://basecoatui.com",
+  "components": [
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "category": "guides",
+      "description": "Overview of Basecoat: shadcn/ui-style components in semantic HTML, Tailwind CSS, and vanilla JavaScript.",
+      "examples": []
+    },
+    {
+      "name": "installation",
+      "title": "Installation",
+      "category": "guides",
+      "description": "Install Basecoat via CDN or npm, load style bundles and component scripts, and set up AI agents.",
+      "examples": []
+    },
+    {
+      "name": "customization",
+      "title": "Customization",
+      "category": "guides",
+      "description": "Choose a style pack, override theme tokens and fonts, or build a custom style pack on Basecoat base.",
+      "examples": []
+    },
+    {
+      "name": "templates",
+      "title": "Templates",
+      "category": "guides",
+      "description": "Reusable Jinja and Nunjucks macros for interactive Basecoat components.",
+      "examples": []
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "category": "navigation",
+      "description": "A vertically stacked set of interactive headings that each reveal a section of content.",
+      "examples": [
+        "accordion",
+        "accordion-basic",
+        "accordion-multiple",
+        "accordion-disabled",
+        "accordion-borders",
+        "accordion-card",
+        "accordion-rtl"
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "category": "feedback",
+      "description": "Displays a callout for important user attention with optional icon, title, description, and actions.",
+      "examples": [
+        "alert",
+        "alert-basic",
+        "alert-destructive",
+        "alert-action",
+        "alert-custom-colors",
+        "alert-rtl"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "category": "feedback",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "examples": [
+        "alert-dialog",
+        "alert-dialog-basic",
+        "alert-dialog-media",
+        "alert-dialog-destructive",
+        "alert-dialog-small",
+        "alert-dialog-rtl"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "category": "layout",
+      "description": "Display content at a fixed width-to-height ratio using Tailwind utilities.",
+      "examples": [
+        "aspect-ratio",
+        "aspect-ratio-square",
+        "aspect-ratio-portrait",
+        "aspect-ratio-rtl"
+      ]
+    },
+    {
+      "name": "attachment",
+      "title": "Attachment",
+      "category": "conversation",
+      "description": "Display files, image previews, upload states, and file actions.",
+      "examples": [
+        "attachment",
+        "attachment-image",
+        "attachment-states",
+        "attachment-sizes",
+        "attachment-group",
+        "attachment-trigger",
+        "attachment-rtl"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "category": "layout",
+      "description": "An image element with a fallback for representing the user, including avatar groups and badges.",
+      "examples": [
+        "avatar",
+        "avatar-basic",
+        "avatar-badge",
+        "avatar-badge-with-icon",
+        "avatar-group",
+        "avatar-group-count",
+        "avatar-group-with-icon",
+        "avatar-sizes",
+        "avatar-dropdown",
+        "avatar-rtl"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "category": "feedback",
+      "description": "Displays a small status label, count, or category pill.",
+      "examples": [
+        "badge",
+        "badge-variants",
+        "badge-with-icon",
+        "badge-with-spinner",
+        "badge-link",
+        "badge-custom-colors",
+        "badge-rtl"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "category": "navigation",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "examples": [
+        "breadcrumb",
+        "breadcrumb-basic",
+        "breadcrumb-custom-separator",
+        "breadcrumb-dropdown",
+        "breadcrumb-collapsed",
+        "breadcrumb-rtl"
+      ]
+    },
+    {
+      "name": "bubble",
+      "title": "Bubble",
+      "category": "conversation",
+      "description": "Display conversation content with message bubbles, reactions, and optional actions.",
+      "examples": [
+        "bubble",
+        "bubble-variants",
+        "bubble-alignment",
+        "bubble-group",
+        "bubble-links-and-buttons",
+        "bubble-reactions",
+        "bubble-show-more",
+        "bubble-tooltip",
+        "bubble-popover",
+        "bubble-rtl",
+        "bubble-chat-log"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "category": "forms",
+      "description": "Displays a button or link styled as a button with variants and sizes.",
+      "examples": [
+        "button",
+        "button-size",
+        "button-default",
+        "button-outline",
+        "button-secondary",
+        "button-ghost",
+        "button-destructive",
+        "button-link",
+        "button-icon",
+        "button-with-icon",
+        "button-rounded",
+        "button-spinner",
+        "button-group-example",
+        "button-rtl"
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "category": "forms",
+      "description": "Groups related buttons, inputs, or menus with shared borders and spacing.",
+      "examples": [
+        "button-group",
+        "button-group-orientation",
+        "button-group-size",
+        "button-group-nested",
+        "button-group-separator",
+        "button-group-split",
+        "button-group-input",
+        "button-group-input-group",
+        "button-group-dropdown-menu",
+        "button-group-select",
+        "button-group-popover",
+        "button-group-rtl"
+      ]
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "category": "forms",
+      "description": "Select a day or a date range using a keyboard-accessible calendar.",
+      "examples": [
+        "calendar",
+        "calendar-basic",
+        "calendar-range-calendar",
+        "calendar-month-and-year-selector",
+        "calendar-presets",
+        "calendar-date-and-time-picker",
+        "calendar-booked-dates",
+        "calendar-custom-cell-size",
+        "calendar-week-numbers",
+        "calendar-rtl"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "category": "layout",
+      "description": "Displays a card container with optional header, content, and footer.",
+      "examples": [
+        "card",
+        "card-size",
+        "card-image",
+        "card-rtl"
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "category": "layout",
+      "description": "A scrollable list with snap-aligned slides and optional previous/next buttons.",
+      "examples": [
+        "carousel",
+        "carousel-sizes",
+        "carousel-spacing",
+        "carousel-orientation",
+        "carousel-without-buttons",
+        "carousel-rtl"
+      ]
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "category": "layout",
+      "description": "Use Chart.js with Basecoat defaults for themed colors, tooltips, and legends.",
+      "examples": [
+        "chart",
+        "chart-bar-chart-multiple",
+        "chart-line-chart-linear",
+        "chart-line-chart-step",
+        "chart-bar-chart-stacked",
+        "chart-pie-chart-donut",
+        "chart-radar-chart"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "category": "forms",
+      "description": "A native checkbox control styled for forms and grouped choices.",
+      "examples": [
+        "checkbox",
+        "checkbox-basic",
+        "checkbox-description",
+        "checkbox-disabled",
+        "checkbox-invalid",
+        "checkbox-group",
+        "checkbox-table",
+        "checkbox-rtl"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "category": "layout",
+      "description": "Display code and terminal output with an optional header, line numbers, and copy button.",
+      "examples": [
+        "code-block",
+        "code-block-basic",
+        "code-block-header",
+        "code-block-actions",
+        "code-block-floating-actions",
+        "code-block-line-numbers",
+        "code-block-wrapping",
+        "code-block-highlighted-lines",
+        "code-block-diff",
+        "code-block-height",
+        "code-block-show-more",
+        "code-block-size",
+        "code-block-destructive",
+        "code-block-syntax-highlighting",
+        "code-block-rtl"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "category": "interactive",
+      "description": "A disclosure that expands to reveal additional content.",
+      "examples": [
+        "collapsible",
+        "collapsible-basic",
+        "collapsible-settings-panel",
+        "collapsible-file-tree",
+        "collapsible-rtl"
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "category": "forms",
+      "description": "Autocomplete input and searchable listbox supporting single and multiple selection.",
+      "examples": [
+        "combobox",
+        "combobox-multiple",
+        "combobox-clear-button",
+        "combobox-groups",
+        "combobox-custom-items",
+        "combobox-invalid",
+        "combobox-disabled",
+        "combobox-auto-highlight",
+        "combobox-popup",
+        "combobox-input-group",
+        "combobox-rtl"
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "category": "interactive",
+      "description": "Fast, composable command menu for filtering and running actions.",
+      "examples": [
+        "command",
+        "command-basic",
+        "command-shortcuts",
+        "command-groups",
+        "command-scrollable",
+        "command-rtl"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "category": "interactive",
+      "description": "Opens a menu at the pointer or beside a keyboard-focused target.",
+      "examples": [
+        "context-menu",
+        "context-menu-basic",
+        "context-menu-shortcuts",
+        "context-menu-groups",
+        "context-menu-icons",
+        "context-menu-checkboxes",
+        "context-menu-radio",
+        "context-menu-destructive",
+        "context-menu-rtl"
+      ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "category": "layout",
+      "description": "Filter payments by email, sort the results, and select rows across pages.",
+      "examples": [
+        "data-table",
+        "data-table-rtl"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date Picker",
+      "category": "forms",
+      "description": "Choose a date or a range from a calendar in a popover.",
+      "examples": [
+        "date-picker",
+        "date-picker-basic",
+        "date-picker-range-picker",
+        "date-picker-date-of-birth",
+        "date-picker-input",
+        "date-picker-time-picker",
+        "date-picker-natural-language-picker",
+        "date-picker-rtl"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "category": "feedback",
+      "description": "A modal window built on the native HTML dialog element.",
+      "examples": [
+        "dialog",
+        "dialog-custom-close-button",
+        "dialog-no-close-button",
+        "dialog-sticky-footer",
+        "dialog-scrollable-content",
+        "dialog-rtl"
+      ]
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "category": "layout",
+      "description": "Set text direction with the native dir attribute.",
+      "examples": [
+        "direction"
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "category": "interactive",
+      "description": "A modal drawer panel that slides in from any edge using the native dialog element.",
+      "examples": [
+        "drawer",
+        "drawer-sides",
+        "drawer-scrollable-content",
+        "drawer-rtl"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "category": "interactive",
+      "description": "Displays a menu of actions, links, checkboxes, or radio options triggered by a button.",
+      "examples": [
+        "dropdown-menu",
+        "dropdown-menu-basic",
+        "dropdown-menu-shortcuts",
+        "dropdown-menu-icons",
+        "dropdown-menu-checkboxes",
+        "dropdown-menu-checkboxes-icons",
+        "dropdown-menu-radio-group",
+        "dropdown-menu-radio-icons",
+        "dropdown-menu-destructive",
+        "dropdown-menu-avatar",
+        "dropdown-menu-rtl"
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "category": "feedback",
+      "description": "Displays an empty state placeholder with optional icon, heading, description, and actions.",
+      "examples": [
+        "empty",
+        "empty-outline",
+        "empty-background",
+        "empty-avatar",
+        "empty-avatar-group",
+        "empty-input-group",
+        "empty-rtl"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "category": "forms",
+      "description": "Combines labels, form controls, descriptions, and validation errors into accessible form layouts.",
+      "examples": [
+        "field",
+        "field-input",
+        "field-textarea",
+        "field-select",
+        "field-slider",
+        "field-fieldset",
+        "field-checkbox",
+        "field-radio",
+        "field-switch",
+        "field-choice-card",
+        "field-group",
+        "field-responsive-layout",
+        "field-validation-and-errors",
+        "field-rtl"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "category": "interactive",
+      "description": "Preview the content available behind a link.",
+      "examples": [
+        "hover-card",
+        "hover-card-sides",
+        "hover-card-rtl"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "category": "forms",
+      "description": "Displays a native form text input field.",
+      "examples": [
+        "input",
+        "input-basic",
+        "input-field",
+        "input-field-group",
+        "input-disabled",
+        "input-invalid",
+        "input-file",
+        "input-inline",
+        "input-grid",
+        "input-required",
+        "input-badge",
+        "input-group-example",
+        "input-button-group",
+        "input-form",
+        "input-rtl"
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "category": "forms",
+      "description": "Pairs inputs or textareas with inline or block addons, icons, buttons, and text.",
+      "examples": [
+        "input-group",
+        "input-group-inline-start",
+        "input-group-inline-end",
+        "input-group-block-start",
+        "input-group-block-end",
+        "input-group-icon",
+        "input-group-text",
+        "input-group-button",
+        "input-group-kbd",
+        "input-group-dropdown",
+        "input-group-spinner",
+        "input-group-textarea",
+        "input-group-custom-input",
+        "input-group-rtl"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "title": "Input OTP",
+      "category": "forms",
+      "description": "A single native input presented as a group of one-time-code slots.",
+      "examples": [
+        "input-otp",
+        "input-otp-pattern",
+        "input-otp-separator",
+        "input-otp-disabled",
+        "input-otp-current-value",
+        "input-otp-invalid",
+        "input-otp-four-digits",
+        "input-otp-alphanumeric",
+        "input-otp-form",
+        "input-otp-rtl"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "category": "layout",
+      "description": "Flexible list row for displaying media, titles, descriptions, and trailing actions.",
+      "examples": [
+        "item",
+        "item-variant",
+        "item-size",
+        "item-icon",
+        "item-avatar",
+        "item-image",
+        "item-group",
+        "item-header",
+        "item-link",
+        "item-dropdown",
+        "item-rtl"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "category": "layout",
+      "description": "Displays keyboard keys and shortcut combinations.",
+      "examples": [
+        "kbd",
+        "kbd-group",
+        "kbd-button",
+        "kbd-input-group",
+        "kbd-rtl"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "category": "forms",
+      "description": "Renders an accessible label associated with a form control.",
+      "examples": [
+        "label",
+        "label-rtl"
+      ]
+    },
+    {
+      "name": "marker",
+      "title": "Marker",
+      "category": "feedback",
+      "description": "Display an inline status, note, bordered row, or labeled separator.",
+      "examples": [
+        "marker",
+        "marker-variants",
+        "marker-status",
+        "marker-shimmer",
+        "marker-separator",
+        "marker-border",
+        "marker-with-icon",
+        "marker-links-and-buttons",
+        "marker-rtl"
+      ]
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "category": "navigation",
+      "description": "A row of application menus with a single Tab stop.",
+      "examples": [
+        "menubar",
+        "menubar-checkboxes",
+        "menubar-radio",
+        "menubar-icons",
+        "menubar-rtl"
+      ]
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "category": "conversation",
+      "description": "A conversation turn with optional sender, avatar, attachments, and actions.",
+      "examples": [
+        "message",
+        "message-avatar",
+        "message-group",
+        "message-header-and-footer",
+        "message-actions",
+        "message-attachment"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "title": "Message Scroller",
+      "category": "conversation",
+      "description": "Keep a conversation readable while responses stream or older messages load.",
+      "examples": [
+        "message-scroller",
+        "message-scroller-anchoring-turns",
+        "message-scroller-group-chat",
+        "message-scroller-keeping-context-visible",
+        "message-scroller-following-the-live-edge",
+        "message-scroller-opening-saved-threads",
+        "message-scroller-loading-earlier-messages",
+        "message-scroller-animating-new-messages",
+        "message-scroller-jumping-to-messages",
+        "message-scroller-tracking-the-reader-s-position",
+        "message-scroller-reading-scroll-state"
+      ]
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "category": "forms",
+      "description": "A styled native HTML select element for simple dropdown choices.",
+      "examples": [
+        "native-select",
+        "native-select-groups",
+        "native-select-disabled",
+        "native-select-invalid",
+        "native-select-size",
+        "native-select-rtl"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "category": "navigation",
+      "description": "A collection of links for navigating websites.",
+      "examples": [
+        "navigation-menu",
+        "navigation-menu-rtl"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "category": "navigation",
+      "description": "Pagination pattern composed with Basecoat buttons and semantic navigation markup.",
+      "examples": [
+        "pagination",
+        "pagination-rtl"
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "category": "interactive",
+      "description": "Displays floating rich content anchored to a trigger button.",
+      "examples": [
+        "popover",
+        "popover-basic",
+        "popover-align",
+        "popover-sides",
+        "popover-with-form",
+        "popover-rtl"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "category": "feedback",
+      "description": "Displays an indicator showing the completion progress of a task.",
+      "examples": [
+        "progress",
+        "progress-label",
+        "progress-rtl"
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "title": "Questionnaire",
+      "category": "forms",
+      "description": "Guide someone through a short form, one question at a time.",
+      "examples": [
+        "questionnaire",
+        "questionnaire-multiple-selection",
+        "questionnaire-freeform-answer",
+        "questionnaire-explicit-skip",
+        "questionnaire-shortcuts",
+        "questionnaire-custom-validation",
+        "questionnaire-controlled-navigation",
+        "questionnaire-resume",
+        "questionnaire-conditional-items",
+        "questionnaire-navigation-state",
+        "questionnaire-custom-progress",
+        "questionnaire-animated-items",
+        "questionnaire-card",
+        "questionnaire-dialog"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "category": "forms",
+      "description": "A set of mutually exclusive radio buttons built on native radio inputs.",
+      "examples": [
+        "radio-group",
+        "radio-group-description",
+        "radio-group-choice-card",
+        "radio-group-fieldset",
+        "radio-group-disabled",
+        "radio-group-invalid",
+        "radio-group-rtl"
+      ]
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "category": "layout",
+      "description": "Two panels separated by a handle you can drag or adjust with the keyboard.",
+      "examples": [
+        "resizable",
+        "resizable-vertical",
+        "resizable-handle",
+        "resizable-rtl"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "category": "layout",
+      "description": "Style the native scrollbar on an element with overflowing content.",
+      "examples": [
+        "scroll-area",
+        "scroll-area-horizontal",
+        "scroll-area-rtl"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "category": "forms",
+      "description": "Displays a custom listbox of options triggered by a button with native form submission.",
+      "examples": [
+        "select",
+        "select-groups",
+        "select-scrollable",
+        "select-disabled",
+        "select-invalid",
+        "select-rtl"
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "category": "layout",
+      "description": "Visual horizontal or vertical divider composed with Tailwind utilities.",
+      "examples": [
+        "separator",
+        "separator-vertical",
+        "separator-menu",
+        "separator-list",
+        "separator-rtl"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "category": "interactive",
+      "description": "A modal panel for viewing or editing information alongside the current page.",
+      "examples": [
+        "sheet",
+        "sheet-side",
+        "sheet-no-close-button",
+        "sheet-rtl"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "category": "navigation",
+      "description": "A responsive navigation sidebar with mobile overlay behavior and collapsible submenus.",
+      "examples": [
+        "sidebar",
+        "sidebar-link-with-a-trailing-badge"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "category": "layout",
+      "description": "Use to show a placeholder while content is loading.",
+      "examples": [
+        "skeleton",
+        "skeleton-avatar",
+        "skeleton-card",
+        "skeleton-text",
+        "skeleton-form",
+        "skeleton-table",
+        "skeleton-rtl"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "category": "forms",
+      "description": "A styled native range input where the user selects a value from within a given range.",
+      "examples": [
+        "slider",
+        "slider-default",
+        "slider-label",
+        "slider-disabled",
+        "slider-rtl"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "category": "feedback",
+      "description": "Animated loading indicator composed with an SVG icon and Tailwind utilities.",
+      "examples": [
+        "spinner",
+        "spinner-size",
+        "spinner-button",
+        "spinner-badge",
+        "spinner-input-group",
+        "spinner-empty",
+        "spinner-rtl"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "category": "forms",
+      "description": "A control that allows the user to toggle between checked and unchecked states.",
+      "examples": [
+        "switch",
+        "switch-description",
+        "switch-choice-card",
+        "switch-disabled",
+        "switch-invalid",
+        "switch-size",
+        "switch-rtl"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "category": "layout",
+      "description": "A responsive styled HTML table with header, body, footer, and caption support.",
+      "examples": [
+        "table",
+        "table-with-footer",
+        "table-with-actions",
+        "table-rtl"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "category": "navigation",
+      "description": "A set of layered sections of content displayed one tab panel at a time.",
+      "examples": [
+        "tabs",
+        "tabs-line",
+        "tabs-vertical",
+        "tabs-disabled",
+        "tabs-icons",
+        "tabs-rtl"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "category": "forms",
+      "description": "Displays a styled multi-line form textarea.",
+      "examples": [
+        "textarea",
+        "textarea-field",
+        "textarea-disabled",
+        "textarea-invalid",
+        "textarea-button",
+        "textarea-form",
+        "textarea-rtl"
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "title": "Theme Switcher",
+      "category": "interactive",
+      "description": "Toggles light and dark color schemes with persistent preference and system fallback.",
+      "examples": [
+        "theme-switcher"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "category": "feedback",
+      "description": "A short notification for an action, status update, or asynchronous task.",
+      "examples": [
+        "toast",
+        "toast-types",
+        "toast-action",
+        "toast-promise",
+        "toast-from-the-server",
+        "toast-placement",
+        "toast-custom-dismissal"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "category": "forms",
+      "description": "A checkbox styled as a toggle button.",
+      "examples": [
+        "toggle",
+        "toggle-outline",
+        "toggle-with-text",
+        "toggle-size",
+        "toggle-disabled",
+        "toggle-rtl"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "category": "forms",
+      "description": "A set of related choices styled as toggle buttons.",
+      "examples": [
+        "toggle-group",
+        "toggle-group-outline",
+        "toggle-group-size",
+        "toggle-group-spacing",
+        "toggle-group-vertical",
+        "toggle-group-disabled",
+        "toggle-group-custom",
+        "toggle-group-rtl"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "category": "interactive",
+      "description": "CSS-only popup hint displayed on hover or keyboard focus.",
+      "examples": [
+        "tooltip",
+        "tooltip-default",
+        "tooltip-long-text",
+        "tooltip-sides",
+        "tooltip-icon-button",
+        "tooltip-disabled-button",
+        "tooltip-link",
+        "tooltip-rtl"
+      ]
+    },
+    {
+      "name": "trace",
+      "title": "Trace",
+      "category": "conversation",
+      "description": "Show the steps in an agent’s turn, with optional status, timing, and expandable output.",
+      "examples": [
+        "trace",
+        "trace-line",
+        "trace-status",
+        "trace-description",
+        "trace-collapsible",
+        "trace-open-state",
+        "trace-link",
+        "trace-dialog",
+        "trace-sheet",
+        "trace-group",
+        "trace-sources",
+        "trace-chain-of-thought",
+        "trace-commit",
+        "trace-whole-turn",
+        "trace-reasoning",
+        "trace-tool"
+      ]
+    },
+    {
+      "name": "typeset",
+      "title": "Typography",
+      "category": "layout",
+      "description": "Opt-in typography styles for rendered Markdown and rich prose content.",
+      "examples": [
+        "typeset",
+        "typeset-custom-presets",
+        "typeset-rich-content",
+        "typeset-opting-out",
+        "typeset-wide-tables",
+        "typeset-rtl"
+      ]
+    },
+    {
+      "name": "transition-details",
+      "title": "Transition Details",
+      "category": "utils",
+      "description": "Animate the height of a native disclosure when it opens or closes.",
+      "examples": [
+        "transition-details"
+      ]
+    },
+    {
+      "name": "scrollbar",
+      "title": "Scrollbar",
+      "category": "utils",
+      "description": "Themed native scrollbar utility with standard and thin variants.",
+      "examples": [
+        "scrollbar"
+      ]
+    },
+    {
+      "name": "scroll-fade",
+      "title": "Scroll Fade",
+      "category": "utils",
+      "description": "Fade the edge of a scrollable region when more content lies beyond it.",
+      "examples": [
+        "scroll-fade"
+      ]
+    },
+    {
+      "name": "shimmer",
+      "title": "Shimmer",
+      "category": "utils",
+      "description": "Sweep a highlight across text to indicate ongoing work.",
+      "examples": [
+        "shimmer"
+      ]
+    }
+  ]
+}

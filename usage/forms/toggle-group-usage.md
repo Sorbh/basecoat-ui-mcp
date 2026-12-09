@@ -1,0 +1,277 @@
+<!-- Source: https://basecoatui.com/components/toggle-group.md (Basecoat 1.4.5, MIT License) -->
+
+# Toggle Group
+
+A set of related choices styled as toggle buttons.
+
+```html
+<fieldset>
+  <legend class="sr-only">Text formatting</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-1" value="bold" aria-label="Bold" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H6V4h8a4 4 0 0 1 0 8" /></svg>
+    </label>
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-1" value="italic" aria-label="Italic" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20" /></svg>
+    </label>
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-1" value="underline" aria-label="Underline" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16" /></svg>
+    </label>
+  </div>
+</fieldset>
+```
+
+## Usage
+
+Use a Basecoat style bundle. No JavaScript is required. See [Installation](https://basecoatui.com/installation).
+
+```html
+<fieldset>
+  <legend class="sr-only">Text formatting</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-2" value="bold" aria-label="Bold" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H6V4h8a4 4 0 0 1 0 8" /></svg>
+    </label>
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-2" value="italic" aria-label="Italic" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20" /></svg>
+    </label>
+    <label class="btn" data-variant="outline" data-size="icon">
+      <input type="checkbox" name="toggle-group-2" value="underline" aria-label="Underline" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16" /></svg>
+    </label>
+  </div>
+</fieldset>
+```
+
+Use checkboxes for independent choices or radios with the same `name` for a single choice. Give each radio group a unique name. Set `checked` for an initial selection and `disabled` on an input or the whole fieldset.
+
+Unlike upstream’s pressed buttons, these expose checkbox/radio semantics. A selected radio cannot be cleared by clicking it again. Native radio arrow-key navigation and checkbox Tab/Space behavior apply.
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;fieldset&gt;</code></dt>
+  <dd>
+    Groups the toggles. Disable the fieldset to disable every choice.
+    <dl>
+      <dt><code>&lt;legend&gt;</code></dt>
+      <dd>Accessible group name. Visually hide it if the layout calls for it.</dd>
+      <dt><code>&lt;div&gt;</code></dt>
+      <dd>
+        Use <code>flex gap-2</code> for separated toggles or <code>button-group</code> for joined controls.
+        <dl>
+          <dt><code>&lt;label class="btn"&gt;</code></dt>
+          <dd>
+            Wraps one control and its text or icon. Set Button size and variant here.
+            <dl>
+              <dt><code>&lt;input type="checkbox"&gt;</code> or <code>&lt;input type="radio"&gt;</code></dt>
+              <dd>Use checkboxes for independent choices or same-name radios for one choice. Named inputs support native submission, reset, and change events.</dd>
+            </dl>
+          </dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Outline
+
+```html
+<fieldset>
+  <legend class="sr-only">Call filter</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="outline">
+      <input type="radio" name="toggle-group-outline" value="all" checked />
+      All
+    </label>
+    <label class="btn" data-variant="outline">
+      <input type="radio" name="toggle-group-outline" value="missed" />
+      Missed
+    </label>
+  </div>
+</fieldset>
+```
+
+### Size
+
+```html
+<div class="flex flex-col gap-4">
+  <fieldset>
+    <legend class="sr-only">Position</legend>
+    <div class="flex gap-2">
+      <label class="btn" data-variant="outline" data-size="sm">
+        <input type="radio" name="toggle-group-small" value="top" checked />
+        Top
+      </label>
+      <label class="btn" data-variant="outline" data-size="sm">
+        <input type="radio" name="toggle-group-small" value="bottom" />
+        Bottom
+      </label>
+      <label class="btn" data-variant="outline" data-size="sm">
+        <input type="radio" name="toggle-group-small" value="left" />
+        Left
+      </label>
+      <label class="btn" data-variant="outline" data-size="sm">
+        <input type="radio" name="toggle-group-small" value="right" />
+        Right
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="sr-only">Position</legend>
+    <div class="flex gap-2">
+      <label class="btn" data-variant="outline">
+        <input type="radio" name="toggle-group-default" value="top" checked />
+        Top
+      </label>
+      <label class="btn" data-variant="outline">
+        <input type="radio" name="toggle-group-default" value="bottom" />
+        Bottom
+      </label>
+      <label class="btn" data-variant="outline">
+        <input type="radio" name="toggle-group-default" value="left" />
+        Left
+      </label>
+      <label class="btn" data-variant="outline">
+        <input type="radio" name="toggle-group-default" value="right" />
+        Right
+      </label>
+    </div>
+  </fieldset>
+</div>
+```
+
+### Spacing
+
+Use `gap-2` for an 8px gap. To join the same controls, replace `flex gap-2` with `button-group`.
+
+```html
+<fieldset>
+  <legend class="sr-only">Position</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="outline" data-size="sm">
+      <input type="radio" name="toggle-group-spacing" value="top" checked />
+      Top
+    </label>
+    <label class="btn" data-variant="outline" data-size="sm">
+      <input type="radio" name="toggle-group-spacing" value="bottom" />
+      Bottom
+    </label>
+    <label class="btn" data-variant="outline" data-size="sm">
+      <input type="radio" name="toggle-group-spacing" value="left" />
+      Left
+    </label>
+    <label class="btn" data-variant="outline" data-size="sm">
+      <input type="radio" name="toggle-group-spacing" value="right" />
+      Right
+    </label>
+  </div>
+</fieldset>
+```
+
+### Vertical
+
+Use `flex flex-col gap-1` for separated vertical controls. For joined controls, use `.button-group` with `data-orientation="vertical"`.
+
+```html
+<fieldset>
+  <legend class="sr-only">Text formatting</legend>
+  <div class="flex flex-col gap-1">
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-vertical" value="bold" aria-label="Bold" checked />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H6V4h8a4 4 0 0 1 0 8" /></svg>
+    </label>
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-vertical" value="italic" aria-label="Italic" checked />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20" /></svg>
+    </label>
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-vertical" value="underline" aria-label="Underline" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16" /></svg>
+    </label>
+  </div>
+</fieldset>
+```
+
+### Disabled
+
+Disable the entire group with `<fieldset disabled>`.
+
+```html
+<fieldset disabled>
+  <legend class="sr-only">Text formatting</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-disabled" value="bold" aria-label="Bold" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H6V4h8a4 4 0 0 1 0 8" /></svg>
+    </label>
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-disabled" value="italic" aria-label="Italic" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20" /></svg>
+    </label>
+    <label class="btn" data-variant="ghost" data-size="icon">
+      <input type="checkbox" name="toggle-group-disabled" value="underline" aria-label="Underline" />
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16" /></svg>
+    </label>
+  </div>
+</fieldset>
+```
+
+### Custom
+
+```html
+<fieldset>
+  <legend class="label mb-3">Font Weight</legend>
+  <div class="flex gap-2">
+    <label class="btn size-16 flex-col rounded-xl px-0 normal-case" data-variant="outline" data-size="lg">
+      <input type="radio" name="toggle-group-10" value="light" />
+      <span class="text-2xl leading-none font-light">Aa</span>
+      <span class="text-xs text-muted-foreground">Light</span>
+    </label>
+    <label class="btn size-16 flex-col rounded-xl px-0 normal-case" data-variant="outline" data-size="lg">
+      <input type="radio" name="toggle-group-10" value="normal" checked />
+      <span class="text-2xl leading-none font-normal">Aa</span>
+      <span class="text-xs text-muted-foreground">Normal</span>
+    </label>
+    <label class="btn size-16 flex-col rounded-xl px-0 normal-case" data-variant="outline" data-size="lg">
+      <input type="radio" name="toggle-group-10" value="medium" />
+      <span class="text-2xl leading-none font-medium">Aa</span>
+      <span class="text-xs text-muted-foreground">Medium</span>
+    </label>
+    <label class="btn size-16 flex-col rounded-xl px-0 normal-case" data-variant="outline" data-size="lg">
+      <input type="radio" name="toggle-group-10" value="bold" />
+      <span class="text-2xl leading-none font-bold">Aa</span>
+      <span class="text-xs text-muted-foreground">Bold</span>
+    </label>
+  </div>
+</fieldset>
+```
+
+### RTL
+
+```html
+<fieldset dir="rtl" lang="ar">
+  <legend class="sr-only">طريقة العرض</legend>
+  <div class="flex gap-2">
+    <label class="btn" data-variant="outline">
+      <input type="radio" name="toggle-group-rtl" value="list" checked />
+      قائمة
+    </label>
+    <label class="btn" data-variant="outline">
+      <input type="radio" name="toggle-group-rtl" value="grid" />
+      شبكة
+    </label>
+    <label class="btn" data-variant="outline">
+      <input type="radio" name="toggle-group-rtl" value="cards" />
+      بطاقات
+    </label>
+  </div>
+</fieldset>
+```

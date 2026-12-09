@@ -1,13 +1,3 @@
-<!-- Toast Container (place once near the end of <body>; data-align="start|center|end") -->
-<div id="toaster" class="toaster"></div>
-
-<!-- Trigger a toast from JavaScript (requires toast.min.js or all.min.js) -->
-<button
-  type="button"
-  class="btn" data-variant="outline"
-  onclick="document.getElementById('toaster').toast({
-    category: 'success',
-    title: 'Success',
-    description: 'Your changes have been saved.',
-    cancel: { label: 'Dismiss' }
-  })">Show Toast</button>
+<!-- Toast: A short notification for an action, status update, or asynchronous task. -->
+<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({ category: null, title: 'Event created', description: 'Sunday, December 3 at 9:00 AM', action: { label: 'Undo' } })">Show Toast</button>
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>

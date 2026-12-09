@@ -1,15 +1,75 @@
-# Button Group Component Usage
+<!-- Source: https://basecoatui.com/components/button-group.md (Basecoat 1.4.5, MIT License) -->
 
-## Overview
-The button group joins related buttons (and inputs, selects or menus) into a single visual control with shared borders and rounded outer corners. It is a pure CSS component: add `class="button-group"` to a wrapper and use regular `.btn` children.
+# Button Group
 
-**JavaScript required:** None for the group itself. Only if you put interactive Basecoat components inside it (Dropdown Menu, Popover, Select) do you need their scripts (`dropdown-menu.js`, `popover.js`, `select.js`, or `all.js`).
+```html
+<div class="flex w-fit items-stretch gap-2">
+  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Go Back"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline">Archive</button>
+    <button type="button" class="btn" data-variant="outline">Report</button>
+  </div>
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline">Snooze</button>
+    <div id="dropdown-menu-277805" class="dropdown-menu">
+      <button type="button" id="dropdown-menu-277805-trigger" aria-label="More archive options" aria-haspopup="menu" aria-controls="dropdown-menu-277805-menu" aria-expanded="false" class="btn" data-variant="outline" data-size="icon"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></button>
+      <div id="dropdown-menu-277805-popover" data-popover aria-hidden="true" data-align="end">
+        <div role="menu" id="dropdown-menu-277805-menu" aria-labelledby="dropdown-menu-277805-trigger">
+          <div role="menuitem"><svg class="lucide lucide-mail-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /><path d="m16 19 2 2 4-4" /></svg>
+            Mark as Read
+          </div>
+          <div role="menuitem"><svg class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></svg>
+            Archive
+          </div>
+          <hr role="separator" />
+          <div role="menuitem"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+            Snooze
+          </div>
+          <div role="menuitem"><svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>
+            Add to Calendar
+          </div>
+          <div role="menuitem"><svg class="lucide lucide-list-filter-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H2" /><path d="M6 12h12" /><path d="M9 19h6" /><path d="M16 5h6" /><path d="M19 8V2" /></svg>
+            Add to List
+          </div>
+          <hr role="separator" />
+          <div role="menuitem" data-variant="destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+            Trash
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
 
-**CSS:** Included in any full bundle (e.g. `basecoat-css/vega.css`). For granular imports, use `basecoat-css/components/button-group.css` plus `basecoat-css/components/button.css`.
+## Usage
 
-## Basic Usage
+  1. **Include CSS**
 
-### Simple Button Group
+   Import Tailwind and one full Basecoat style bundle.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/vega.css";
+```
+
+   Or import only the base CSS, the component CSS files it composes, and one style pack.
+
+```css
+@import "tailwindcss";
+@import "basecoat-css/base/base.css";
+@import "basecoat-css/components/button-group.css";
+@import "basecoat-css/components/button.css";
+@import "basecoat-css/styles/vega.css";
+```
+
+   Button Group composes Button styles for the child controls. The preview also uses Dropdown Menu, which needs its CSS and JavaScript dependencies.
+
+   Using CDN or bundler imports? See the [Installation page](https://basecoatui.com/installation).
+  2. **Add your button group HTML**
+
+   Wrap related controls in a `button-group`.
+
 ```html
 <div role="group" aria-label="Message actions" class="button-group">
   <button type="button" class="btn" data-variant="outline">Archive</button>
@@ -17,107 +77,244 @@ The button group joins related buttons (and inputs, selects or menus) into a sin
 </div>
 ```
 
-## Variants
+Use `data-orientation="vertical"` to stack items. Use `<hr role="separator" />` between items when you need a visible divider, such as a split action. Use direct child `<span>`, `<label>`, or `<output>` elements for non-interactive text segments. Labels with `.btn` retain Button styling; see [Toggle Group](https://basecoatui.com/components/toggle-group) for grouped checkboxes and radios. Direct child `<div>` elements are left unstyled for custom layouts.
 
-### Vertical Orientation
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="button-group" role="group"&gt;</code></dt>
+  <dd>
+    Give related controls a group label when it clarifies their purpose.
+    <dl>
+      <dt><code>&lt;button&gt; or &lt;a&gt;</code></dt>
+      <dd>Each direct child is a segment. A dropdown, select, or popover can also occupy a segment.</dd>
+      <dt><code>&lt;span&gt;, &lt;label&gt;, or &lt;output&gt;</code></dt>
+      <dd>Optional text segment.</dd>
+      <dt><code>&lt;hr role="separator"&gt;</code></dt>
+      <dd>Optional divider between segments.</dd>
+    </dl>
+  </dd>
+</dl>
+
+## Examples
+
+### Orientation
+
+Use `data-orientation="vertical"` to stack buttons vertically.
+
 ```html
-<div role="group" aria-label="Zoom controls" class="button-group h-fit" data-orientation="vertical">
-  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom in"><!-- plus icon --></button>
-  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom out"><!-- minus icon --></button>
+<div role="group" aria-label="Media controls" class="button-group h-fit" data-orientation="vertical">
+  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom in"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Zoom out"><svg class="lucide lucide-minus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></button>
 </div>
 ```
 
-### Sizes
-Size the child buttons; the group follows them.
-```html
-<div role="group" class="button-group">
-  <button type="button" class="btn" data-variant="outline" data-size="sm">Small</button>
-  <button type="button" class="btn" data-variant="outline" data-size="sm">Button</button>
-  <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Add"><!-- plus icon --></button>
-</div>
+### Size
 
-<div role="group" class="button-group">
-  <button type="button" class="btn" data-variant="outline" data-size="lg">Large</button>
-  <button type="button" class="btn" data-variant="outline" data-size="lg">Button</button>
-  <button type="button" class="btn" data-variant="outline" data-size="icon-lg" aria-label="Add"><!-- plus icon --></button>
+```html
+<div class="flex flex-col items-start gap-8">
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline" data-size="sm">Small</button>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">Button</button>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">Group</button>
+    <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Add small item"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+  </div>
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline">Default</button>
+    <button type="button" class="btn" data-variant="outline">Button</button>
+    <button type="button" class="btn" data-variant="outline">Group</button>
+    <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Add item"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+  </div>
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline" data-size="lg">Large</button>
+    <button type="button" class="btn" data-variant="outline" data-size="lg">Button</button>
+    <button type="button" class="btn" data-variant="outline" data-size="lg">Group</button>
+    <button type="button" class="btn" data-variant="outline" data-size="icon-lg" aria-label="Add large item"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+  </div>
 </div>
 ```
 
-### Nested Groups
-Nest groups to keep controls joined inside each group while adding space between groups.
+### Nested
+
+Nest `button-group` components to keep controls joined within each group while adding spacing between groups.
+
 ```html
 <div role="group" aria-label="Pagination controls" class="button-group">
   <div role="group" class="button-group">
     <button type="button" class="btn" data-variant="outline" data-size="sm">1</button>
     <button type="button" class="btn" data-variant="outline" data-size="sm">2</button>
     <button type="button" class="btn" data-variant="outline" data-size="sm">3</button>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">4</button>
+    <button type="button" class="btn" data-variant="outline" data-size="sm">5</button>
   </div>
   <div role="group" class="button-group">
-    <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Previous page"><!-- arrow-left icon --></button>
-    <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Next page"><!-- arrow-right icon --></button>
+    <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Previous page"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+    <button type="button" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Next page"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
   </div>
 </div>
 ```
 
-### Separator / Split Button
-Use `<hr role="separator" />` between items for a visible divider (useful with non-outline variants).
+### Separator
+
+Use `<hr role="separator" />` to visually divide buttons within a group.
+
+```html
+<div role="group" class="button-group">
+  <button type="button" class="btn" data-variant="secondary" data-size="sm">Copy</button>
+  <hr role="separator" />
+  <button type="button" class="btn" data-variant="secondary" data-size="sm">Paste</button>
+</div>
+```
+
+### Split
+
+Use a separator to create a split action.
+
 ```html
 <div role="group" class="button-group">
   <button type="button" class="btn" data-variant="secondary">Button</button>
   <hr role="separator" />
-  <button type="button" class="btn" data-variant="secondary" data-size="icon" aria-label="Add"><!-- plus icon --></button>
+  <button type="button" class="btn" data-variant="secondary" data-size="icon" aria-label="Add"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
 </div>
 ```
 
-### With Input
+### Input
+
 ```html
 <div role="group" aria-label="Search" class="button-group">
-  <input type="text" class="input" placeholder="Search..." aria-label="Search query" />
-  <button type="button" class="btn" data-variant="outline" aria-label="Search"><!-- search icon --></button>
+  <input type="text" class="input" placeholder="Search..." />
+  <button type="button" class="btn" data-variant="outline" aria-label="Search"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button>
 </div>
 ```
 
-### With Dropdown Menu (requires `dropdown-menu.js`)
+### Input group
+
 ```html
 <div role="group" class="button-group">
-  <button type="button" class="btn" data-variant="outline">Follow</button>
-  <div id="follow-menu" class="dropdown-menu">
-    <button type="button" id="follow-menu-trigger" aria-label="More follow options" aria-haspopup="menu" aria-controls="follow-menu-menu" aria-expanded="false" class="btn" data-variant="outline" data-size="icon"><!-- chevron-down icon --></button>
-    <div id="follow-menu-popover" data-popover aria-hidden="true" data-align="end">
-      <div role="menu" id="follow-menu-menu" aria-labelledby="follow-menu-trigger">
-        <div role="menuitem">Mute Conversation</div>
-        <div role="menuitem">Mark as Read</div>
-        <hr role="separator" />
-        <div role="menuitem">Delete Conversation</div>
+  <div role="group" class="button-group">
+    <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Add attachment"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button>
+  </div>
+  <div role="group" class="button-group">
+    <div class="input-group">
+      <input type="text" placeholder="Send a message..." />
+      <div role="group" data-align="inline-end">
+        <button type="button" class="btn" data-variant="ghost" data-size="icon-xs" aria-label="Voice mode" aria-pressed="false"><svg class="lucide lucide-audio-lines" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg></button>
       </div>
     </div>
   </div>
 </div>
 ```
 
+### Dropdown menu
+
+```html
+<div role="group" class="button-group">
+  <button type="button" class="btn" data-variant="outline">Follow</button>
+  <div id="dropdown-menu-609880" class="dropdown-menu">
+    <button type="button" id="dropdown-menu-609880-trigger" aria-label="More follow options" aria-haspopup="menu" aria-controls="dropdown-menu-609880-menu" aria-expanded="false" class="btn" data-variant="outline" data-size="icon"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="dropdown-menu-609880-popover" data-popover aria-hidden="true" data-align="end">
+      <div role="menu" id="dropdown-menu-609880-menu" aria-labelledby="dropdown-menu-609880-trigger">
+        <div role="menuitem"><svg class="lucide lucide-volume-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9a5 5 0 0 1 .95 2.293" /><path d="M19.364 5.636a9 9 0 0 1 1.889 9.96" /><path d="m2 2 20 20" /><path d="m7 7-.587.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298V11" /><path d="M9.828 4.172A.686.686 0 0 1 11 4.657v.686" /></svg>
+          Mute Conversation
+        </div>
+        <div role="menuitem"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+          Mark as Read
+        </div>
+        <div role="menuitem"><svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+          Report Conversation
+        </div>
+        <div role="menuitem"><svg class="lucide lucide-user-round-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 11.873-7" /><circle cx="10" cy="8" r="5" /><path d="m17 17 5 5" /><path d="m22 17-5 5" /></svg>
+          Block User
+        </div>
+        <div role="menuitem"><svg class="lucide lucide-share" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13" /><path d="m16 6-4-4-4 4" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></svg>
+          Share Conversation
+        </div>
+        <div role="menuitem"><svg class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+          Copy Conversation
+        </div>
+        <hr role="separator" />
+        <div role="menuitem" data-variant="destructive"><svg class="lucide lucide-trash-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+          Delete Conversation
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Select
+
+```html
+<div class="flex items-stretch gap-2">
+  <div role="group" aria-label="Currency amount" class="button-group">
+    <div id="select-797405" class="select">
+      <button type="button" id="select-797405-trigger" aria-label="Currency" aria-haspopup="listbox" aria-expanded="false" aria-controls="select-797405-listbox">
+        <span>$</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div id="select-797405-popover" data-popover aria-hidden="true">
+        <div role="listbox" id="select-797405-listbox" aria-orientation="vertical" aria-labelledby="select-797405-trigger">
+          <div role="option" data-value="$" data-label="$" aria-selected="true">
+            $
+            <span class="text-muted-foreground">US Dollar</span>
+          </div>
+          <div role="option" data-value="€" data-label="€">
+            €
+            <span class="text-muted-foreground">Euro</span>
+          </div>
+          <div role="option" data-value="£" data-label="£">
+            £
+            <span class="text-muted-foreground">British Pound</span>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="select-797405-value" value="$" />
+    </div>
+    <input type="text" class="input" placeholder="10.00" />
+  </div>
+  <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="Submit amount"><svg class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+</div>
+```
+
+### Popover
+
+```html
+<div role="group" class="button-group">
+  <button type="button" class="btn" data-variant="outline"><svg class="lucide lucide-bot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></svg>
+    Copilot
+  </button>
+  <div id="popover-788465" class="popover">
+    <button id="popover-788465-trigger" type="button" aria-label="Open Popover" aria-expanded="false" aria-controls="popover-788465-popover" class="btn" data-variant="outline" data-size="icon"><svg class="lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="popover-788465-popover" data-popover aria-hidden="true" class="w-72 text-sm" data-align="end">
+      <div>
+        <p class="font-medium">Start a new task with Copilot</p>
+        <p class="text-muted-foreground">Describe your task in natural language.</p>
+      </div>
+      <textarea class="textarea min-h-16 w-full resize-none" placeholder="I need to..."></textarea>
+      <p class="text-muted-foreground text-xs">Copilot will open a pull request for review.</p>
+    </div>
+  </div>
+</div>
+```
+
 ### RTL
-Add `dir="rtl"` to the group or an ancestor. Flip directional icons explicitly (e.g. `class="rtl:rotate-180"` on arrow icons).
 
-## Attribute and Class Reference
+Add `dir="rtl"` to the group or an ancestor. Flip directional icons explicitly.
 
-| Selector / Attribute | Where | Purpose |
-|---|---|---|
-| `class="button-group"` | wrapper | Joins direct children into one control |
-| `role="group"` + `aria-label` | wrapper | Exposes the group to assistive tech |
-| `data-orientation="vertical"` | wrapper | Stacks children vertically |
-| `<hr role="separator" />` | child | Visible divider between items |
-| `<span>`, `<label>`, `<output>` | direct child | Non-interactive text segments, styled to match |
-| `<div>` | direct child | Left unstyled for custom layouts |
-| `.btn` with `data-variant` / `data-size` | child | Standard 1.0 button API (`outline`, `secondary`, `ghost`; `sm`, `lg`, `icon`, `icon-sm`, `icon-lg`) |
-
-## Accessibility
-- Always use `role="group"` and provide `aria-label` (or `aria-labelledby`) describing the set of actions.
-- Icon-only buttons need `aria-label`.
-- Use `type="button"` for buttons that should not submit a form.
-- Use `aria-pressed` on toggle-style buttons to expose their state.
-
-## Best Practices
-- Group only closely related actions; keep 2 to 5 items per group.
-- Use the same variant and size for all buttons in a group.
-- Use nested groups instead of extra margin utilities when you need spacing between sets.
-- Prefer `outline` for joined groups; add a separator when using `secondary` or filled variants.
+```html
+<div dir="rtl">
+  <div role="group" aria-label="إجراءات الرسالة" class="button-group">
+    <div role="group" class="button-group">
+      <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="رجوع"><svg class="rtl:rotate-180 lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg></button>
+    </div>
+    <div role="group" class="button-group">
+      <button type="button" class="btn" data-variant="outline">أرشفة</button>
+      <button type="button" class="btn" data-variant="outline">تقرير</button>
+    </div>
+    <div role="group" class="button-group">
+      <button type="button" class="btn" data-variant="outline">تأجيل</button>
+      <button type="button" class="btn" data-variant="outline" data-size="icon" aria-label="المزيد من الخيارات"><svg class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg></button>
+    </div>
+  </div>
+</div>
+```

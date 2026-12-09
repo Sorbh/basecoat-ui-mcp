@@ -1,0 +1,19 @@
+<!-- Dialog - Custom close button: A modal window built on the native HTML dialog element. -->
+<button type="button" onclick="document.getElementById('dialog-custom-close').showModal()" class="btn" data-variant="outline">Share</button>
+<dialog id="dialog-custom-close" class="dialog" aria-labelledby="dialog-custom-close-title" aria-describedby="dialog-custom-close-description" onpointerdown="this.dataset.backdropPress = event.target === this" onclick="if (event.target === this && this.dataset.backdropPress === 'true') this.close()">
+  <div class="sm:max-w-md">
+    <header>
+      <h2 id="dialog-custom-close-title">Share link</h2>
+      <p id="dialog-custom-close-description">Anyone who has this link will be able to view this.</p>
+    </header>
+    <section class="flex items-center gap-2">
+      <div class="grid flex-1 gap-2">
+        <label class="label sr-only" for="dialog-custom-close-link">Link</label>
+        <input class="input" id="dialog-custom-close-link" value="https://basecoatui.com/installation/" readonly />
+      </div>
+    </section>
+    <footer class="sm:justify-start">
+      <button class="btn" onclick="this.closest('dialog').close()">Close</button>
+    </footer>
+  </div>
+</dialog>

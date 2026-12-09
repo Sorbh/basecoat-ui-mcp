@@ -1,0 +1,25 @@
+<!-- Field - Choice card: Combines labels, form controls, descriptions, and validation errors into accessible form layouts. -->
+<fieldset class="fieldset">
+  <legend data-variant="label">Compute Environment</legend>
+  <p>Select the compute environment for your cluster.</p>
+  <div role="radiogroup" aria-label="Compute environment">
+    <label for="compute-kubernetes">
+      <span class="field" data-orientation="horizontal">
+        <span>
+          <strong id="compute-kubernetes-label">Kubernetes</strong>
+          <span id="compute-kubernetes-description">Run GPU workloads on a K8s cluster.</span>
+        </span>
+        <input aria-labelledby="compute-kubernetes-label" aria-describedby="compute-kubernetes-description" id="compute-kubernetes" type="radio" name="compute" value="kubernetes" checked />
+      </span>
+    </label>
+    <label for="compute-vm">
+      <span class="field" data-orientation="horizontal">
+        <span>
+          <strong id="compute-vm-label">Virtual Machine</strong>
+          <span id="compute-vm-description">Access a cluster to run GPU workloads.</span>
+        </span>
+        <input aria-labelledby="compute-vm-label" aria-describedby="compute-vm-description" id="compute-vm" type="radio" name="compute" value="vm" />
+      </span>
+    </label>
+  </div>
+</fieldset>

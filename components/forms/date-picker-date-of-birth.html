@@ -1,0 +1,13 @@
+<!-- Date Picker - Date of birth: Choose a date or a range from a calendar in a popover. -->
+<div class="date-picker field">
+  <label for="birth-trigger">Date of birth</label>
+  <input type="date" name="birth" hidden id="birth-value" />
+  <div class="popover">
+    <button class="btn w-full justify-start font-normal" type="button" id="birth-trigger" aria-describedby="birth-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="birth-popup" aria-expanded="false"><span id="birth-selection" data-date-format="n/j/Y">Select date</span></button>
+    <div id="birth-popup" data-popover role="dialog" aria-label="Date of birth" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden data-month-selector-type="dropdown" data-shorthand-current-month="true" />
+      </div>
+    </div>
+  </div>
+</div>

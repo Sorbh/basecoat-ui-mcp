@@ -1,0 +1,28 @@
+<!-- Dropdown Menu - Shortcuts: Displays a menu of actions, links, checkboxes, or radio options triggered by a button. -->
+<div id="dropdown-shortcuts" class="dropdown-menu">
+  <button type="button" id="dropdown-shortcuts-trigger" aria-haspopup="menu" aria-controls="dropdown-shortcuts-menu" aria-expanded="false" class="btn" data-variant="outline">Open</button>
+  <div id="dropdown-shortcuts-popover" data-popover aria-hidden="true" class="min-w-46">
+    <div role="menu" id="dropdown-shortcuts-menu" aria-labelledby="dropdown-shortcuts-trigger">
+      <div role="group" aria-labelledby="dropdown-shortcuts-account">
+        <div data-group-label aria-hidden="true" id="dropdown-shortcuts-account">My Account</div>
+        <div role="menuitem">
+          <span>Profile</span>
+          <kbd>⇧⌘P</kbd>
+        </div>
+        <div role="menuitem">
+          <span>Billing</span>
+          <kbd>⌘B</kbd>
+        </div>
+        <div role="menuitem">
+          <span>Settings</span>
+          <kbd>⌘S</kbd>
+        </div>
+      </div>
+      <hr role="separator" />
+      <div role="menuitem">
+        <span>Log out</span>
+        <kbd>⇧⌘Q</kbd>
+      </div>
+    </div>
+  </div>
+</div>

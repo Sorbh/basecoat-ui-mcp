@@ -1,0 +1,29 @@
+<!-- Item - Avatar: Flexible list row for displaying media, titles, descriptions, and trailing actions. -->
+<div class="flex w-full flex-col gap-6">
+  <article class="item" data-variant="outline">
+    <figure>
+      <span class="avatar" data-size="lg"><img src="https://github.com/evilrabbit.png" alt="Evil Rabbit" /></span>
+    </figure>
+    <section>
+      <h3>Evil Rabbit</h3>
+      <p>Last seen 5 months ago</p>
+    </section>
+    <div>
+      <button class="btn rounded-full" data-variant="outline" data-size="icon-sm" aria-label="Invite Evil Rabbit"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+    </div>
+  </article>
+  <article class="item" data-variant="outline">
+    <figure>
+      <span class="avatar-group">
+        <span class="avatar hidden sm:flex"><img class="grayscale" src="https://github.com/shadcn.png" alt="@shadcn" /></span>
+        <span class="avatar hidden sm:flex"><img class="grayscale" src="https://github.com/maxleiter.png" alt="@maxleiter" /></span>
+        <span class="avatar"><img class="grayscale" src="https://github.com/evilrabbit.png" alt="@evilrabbit" /></span>
+      </span>
+    </figure>
+    <section>
+      <h3>No Team Members</h3>
+      <p>Invite your team to collaborate on this project.</p>
+    </section>
+    <div><button class="btn" data-variant="outline" data-size="sm">Invite</button></div>
+  </article>
+</div>

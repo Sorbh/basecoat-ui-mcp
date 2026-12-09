@@ -58,3 +58,8 @@ assets/
 
 # Glama registry metadata
 glama.json
+
+
+# Sync staging folder (left behind only if the sync crashes)
+.sync-*/
+.sync.lock

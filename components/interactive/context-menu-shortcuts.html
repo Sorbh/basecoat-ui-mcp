@@ -1,0 +1,16 @@
+<!-- Context Menu - Shortcuts: Opens a menu at the pointer or beside a keyboard-focused target. -->
+<div class="context-menu w-full max-w-xs">
+  <div id="context-shortcuts-target" tabindex="0" aria-controls="context-shortcuts-panel" class="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed text-sm">Right click here</div>
+  <div id="context-shortcuts-panel" role="menu" aria-labelledby="context-shortcuts-target" popover="manual" hidden>
+    <div role="group">
+      <div role="menuitem"><span>Back</span><kbd>⌘[</kbd></div>
+      <div role="menuitem" aria-disabled="true"><span>Forward</span><kbd>⌘]</kbd></div>
+      <div role="menuitem"><span>Reload</span><kbd>⌘R</kbd></div>
+    </div>
+    <hr role="separator" />
+    <div role="group">
+      <div role="menuitem"><span>Save</span><kbd>⌘S</kbd></div>
+      <div role="menuitem"><span>Save As...</span><kbd>⇧⌘S</kbd></div>
+    </div>
+  </div>
+</div>

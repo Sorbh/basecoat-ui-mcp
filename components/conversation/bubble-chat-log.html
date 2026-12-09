@@ -1,0 +1,26 @@
+<!-- Bubble - Chat log: Display conversation content with message bubbles, reactions, and optional actions. -->
+<ol class="mx-auto flex w-full max-w-sm flex-col gap-6 py-6" role="list" aria-label="Conversation between Alice and Bob">
+  <li class="flex min-w-0 flex-col gap-2">
+    <p class="text-xs text-muted-foreground">Alice · <time datetime="2026-11-07T18:18:00+08:00">18:18</time></p>
+    <div class="bubble" data-variant="muted">
+      <p>Have you reviewed the updated document?</p>
+    </div>
+  </li>
+  <li class="flex min-w-0 flex-col gap-2">
+    <p class="self-end text-xs text-muted-foreground">Bob · <time datetime="2026-11-07T18:19:00+08:00">18:19</time></p>
+    <div class="bubble" data-align="end">
+      <p>Yes, the changes look good.</p>
+    </div>
+  </li>
+</ol>
+
+<div role="log" aria-label="Conversation">
+  <ol role="list">
+    <li>
+      <p>Alice · <time datetime="2026-11-07T18:18:00+08:00">18:18</time></p>
+      <div class="bubble">
+        <p>Here is the updated document.</p>
+      </div>
+    </li>
+  </ol>
+</div>

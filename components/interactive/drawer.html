@@ -1,10 +1,10 @@
-<!-- Drawer (BETA): bottom sheet built on native <dialog class="drawer">, opened with showModal(). Requires basecoat.min.js + drawer.min.js (or all.min.js) for animated close and backdrop-click close. -->
-<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('drawer-demo').showModal()">Open Drawer</button>
-<dialog id="drawer-demo" class="drawer" aria-labelledby="drawer-demo-title" aria-describedby="drawer-demo-description">
-  <article>
+<!-- Drawer: A modal drawer panel that slides in from any edge using the native dialog element. -->
+<button type="button" class="btn" data-variant="outline" onclick="document.getElementById('demo-drawer').showModal()">Open Drawer</button>
+<dialog id="demo-drawer" class="drawer" aria-labelledby="demo-drawer-title" aria-describedby="demo-drawer-description">
+  <div>
     <header class="mx-auto w-full max-w-sm">
-      <h2 id="drawer-demo-title">Move Goal</h2>
-      <p id="drawer-demo-description">Set your daily activity goal.</p>
+      <h2 id="demo-drawer-title">Move Goal</h2>
+      <p id="demo-drawer-description">Set your daily activity goal.</p>
     </header>
     <section class="px-4">
       <div class="mx-auto w-full max-w-sm">
@@ -22,5 +22,5 @@
       <button type="button" class="btn" onclick="this.closest('dialog').close()">Submit</button>
       <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
     </footer>
-  </article>
+  </div>
 </dialog>

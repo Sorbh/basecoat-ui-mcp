@@ -1,0 +1,297 @@
+<!-- Source: https://basecoatui.com/components/date-picker.md (Basecoat 1.4.5, MIT License) -->
+
+# Date Picker
+
+Choose a date or a range from a calendar in a popover.
+
+> **Required dependency: Flatpickr**
+> Load [Flatpickr](https://flatpickr.js.org/) and Basecoat’s `date-picker.js` on pages that use this component. Neither is included in `all.js`.
+
+```html
+<div class="date-picker field" data-stay-open>
+  <input type="date" name="pick" hidden id="pick-value" />
+  <div class="popover">
+    <button class="btn w-full justify-between font-normal data-empty:text-muted-foreground" type="button" id="pick-trigger" data-variant="outline" aria-haspopup="dialog" aria-controls="pick-popup" aria-expanded="false"><span data-date-format="F J, Y">Pick a date</span><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="pick-popup" data-popover role="dialog" aria-label="Pick a date" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## Usage
+
+Load [Flatpickr](https://flatpickr.js.org/) before the Basecoat scripts on pages with calendars. With npm, install `flatpickr` and assign its default export to `window.flatpickr`. For a browser script, use:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+```
+
+The picker uses [Popover](https://basecoatui.com/components/popover) and [Calendar](https://basecoatui.com/components/calendar). Load `basecoat.js`, `popover.js`, then `date-picker.js` (`basecoat-css/date-picker` with npm). If your page already loads `all.js`, it supplies the runtime and Popover. Add only `date-picker.js` after it. Every Basecoat style bundle includes the picker CSS.
+
+```html
+<div class="date-picker">
+  <input type="date" name="date" hidden />
+  <div class="popover">
+    <button type="button" class="btn w-[212px] justify-between font-normal data-empty:text-muted-foreground" data-variant="outline" aria-expanded="false" aria-haspopup="dialog" aria-controls="date-popup"><span>Pick a date</span><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="date-popup" data-popover role="dialog" aria-label="Pick a date" aria-hidden="true" class="w-max p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### HTML structure
+
+<dl>
+  <dt><code>&lt;div class="date-picker"&gt;</code></dt>
+  <dd>
+    Groups the submitted value and the calendar. Add <code>data-stay-open</code> to keep the popup open after selection.
+    <dl>
+      <dt><code>&lt;input type="date" name="date"&gt;</code></dt>
+      <dd>Holds the submitted value. Its initial <code>value</code> is the reset default. Leave it visible for native entry and required-field validation. For a range, use two inputs in start/end order. An unfinished range submits an empty end date.</dd>
+      <dt><code>&lt;input data-date-format&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+      <dd>Visible text editor for the formatted-input example. The named date field still supplies the submitted value.</dd>
+      <dt><code>&lt;div class="popover"&gt;</code></dt>
+      <dd>
+        Wraps the trigger and popup.
+        <dl>
+          <dt><code>&lt;button type="button"&gt;</code></dt>
+          <dd>
+            Controls the dialog through <code>aria-controls</code>, <code>aria-haspopup="dialog"</code>, and <code>aria-expanded</code>. An empty trigger gets <code>data-empty</code>.
+            <dl>
+              <dt><code>&lt;span&gt;</code> <span class="badge" data-variant="secondary">Optional</span></dt>
+              <dd>Displays the selection. Its initial text is the placeholder. When browser history restores the original field value, the label follows it. Use <code>data-date-format</code> to change the display format.</dd>
+            </dl>
+          </dd>
+          <dt><code>&lt;div data-popover role="dialog"&gt;</code></dt>
+          <dd>
+            Named popup with an ID matching the trigger. Place the calendar inside.
+            <dl>
+              <dt><code>&lt;div class="calendar"&gt;</code></dt>
+              <dd>Holds the calendar. Include a hidden input for Flatpickr when no separate text editor is used.</dd>
+            </dl>
+          </dd>
+        </dl>
+      </dd>
+    </dl>
+  </dd>
+</dl>
+
+Arrow Down opens the calendar from the trigger or the date editor. Escape closes it and returns focus to the trigger. Tabbing out of the popover closes it and leaves focus on the control you tabbed to.
+
+### JavaScript API
+
+Basecoat initializes `.date-picker` automatically once Flatpickr is loaded. Date Picker communicates through native events on its `input[type="date"]` element(s) rather than custom methods.
+
+| API | Type | Description |
+| --- | --- | --- |
+| `input` | Event | Native event dispatched (bubbling) on each `input[type="date"]` when a date is picked or a valid formatted text entry is typed. |
+| `change` | Event | Native event dispatched (bubbling) on each `input[type="date"]` when a selection is committed. To update the picker programmatically, set `field.value = "YYYY-MM-DD"` and dispatch a bubbling `change` event on the date field. |
+| `basecoat:initialized` | Event | Dispatched on the `.date-picker` root after initialization completes. |
+
+## Examples
+
+### Basic
+
+Select a single day.
+
+```html
+<div class="date-picker field" data-stay-open>
+  <label for="basic-trigger">Date</label>
+  <input type="date" name="basic" hidden id="basic-value" />
+  <div class="popover">
+    <button class="btn w-full justify-start font-normal" type="button" id="basic-trigger" aria-describedby="basic-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="basic-popup" aria-expanded="false"><span id="basic-selection" data-date-format="F J, Y">Pick a date</span></button>
+    <div id="basic-popup" data-popover role="dialog" aria-label="Date" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Range picker
+
+Choose the start and end of a date range.
+
+```html
+<div class="date-picker field" data-stay-open>
+  <label for="range-trigger">Date Picker Range</label>
+  <input type="date" name="range-start" hidden id="range-value" value="2026-01-20" />
+  <input type="date" name="range-end" hidden id="range-end" value="2026-02-09" />
+  <div class="popover">
+    <button class="btn w-full justify-start font-normal" type="button" id="range-trigger" aria-describedby="range-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="range-popup" aria-expanded="false"><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg><span id="range-selection">Pick a date</span></button>
+    <div id="range-popup" data-popover role="dialog" aria-label="Date range" data-align="center" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const year = new Date().getFullYear();
+  for (const [id, suffix] of [['range-value', '-01-20'], ['range-end', '-02-09']]) {
+    const input = document.getElementById(id);
+    input.defaultValue = year + suffix;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+}
+</script>
+```
+
+### Date of birth
+
+Use the month and year selectors to jump to a birthday.
+
+```html
+<div class="date-picker field">
+  <label for="birth-trigger">Date of birth</label>
+  <input type="date" name="birth" hidden id="birth-value" />
+  <div class="popover">
+    <button class="btn w-full justify-start font-normal" type="button" id="birth-trigger" aria-describedby="birth-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="birth-popup" aria-expanded="false"><span id="birth-selection" data-date-format="n/j/Y">Select date</span></button>
+    <div id="birth-popup" data-popover role="dialog" aria-label="Date of birth" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden data-month-selector-type="dropdown" data-shorthand-current-month="true" />
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Input
+
+Type a date and commit it with Enter or by leaving the field. An invalid or unavailable date stays visible for correction and blocks form submission. Arrow Down opens the calendar. The text input’s `data-date-format` uses Flatpickr formatting tokens.
+
+```html
+<div class="date-picker field">
+  <label for="subscription-text">Subscription Date</label>
+  <input type="date" name="subscription" id="subscription-value" value="2025-06-01" hidden />
+  <div class="input-group">
+    <input type="text" id="subscription-text" data-date-format="F d, Y" value="June 01, 2025" placeholder="June 01, 2025" />
+    <div class="popover" data-align="end">
+      <button class="btn" aria-label="Choose date" data-size="icon-xs" type="button" id="subscription-trigger" data-variant="ghost" aria-haspopup="dialog" aria-controls="subscription-popup" aria-expanded="false"><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></button>
+      <div id="subscription-popup" data-popover role="dialog" aria-label="Subscription date" data-align="end" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+        <div class="calendar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Time picker
+
+Choose a date and enter a time, including seconds. The date field grows to fit the selected date.
+
+```html
+<div class="flex flex-wrap gap-5">
+  <div class="date-picker field w-fit min-w-32 max-w-full grow">
+    <label for="meeting-trigger">Date</label>
+    <input type="date" name="meeting" hidden id="meeting-value" />
+    <div class="popover">
+      <button class="btn w-full justify-between font-normal" type="button" id="meeting-trigger" aria-describedby="meeting-selection" data-variant="outline" aria-haspopup="dialog" aria-controls="meeting-popup" aria-expanded="false"><span id="meeting-selection" data-date-format="F J, Y" class="truncate">Select date</span><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+      <div id="meeting-popup" data-popover role="dialog" aria-label="Date" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+        <div class="calendar">
+          <input hidden data-month-selector-type="dropdown" data-shorthand-current-month="true" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="field w-28 max-w-32 grow">
+    <label for="meeting-time">Time</label>
+    <input type="time" class="input [&::-webkit-calendar-picker-indicator]:hidden" id="meeting-time" step="1" value="10:30:00" />
+  </div>
+</div>
+```
+
+### Natural language picker
+
+This example adds the optional English parser from `chrono-node/en`. Clearing the input or entering an unrecognized phrase clears the scheduled date.
+
+Install the optional parser with `npm install chrono-node`. The example script uses a bundler to resolve the import.
+
+```html
+<div class="date-picker field">
+  <label for="schedule-phrase">Schedule Date</label>
+  <input type="date" name="schedule" hidden id="schedule-value" />
+  <div class="input-group">
+    <input type="text" id="schedule-phrase" value="In 2 days" placeholder="Tomorrow or next week" />
+    <div class="popover" data-align="end">
+      <button class="btn" aria-label="Choose date" data-size="icon-xs" type="button" id="schedule-trigger" data-variant="ghost" aria-haspopup="dialog" aria-controls="schedule-popup" aria-expanded="false"><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></button>
+      <div id="schedule-popup" data-popover role="dialog" aria-label="Schedule date" data-align="end" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+        <div class="calendar">
+          <input hidden data-month-selector-type="dropdown" data-shorthand-current-month="true" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="px-1 text-sm text-muted-foreground" hidden>Your post will be published on <output for="schedule-phrase" class="font-medium"></output>.</p>
+</div>
+<script type="module">
+import { parseDate } from "chrono-node/en";
+
+export function setup() {
+  const phrase = document.getElementById("schedule-phrase");
+  const field = document.getElementById("schedule-value");
+  const output = document.querySelector('output[for="schedule-phrase"]');
+  const format = new Intl.DateTimeFormat("en-US", {
+    day: "2-digit", month: "long", year: "numeric", timeZone: "UTC",
+  });
+  function parse() {
+    const date = parseDate(phrase.value);
+    field.value = date ? [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0"),
+    ].join("-") : "";
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  field.addEventListener("change", () => {
+    output.parentElement.hidden = !field.value;
+    output.value = field.value ? format.format(field.valueAsDate) : "";
+  });
+  field.addEventListener("input", () => {
+    phrase.value = field.value ? format.format(field.valueAsDate) : "";
+  });
+  phrase.addEventListener("input", parse);
+  phrase.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      const trigger = document.getElementById("schedule-trigger");
+      if (trigger.getAttribute("aria-expanded") === "false") trigger.click();
+    }
+  });
+  parse();
+}
+setup();
+</script>
+```
+
+### RTL
+
+Load Flatpickr’s Arabic locale and set the language and direction on the picker.
+
+With npm, import `flatpickr/dist/l10n/ar.js`. With browser scripts, load the locale after Flatpickr.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
+```
+
+```html
+<div class="date-picker field" data-stay-open dir="rtl" lang="ar">
+  <input type="date" name="rtl" hidden id="rtl-value" />
+  <div class="popover">
+    <button class="btn w-full justify-between font-normal data-empty:text-muted-foreground" type="button" id="rtl-trigger" data-variant="outline" aria-haspopup="dialog" aria-controls="rtl-popup" aria-expanded="false"><span>اختر تاريخًا</span><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="rtl-popup" data-popover role="dialog" aria-label="اختر تاريخًا" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
+```

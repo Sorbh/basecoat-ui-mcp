@@ -1,0 +1,161 @@
+<!-- Message Scroller - Loading earlier messages: Keep a conversation readable while responses stream or older messages load. -->
+<div id="conversation-history">
+  <section class="card h-140 gap-0 overflow-visible">
+    <header class="border-b">
+      <h3>Load History</h3>
+      <p>Prepended messages keep your place.</p>
+      <button type="button" aria-label="Reset Load History" class="btn card-action" data-size="icon" data-variant="outline" data-reset disabled><svg aria-hidden="true" class="lucide lucide-rotate-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> </svg></button>
+    </header>
+    <div class="relative min-h-0 min-w-0 flex-1 px-0">
+      <section class="h-full overflow-y-auto overscroll-contain [overflow-anchor:none] [scrollbar-gutter:stable] [scrollbar-width:thin]" tabindex="0" aria-label="Load History conversation">
+        <div role="log" aria-label="Messages" aria-relevant="additions" class="flex min-h-full flex-col gap-6 p-4 [&>*]:min-w-0 [&>*]:shrink-0">
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Only the export queue worker changed. The deploy moved large CSV jobs onto the shared retry policy, which made each failed attempt hold a worker slot longer than before.</p>
+                  <p>The app deploy did not include checkout, pricing, or billing API changes.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end">
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Do we need to roll back?</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>Not yet. Queue depth is recovering after we reduced retry concurrency, and the oldest pending job is now under five minutes old.</p>
+                  <p>Keep rollback ready if the queue starts climbing again, but the current trend points toward recovery.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="message" data-align="end">
+            <div>
+              <span class="sr-only">You:</span>
+              <div class="bubble" data-variant="muted">
+                <p>Keep watching for customer-visible issues.</p>
+              </div>
+            </div>
+          </article>
+          <article class="message">
+            <div>
+              <span class="sr-only">Assistant:</span>
+              <div class="bubble" data-variant="ghost">
+                <div class="space-y-3">
+                  <p>I will watch the queue and support tags for another 15 minutes. I am tracking export failures, delayed download requests, and any support thread that mentions missing reports.</p>
+                  <p>If those stay quiet through the next batch window, we can close this as an internal degradation.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <p class="marker" data-variant="separator"><span>End of Conversation</span></p>
+        </div>
+      </section>
+      <button type="button" aria-label="Scroll to latest message" class="btn absolute start-1/2 bottom-4 -translate-x-1/2 rtl:translate-x-1/2 hidden:hidden" data-size="icon-sm" data-variant="secondary" hidden><svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg></button>
+    </div>
+    <footer class="flex-col gap-2 border-t">
+      <button type="button" class="btn w-full" data-action data-variant="secondary">Load History</button><p class="text-xs text-muted-foreground">Restore earlier messages while keeping your place.</p>
+    </footer>
+  </section>
+  <p class="mt-4 text-center text-xs text-balance text-muted-foreground">Click Load History to load the entire conversation</p>
+  <template>
+    <article class="message" data-align="end">
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Can you summarize the incident channel?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>The first alert was a delayed export job. It started backing up around 09:42 UTC and triggered the warning once the retry queue crossed the threshold.</p>
+            <p>No customer-facing checkout paths were affected, but exports for larger workspaces were running about 12 minutes behind.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end">
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>Was checkout affected?</p>
+        </div>
+      </div>
+    </article>
+    <article class="message">
+      <div>
+        <span class="sr-only">Assistant:</span>
+        <div class="bubble" data-variant="ghost">
+          <div class="space-y-3">
+            <p>No checkout errors were reported. Payment authorization, order creation, and confirmation emails stayed inside their normal latency bands.</p>
+            <p>The only elevated metric was export queue depth, which maps to analytics downloads instead of checkout.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="message" data-align="end">
+      <div>
+        <span class="sr-only">You:</span>
+        <div class="bubble" data-variant="muted">
+          <p>What changed in the last deploy?</p>
+        </div>
+      </div>
+    </article>
+  </template>
+</div>
+<script>
+{
+  const card = document.getElementById('conversation-history');
+  const log = card.querySelector('[role="log"]');
+  const viewport = log.parentElement;
+  const latest = viewport.nextElementSibling;
+  const atEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop <= 2;
+  function updateLatest() { latest.hidden = atEnd(); }
+  function end() {
+    log.style.minHeight = '';
+    viewport.scrollTop = viewport.scrollHeight;
+    updateLatest();
+  }
+  latest.onclick = end;
+  viewport.addEventListener('scroll', updateLatest);
+  requestAnimationFrame(() => { end(); });
+  const queue = [...card.querySelector('template').content.children];
+  const initial = [...log.children].map(node => node.cloneNode(true));
+  const reset = card.querySelector('[data-reset]');
+  let cursor = 0;
+  function restore() {
+    log.replaceChildren(...initial.map(node => node.cloneNode(true)));
+    cursor = 0;
+    requestAnimationFrame(() => { if (cursor === 0) end(); });
+  }
+  const action = card.querySelector('[data-action]');
+  function update() {
+    reset.disabled = cursor === 0;
+    action.disabled = cursor === queue.length;
+    action.textContent = cursor ? 'History Loaded' : 'Load History';
+  }
+  action.onclick = () => {
+    const height = viewport.scrollHeight;
+    log.prepend(...queue.map(message => message.cloneNode(true)));
+    viewport.scrollTop += viewport.scrollHeight - height;
+    updateLatest();
+    cursor = queue.length;
+    update();
+  };
+  reset.onclick = () => { restore(); update(); };
+}
+</script>

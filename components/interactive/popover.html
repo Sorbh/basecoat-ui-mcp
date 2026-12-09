@@ -1,13 +1,28 @@
-<!-- Rich Content Popover with Positioning -->
-<div id="info-popover" class="popover">
-  <button id="info-popover-trigger" type="button" aria-expanded="false" aria-controls="info-popover-popover" class="btn" data-variant="outline">More Info</button>
-  <div id="info-popover-popover" data-popover aria-hidden="true" data-side="top" data-align="center" class="w-72">
+<!-- Popover: Displays floating rich content anchored to a trigger button. -->
+<div id="demo-popover" class="popover">
+  <button id="demo-popover-trigger" type="button" aria-expanded="false" aria-controls="demo-popover-popover" class="btn" data-variant="outline">Open popover</button>
+  <div id="demo-popover-popover" data-popover aria-hidden="true" inert data-align="center" class="w-72">
     <header>
-      <h4>Additional Information</h4>
-      <p>This popover contains rich content that provides additional context.</p>
+      <h4>Dimensions</h4>
+      <p>Set the dimensions for the layer.</p>
     </header>
-    <footer class="flex justify-end">
-      <button type="button" class="btn" data-size="sm" onclick="document.getElementById('info-popover-trigger').click()">Got it</button>
-    </footer>
+    <form class="grid gap-2" onsubmit="event.preventDefault()">
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="demo-popover-width">Width</label>
+        <input type="text" id="demo-popover-width" value="100%" class="input col-span-2 h-8" autofocus />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="demo-popover-max-width">Max. width</label>
+        <input type="text" id="demo-popover-max-width" value="300px" class="input col-span-2 h-8" />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="demo-popover-height">Height</label>
+        <input type="text" id="demo-popover-height" value="25px" class="input col-span-2 h-8" />
+      </div>
+      <div class="grid grid-cols-3 items-center gap-4">
+        <label class="label" for="demo-popover-max-height">Max. height</label>
+        <input type="text" id="demo-popover-max-height" value="none" class="input col-span-2 h-8" />
+      </div>
+    </form>
   </div>
 </div>

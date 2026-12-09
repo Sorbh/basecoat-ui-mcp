@@ -1,0 +1,14 @@
+<!-- Date Picker - RTL: Choose a date or a range from a calendar in a popover. -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
+
+<div class="date-picker field" data-stay-open dir="rtl" lang="ar">
+  <input type="date" name="rtl" hidden id="rtl-value" />
+  <div class="popover">
+    <button class="btn w-full justify-between font-normal data-empty:text-muted-foreground" type="button" id="rtl-trigger" data-variant="outline" aria-haspopup="dialog" aria-controls="rtl-popup" aria-expanded="false"><span>اختر تاريخًا</span><svg aria-hidden="true" class="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
+    <div id="rtl-popup" data-popover role="dialog" aria-label="اختر تاريخًا" aria-hidden="true" class="w-max max-w-[min(90vw,40rem)] p-0">
+      <div class="calendar">
+        <input hidden />
+      </div>
+    </div>
+  </div>
+</div>
